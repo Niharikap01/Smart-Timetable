@@ -4,6 +4,7 @@ from typing import List, Optional
 from pydantic import BaseModel
 from app.database.session import get_db
 from app.core.security import require_coordinator
+from app.models.section import Section
 from app.models.timetable import GeneratedSchedule, TimetableSession
 from app.schemas.timetable import (
     GeneratedScheduleResponse, GeneratedScheduleDetailResponse,
@@ -11,6 +12,38 @@ from app.schemas.timetable import (
 )
 
 router = APIRouter(prefix="/api/timetable", tags=["timetable"])
+
+
+def _latest_sessions_per_semester(db: Session) -> list[TimetableSession]:
+    """Return sessions from the newest valid, non-stale schedule for each semester.
+
+    Semester runs are saved as separate schedule snapshots. Choosing only the
+    newest snapshot globally hides earlier semesters, so read views combine
+    each semester's newest snapshot. A full-department run naturally becomes
+    the newest snapshot for every semester it contains.
+    """
+    rows = (
+        db.query(TimetableSession, Section.semester, GeneratedSchedule.id)
+        .join(GeneratedSchedule, TimetableSession.generated_schedule_id == GeneratedSchedule.id)
+        .join(Section, TimetableSession.section_id == Section.id)
+        .options(joinedload(TimetableSession.course))
+        .filter(
+            GeneratedSchedule.status == "VALID",
+            GeneratedSchedule.is_stale.is_(False),
+        )
+        .order_by(GeneratedSchedule.generated_at.desc(), GeneratedSchedule.id.desc())
+        .all()
+    )
+
+    latest_schedule_by_semester = {}
+    for _session, semester, schedule_id in rows:
+        latest_schedule_by_semester.setdefault(semester, schedule_id)
+
+    return [
+        session
+        for session, semester, schedule_id in rows
+        if latest_schedule_by_semester.get(semester) == schedule_id
+    ]
 
 
 class PreviewMoveRequest(BaseModel):
@@ -64,44 +97,26 @@ def generate_timetable(req: GenerateRequest, db: Session = Depends(get_db)):
 
 @router.get("/section/{section_id}", response_model=List[TimetableSessionResponse])
 def get_section_timetable(section_id: int, db: Session = Depends(get_db)):
-    latest = db.query(GeneratedSchedule).filter(
-        GeneratedSchedule.status == "VALID",
-        GeneratedSchedule.is_stale.is_(False),
-    ).order_by(GeneratedSchedule.generated_at.desc()).first()
-    if not latest:
+    sessions = _latest_sessions_per_semester(db)
+    if not sessions:
         raise HTTPException(404, "No valid schedule found")
-    return db.query(TimetableSession).filter(
-        TimetableSession.generated_schedule_id == latest.id,
-        TimetableSession.section_id == section_id,
-    ).all()
+    return [session for session in sessions if session.section_id == section_id]
 
 
 @router.get("/teacher/{teacher_id}", response_model=List[TimetableSessionResponse])
 def get_teacher_timetable(teacher_id: int, db: Session = Depends(get_db)):
-    latest = db.query(GeneratedSchedule).filter(
-        GeneratedSchedule.status == "VALID",
-        GeneratedSchedule.is_stale.is_(False),
-    ).order_by(GeneratedSchedule.generated_at.desc()).first()
-    if not latest:
+    sessions = _latest_sessions_per_semester(db)
+    if not sessions:
         raise HTTPException(404, "No valid schedule found")
-    rows = db.query(TimetableSession).options(joinedload(TimetableSession.course)).filter(
-        TimetableSession.generated_schedule_id == latest.id,
-    ).all()
-    return [session for session in rows if teacher_id in session.teacher_ids]
+    return [session for session in sessions if teacher_id in session.teacher_ids]
 
 
 @router.get("/room/{room_id}", response_model=List[TimetableSessionResponse])
 def get_room_timetable(room_id: int, db: Session = Depends(get_db)):
-    latest = db.query(GeneratedSchedule).filter(
-        GeneratedSchedule.status == "VALID",
-        GeneratedSchedule.is_stale.is_(False),
-    ).order_by(GeneratedSchedule.generated_at.desc()).first()
-    if not latest:
+    sessions = _latest_sessions_per_semester(db)
+    if not sessions:
         raise HTTPException(404, "No valid schedule found")
-    return db.query(TimetableSession).filter(
-        TimetableSession.generated_schedule_id == latest.id,
-        TimetableSession.room_id == room_id,
-    ).all()
+    return [session for session in sessions if session.room_id == room_id]
 
 
 # ── Coordinator inline editing (constraint-checked, vacancy-synced) ──────────

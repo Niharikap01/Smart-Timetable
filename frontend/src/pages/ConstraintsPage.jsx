@@ -103,7 +103,7 @@ export default function ConstraintsPage() {
 
           <form className="card constraint-form" onSubmit={handleSave}>
             <div className="constraint-fields">
-              {FIELDS.map((field) => (
+              {FIELDS.filter((field) => field.key !== 'MAX_SECTION_DAILY_HOURS').map((field) => (
                 <div className="form-group" key={field.key}>
                   <label htmlFor={field.key}>{field.label} <span className="constraint-code">{field.code}</span></label>
                   <input
