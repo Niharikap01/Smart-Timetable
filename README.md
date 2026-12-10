@@ -178,9 +178,6 @@ npm run dev:isolated
 
 ### 5. Open the application
 
-- Frontend: <http://localhost:5174>
-- API documentation: <http://localhost:8000/docs>
-- Vacancy WebSocket: `ws://localhost:8000/ws/vacancy`
 
 ## Importing Department Data
 
