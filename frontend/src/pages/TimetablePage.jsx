@@ -1,5 +1,4 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
-import { Link } from 'react-router-dom';
 import { getCurrentUser, getSections, getTeachers, getRooms, getCourses, getTimeslots, getReservedSlots, getSectionTimetable, getTeacherTimetable, getRoomTimetable, getLatestTimetableSessions, previewMove, applyMove, previewSwap, applySwap } from '../services/api';
 
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -459,7 +458,7 @@ export default function TimetablePage() {
         </div>
       </div>
 
-      {accessChecked && !canEdit && <div className="alert alert-info timetable-access-note">Coordinator access is required to save timetable changes. <Link to="/login">Sign in</Link></div>}
+      {accessChecked && !canEdit && <div className="alert alert-info timetable-access-note">Coordinator access is required to save timetable changes.</div>}
 
       {editMode && (
         <div className="card timetable-edit-panel">

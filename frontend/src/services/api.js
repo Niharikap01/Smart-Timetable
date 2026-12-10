@@ -22,10 +22,7 @@ api.interceptors.response.use(
   }
 );
 
-// Auth
-export const login = (username, password) =>
-  api.post('/api/auth/login', new URLSearchParams({ username, password }));
-export const register = (data) => api.post('/api/auth/register', data);
+// Current user
 export const getCurrentUser = () => api.get('/api/auth/me');
 export const getConstraintConfig = () => api.get('/api/constraints/config');
 export const updateConstraintConfig = (data) => api.put('/api/constraints/config', data);

@@ -314,11 +314,6 @@ td:last-child { white-space: nowrap; }
 .room-card .room-number { color: var(--navy-950); font-family: 'Libre Baskerville', Georgia, serif; font-size: 17px; font-weight: 700; }
 .room-card .room-detail { margin-top: 5px; color: var(--text-secondary); font-size: 12px; }
 
-/* Login */
-.login-page { display: grid; min-height: 100vh; place-items: center; padding: 24px; background: var(--navy-950); }
-.login-card { width: min(420px, 100%); border: 0; padding: 34px; }
-.login-card h2 { color: var(--navy-950); font-family: 'Libre Baskerville', Georgia, serif; }
-
 @media print { @page { size: landscape; } .sidebar, .portal-bar, .page-header .btn, .filters, .timetable-edit-panel, .timetable-access-note { display: none !important; } .main-content { width: 100%; margin-left: 0; padding: 0; } .timetable-grid { overflow: visible; } .timetable-grid table { min-width: 0; width: 100%; } .timetable-grid th.timetable-corner, .timetable-grid th.timetable-day, .timetable-grid thead th { position: static; width: auto; min-width: 0; max-width: none; } .timetable-grid td { width: auto; min-width: 0; height: auto; padding: 4px; } }
 @media (max-width: 900px) { .sidebar { width: 84px; } .sidebar-header { justify-content: center; padding: 20px 8px; } .brand-copy, .sidebar-section, .sidebar a .nav-label { display: none; } .sidebar a { justify-content: center; margin: 3px 10px; padding: 0; } .sidebar a.active::before { left: -10px; } .main-content { width: calc(100% - 84px); margin-left: 84px; padding: 0 22px 32px; } .portal-bar { margin: 0 -22px 24px; padding: 0 22px; } }
 @media (max-width: 640px) { .strength-estimate-panel { align-items: stretch; flex-direction: column; } .strength-estimate-panel strong { white-space: normal; } .program-elective-controls { align-items: stretch; flex-direction: column; } .program-elective-card-header { padding: 15px; } .program-elective-group { padding: 12px 15px; } }

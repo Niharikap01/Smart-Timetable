@@ -45,7 +45,7 @@ export default function ProgramElectivesPage() {
       const status = loadError.response?.status;
       setAccessDenied([401, 403].includes(status));
       setError(status === 401
-        ? 'Sign in with a coordinator account to manage program electives.'
+        ? 'Coordinator access is required to manage program electives.'
         : status === 403
           ? 'This account does not have coordinator permissions. Ask an administrator to provision a coordinator account.'
           : describeError(loadError));
@@ -132,7 +132,7 @@ export default function ProgramElectivesPage() {
       const status = saveError.response?.status;
       setAccessDenied([401, 403].includes(status));
       setError(status === 401
-        ? 'Sign in with a coordinator account to manage program electives.'
+        ? 'Coordinator access is required to manage program electives.'
         : status === 403
           ? 'This account does not have coordinator permissions. Ask an administrator to provision a coordinator account.'
           : describeError(saveError));
@@ -153,7 +153,7 @@ export default function ProgramElectivesPage() {
       const status = removeError.response?.status;
       setAccessDenied([401, 403].includes(status));
       setError(status === 401
-        ? 'Sign in with a coordinator account to manage program electives.'
+        ? 'Coordinator access is required to manage program electives.'
         : status === 403
           ? 'This account does not have coordinator permissions. Ask an administrator to provision a coordinator account.'
           : describeError(removeError));
@@ -174,7 +174,6 @@ export default function ProgramElectivesPage() {
         <div className="card constraint-note">
           <h2>Coordinator access required</h2>
           <p>Program elective changes are restricted to coordinator and administrator accounts.</p>
-          <Link className="btn btn-primary" to="/login">Sign in</Link>
         </div>
       ) : <>
       <div className="program-elective-controls card">

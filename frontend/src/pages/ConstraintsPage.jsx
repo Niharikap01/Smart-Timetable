@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
 import { getConstraintConfig, updateConstraintConfig } from '../services/api';
 
 const FIELDS = [
@@ -15,8 +14,6 @@ function getErrorMessage(error) {
 }
 
 export default function ConstraintsPage() {
-  const navigate = useNavigate();
-  const location = useLocation();
   const [profile, setProfile] = useState(null);
   const [values, setValues] = useState({});
   const [reason, setReason] = useState('');
@@ -36,18 +33,16 @@ export default function ConstraintsPage() {
       setAccessDenied(false);
     } catch (requestError) {
       const status = requestError.response?.status;
-      if (status === 401) {
-        navigate('/login', { replace: true, state: { from: location } });
-        return;
-      }
-      setAccessDenied(status === 403);
-      setError(status === 403
-        ? 'This account does not have coordinator permissions. Ask an administrator to provision a coordinator account.'
-        : 'Could not load the active constraint profile.');
+      setAccessDenied(status === 401 || status === 403);
+      setError(status === 401
+        ? 'Coordinator access is required to manage the active constraint profile.'
+        : status === 403
+          ? 'This account does not have coordinator permissions. Ask an administrator to provision a coordinator account.'
+          : 'Could not load the active constraint profile.');
     } finally {
       setLoading(false);
     }
-  }, [location, navigate]);
+  }, []);
 
   useEffect(() => { load(); }, [load]);
 
