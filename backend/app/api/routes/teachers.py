@@ -2,7 +2,6 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 from typing import List, Optional
 from app.database.session import get_db
-from app.core.security import require_coordinator
 from app.models.teacher import Teacher
 from app.schemas.teacher import TeacherCreate, TeacherUpdate, TeacherResponse
 
@@ -25,7 +24,7 @@ def get_teacher(teacher_id: int, db: Session = Depends(get_db)):
     return t
 
 
-@router.post("/", response_model=TeacherResponse, status_code=201, dependencies=[Depends(require_coordinator)])
+@router.post("/", response_model=TeacherResponse, status_code=201)
 def create_teacher(data: TeacherCreate, db: Session = Depends(get_db)):
     if db.query(Teacher).filter(Teacher.employee_id == data.employee_id).first():
         raise HTTPException(409, "Employee ID already exists")
@@ -38,7 +37,7 @@ def create_teacher(data: TeacherCreate, db: Session = Depends(get_db)):
     return t
 
 
-@router.put("/{teacher_id}", response_model=TeacherResponse, dependencies=[Depends(require_coordinator)])
+@router.put("/{teacher_id}", response_model=TeacherResponse)
 def update_teacher(teacher_id: int, data: TeacherUpdate, db: Session = Depends(get_db)):
     t = db.query(Teacher).get(teacher_id)
     if not t:
@@ -50,7 +49,7 @@ def update_teacher(teacher_id: int, data: TeacherUpdate, db: Session = Depends(g
     return t
 
 
-@router.delete("/{teacher_id}", dependencies=[Depends(require_coordinator)])
+@router.delete("/{teacher_id}")
 def delete_teacher(teacher_id: int, db: Session = Depends(get_db)):
     t = db.query(Teacher).get(teacher_id)
     if not t:

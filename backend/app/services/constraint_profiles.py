@@ -1,4 +1,4 @@
-"""Load and version the coordinator-managed solver settings."""
+"""Load and version the department-managed solver settings."""
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
@@ -24,7 +24,6 @@ def get_current_profile(db: Session, create_if_missing: bool = True) -> Constrai
         version=1,
         config=default_constraint_values(),
         change_reason="Initial system defaults",
-        changed_by_user_id=None,
     )
     db.add(profile)
     db.commit()
@@ -32,13 +31,12 @@ def get_current_profile(db: Session, create_if_missing: bool = True) -> Constrai
     return profile
 
 
-def save_profile(db: Session, config: dict, reason: str, changed_by_user_id: int) -> ConstraintProfile:
+def save_profile(db: Session, config: dict, reason: str) -> ConstraintProfile:
     current = get_current_profile(db)
     profile = ConstraintProfile(
         version=current.version + 1,
         config=config,
         change_reason=reason,
-        changed_by_user_id=changed_by_user_id,
     )
     db.add(profile)
     db.commit()

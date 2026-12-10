@@ -10,4 +10,3 @@ from app.schemas.timetable import (
     TimetableSessionResponse, GeneratedScheduleResponse,
     GeneratedScheduleDetailResponse, GenerateRequest, GenerateResultResponse,
 )
-from app.schemas.user import UserCreate, UserResponse, Token, TokenData

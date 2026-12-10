@@ -21,7 +21,6 @@ export default function ConstraintsPage() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
-  const [accessDenied, setAccessDenied] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -30,15 +29,8 @@ export default function ConstraintsPage() {
       const response = await getConstraintConfig();
       setProfile(response.data);
       setValues(response.data.config);
-      setAccessDenied(false);
-    } catch (requestError) {
-      const status = requestError.response?.status;
-      setAccessDenied(status === 401 || status === 403);
-      setError(status === 401
-        ? 'Coordinator access is required to manage the active constraint profile.'
-        : status === 403
-          ? 'This account does not have coordinator permissions. Ask an administrator to provision a coordinator account.'
-          : 'Could not load the active constraint profile.');
+    } catch {
+      setError('Could not load the active constraint profile.');
     } finally {
       setLoading(false);
     }
@@ -81,12 +73,7 @@ export default function ConstraintsPage() {
       {error && <div className="alert alert-error" role="alert">{error}</div>}
       {notice && <div className="alert alert-success" role="status">{notice}</div>}
 
-      {accessDenied ? (
-        <div className="card constraint-note">
-          <h2>Coordinator access required</h2>
-          <p>Constraint changes are restricted to coordinator and administrator accounts. Ask an administrator to grant coordinator access.</p>
-        </div>
-      ) : loading ? (
+      {loading ? (
         <div className="card">Loading active constraint profile…</div>
       ) : profile && (
         <>
@@ -137,7 +124,7 @@ export default function ConstraintsPage() {
                 required
                 value={reason}
                 onChange={(event) => setReason(event.target.value)}
-                placeholder="For example: Approved by the department coordinator for Semester V."
+                placeholder="For example: Approved by the department for Semester V."
               />
             </div>
 

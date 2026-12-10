@@ -119,7 +119,7 @@ export default function GeneratePage() {
           <div className="form-group"><label>Scheduling scope</label>
             <select value={semester} onChange={e => setSemester(e.target.value)}>
               {SEMESTERS.map(value => <option key={value} value={value}>
-                Semester {SEMESTER_ROMAN[value]}{[3, 5].includes(value) ? ' — ready for mapping review' : ' — coordinator mapping required'}
+                Semester {SEMESTER_ROMAN[value]}{[3, 5].includes(value) ? ' — ready for mapping review' : ' — mapping setup required'}
               </option>)}
               <option value="all">All imported semesters</option>
             </select>
@@ -139,7 +139,7 @@ export default function GeneratePage() {
       <div className="card planning-guide" style={{ marginBottom: '1.5rem' }}>
         <h3>How optimisation works</h3>
         <p><strong>Keep “Balanced week” selected.</strong> Google CP-SAT searches for a valid timetable while preferring a wider weekly spread, separate course days, and better-fitting rooms.</p>
-        <p>The non-negotiable rules still apply in both modes: room/faculty conflicts, the course credit count, recess/lunch blocks, and no unnecessary student gaps. The latest first-class start time follows the active coordinator constraint profile{constraintProfile ? ` (${constraintProfile.config.LATEST_SECTION_START_TIME})` : ''}.</p>
+        <p>The non-negotiable rules still apply in both modes: room/faculty conflicts, the course credit count, recess/lunch blocks, and no unnecessary student gaps. The latest first-class start time follows the active constraint profile{constraintProfile ? ` (${constraintProfile.config.LATEST_SECTION_START_TIME})` : ''}.</p>
         {constraintProfile && <p>Active constraint profile v{constraintProfile.version}: section daily limit {constraintProfile.config.MAX_SECTION_DAILY_HOURS}, lecture daily limit {constraintProfile.config.MAX_LECTURE_PERIODS_PER_DAY}, consecutive-period limit {constraintProfile.config.MAX_CONSECUTIVE_PERIODS}, and teacher daily limit {constraintProfile.config.MAX_TEACHER_DAILY_HOURS}.</p>}
         <p>For a large real-college import, leave the timeout at 30 seconds initially. Increase it to 60–90 seconds only if the result reports a timeout or a real resource bottleneck.</p>
       </div>

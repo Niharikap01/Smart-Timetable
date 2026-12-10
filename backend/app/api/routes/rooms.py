@@ -2,7 +2,6 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from typing import List, Optional
 from app.database.session import get_db
-from app.core.security import require_coordinator
 from app.models.room import Room
 from app.schemas.room import RoomCreate, RoomUpdate, RoomResponse
 
@@ -27,7 +26,7 @@ def get_room(room_id: int, db: Session = Depends(get_db)):
     return r
 
 
-@router.post("/", response_model=RoomResponse, status_code=201, dependencies=[Depends(require_coordinator)])
+@router.post("/", response_model=RoomResponse, status_code=201)
 def create_room(data: RoomCreate, db: Session = Depends(get_db)):
     if db.query(Room).filter(Room.room_number == data.room_number).first():
         raise HTTPException(409, "Room number already exists")
@@ -38,7 +37,7 @@ def create_room(data: RoomCreate, db: Session = Depends(get_db)):
     return r
 
 
-@router.put("/{room_id}", response_model=RoomResponse, dependencies=[Depends(require_coordinator)])
+@router.put("/{room_id}", response_model=RoomResponse)
 def update_room(room_id: int, data: RoomUpdate, db: Session = Depends(get_db)):
     r = db.query(Room).get(room_id)
     if not r:
@@ -50,7 +49,7 @@ def update_room(room_id: int, data: RoomUpdate, db: Session = Depends(get_db)):
     return r
 
 
-@router.delete("/{room_id}", dependencies=[Depends(require_coordinator)])
+@router.delete("/{room_id}")
 def delete_room(room_id: int, db: Session = Depends(get_db)):
     r = db.query(Room).get(room_id)
     if not r:

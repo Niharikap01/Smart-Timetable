@@ -1,6 +1,6 @@
 # Smart Department Timetable, Classroom Allotment and Real-Time Vacancy System
 
-An academic scheduling web application for generating department timetables and assigning classrooms. It schedules weekly course sessions against faculty, section, room, timeslot and department constraints. The system also provides timetable views, coordinator editing tools and a room-vacancy dashboard with WebSocket updates.
+An academic scheduling web application for generating department timetables and assigning classrooms. It schedules weekly course sessions against faculty, section, room, timeslot and department constraints. The system also provides timetable views, timetable editing tools and a room-vacancy dashboard with WebSocket updates.
 
 ## Project at a Glance
 
@@ -20,7 +20,7 @@ An academic scheduling web application for generating department timetables and 
 - Import CSV and Excel data through templates; import supported coordinator teaching-load workbooks.
 - View timetables by section, teacher or room, and print timetable views.
 - Search timetable entities. In Teacher View, entries whose employee ID begins with `FACULTY_` are hidden from the selector. This only filters the displayed options; it does not delete or modify teacher records.
-- Let authorized coordinators preview timetable changes against constraints before saving them.
+- Let users preview timetable changes against constraints before saving them.
 - View room vacancy cards with filters and search; changes to a saved schedule refresh the vacancy information.
 - Review the constraint profile and generation status, including hard violations, quality score and runtime.
 
@@ -37,7 +37,7 @@ An academic scheduling web application for generating department timetables and 
 - Match classrooms to course room types and required capacities.
 - Respect weekly teaching loads, faculty availability, reserved periods and multi-period lab sessions.
 - Improve timetable quality by distributing classes through the week and reducing idle gaps where possible.
-- Provide timetable views and up-to-date room vacancy information for users and coordinators.
+- Provide timetable views and up-to-date room vacancy information for users.
 
 ### 3. Algorithm / Flowchart / Block Diagram
 
@@ -84,7 +84,7 @@ These figures describe the database snapshot available when this README was upda
 
 ### 6. Conclusion
 
-The project automates timetable creation and classroom allocation while checking department rules and preventing scheduling conflicts. Its administrative pages support data management and imports, while timetable views and coordinator editing tools make schedules easier to review and maintain. The vacancy dashboard presents room availability derived from the saved timetable and refreshes when schedule changes are saved.
+The project automates timetable creation and classroom allocation while checking department rules and preventing scheduling conflicts. Its administrative pages support data management and imports, while timetable views and timetable editing tools make schedules easier to review and maintain. The vacancy dashboard presents room availability derived from the saved timetable and refreshes when schedule changes are saved.
 
 ### 7. Future Scope
 
@@ -102,7 +102,7 @@ React + Vite
     └── Vacancy WebSocket connection │
                                      ▼
                                   FastAPI
-    ├── Timetable, data import and coordinator APIs
+    ├── Timetable, data import and timetable management APIs
     ├── OR-Tools CP-SAT scheduler
     ├── CSP backtracking fallback
     ├── 22 modular constraint checks and soft scorer

@@ -1,4 +1,4 @@
-"""Coordinator edit layer: validate and apply single-session moves/swaps on a published timetable.
+"""Timetable edit layer: validate and apply single-session moves/swaps on a published timetable.
 
 Every edit is checked against the SAME 20 hard constraints the solver uses,
 via the shared validate_schedule() checker. Edits are rejected with precise

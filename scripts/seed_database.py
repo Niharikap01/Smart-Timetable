@@ -11,8 +11,7 @@ from datetime import time
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "backend"))
 from app.database.session import Base, SessionLocal, engine
 from app.models import (Course, GeneratedSchedule, ReservedSlot, Room, Section,
-                        Teacher, TeacherAvailability, Timeslot, TimetableSession, User)
-from app.core.security import hash_password
+                        Teacher, TeacherAvailability, Timeslot, TimetableSession)
 
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
 SLOT_TIMES = [(9, 10), (10, 11), (11, 12), (12, 13), (13, 14), (14, 15), (15, 16), (16, 17), (17, 18)]
@@ -38,10 +37,9 @@ def seed():
     Base.metadata.create_all(bind=engine)
     db = SessionLocal()
     try:
-        for model in [TimetableSession, GeneratedSchedule, ReservedSlot, TeacherAvailability, Course, Timeslot, Room, Section, Teacher, User]:
+        for model in [TimetableSession, GeneratedSchedule, ReservedSlot, TeacherAvailability, Course, Timeslot, Room, Section, Teacher]:
             db.query(model).delete()
         db.commit()
-        db.add(User(username="admin", hashed_password=hash_password("admin123"), is_admin=True))
         teachers = {}
         for index, name in enumerate(sorted({n for row in SECTION_FACULTY.values() for n in row} | {n for row in LAB_FACULTY.values() for n in row}), 1):
             teacher = Teacher(name=name, employee_id=f"WORKBOOK-{index:03d}", email=f"workbook-{index:03d}@pending.local", faculty_type="regular")

@@ -1,0 +1,375 @@
+﻿course_code,course_name,course_type,weekly_sessions,duration,section_name,teacher_employee_id,required_room_type,priority,active,link_group,batch_label
+25CS01TH0401,Compiler Design,lecture,3,1,CSE-4A1,DUMMY-FAC-019,lecture,5,true,,
+25CS01TP0402,Database Management System,lecture,3,1,CSE-4A1,DUMMY-FAC-032,lecture,5,true,,
+25CS01TP0403,Artificial Intelligence,lecture,3,1,CSE-4A1,DUMMY-FAC-045,lecture,5,true,,
+25CSOEC01TH04,Open Elective-II (DUMMY section assignment),lecture,1,1,CSE-4A1,DUMMY-FAC-068,lecture,5,true,,
+25CS01PR0406,"Creativity, Innovation & Design Thinking",lecture,1,1,CSE-4A1,DUMMY-FAC-055,lecture,5,true,,
+DUMMY-IV-COMPILER-LAB,Compiler Design Practical (DUMMY code),lab,2,2,CSE-4A1,DUMMY-FAC-045,lab,8,true,DUMMY-4-CSE-4A1-COMP-LAB,B1/B2
+DUMMY-IV-COMPILER-LAB,Compiler Design Practical (DUMMY code),lab,2,2,CSE-4A1,DUMMY-FAC-046,lab,8,true,DUMMY-4-CSE-4A1-COMP-LAB,B3/B4
+DUMMY-IV-DBMS-LAB,Database Management System Lab (DUMMY code),lab,2,2,CSE-4A1,DUMMY-FAC-071,lab,8,true,DUMMY-4-CSE-4A1-DBMS-LAB,B1/B2
+DUMMY-IV-DBMS-LAB,Database Management System Lab (DUMMY code),lab,2,2,CSE-4A1,DUMMY-FAC-072,lab,8,true,DUMMY-4-CSE-4A1-DBMS-LAB,B3/B4
+DUMMY-IV-AI-LAB,Artificial Intelligence Lab (DUMMY code),lab,2,2,CSE-4A1,DUMMY-FAC-019,lab,8,true,DUMMY-4-CSE-4A1-AI-LAB,B1/B2
+DUMMY-IV-AI-LAB,Artificial Intelligence Lab (DUMMY code),lab,2,2,CSE-4A1,DUMMY-FAC-020,lab,8,true,DUMMY-4-CSE-4A1-AI-LAB,B3/B4
+DUMMY-IV-SL2-DATA,Software Laboratory II - Data Exploration and Handling (DUMMY section option),lab,1,2,CSE-4A1,DUMMY-FAC-107,lab,8,true,DUMMY-4-CSE-4A1-SL2-LAB,B1/B2
+DUMMY-IV-SL2-DATA,Software Laboratory II - Data Exploration and Handling (DUMMY section option),lab,1,2,CSE-4A1,DUMMY-FAC-108,lab,8,true,DUMMY-4-CSE-4A1-SL2-LAB,B3/B4
+25CS01PR0405,Community Engagement Project,lab,1,2,CSE-4A1,DUMMY-FAC-043,lab,8,true,DUMMY-4-CSE-4A1-CEP,B1/B2
+25CS01PR0405,Community Engagement Project,lab,1,2,CSE-4A1,DUMMY-FAC-044,lab,8,true,DUMMY-4-CSE-4A1-CEP,B3/B4
+25CS01PR0407,Basic Competitive Coding (DUMMY uses 2 practical hours),lab,1,2,CSE-4A1,DUMMY-FAC-069,lab,8,true,DUMMY-4-CSE-4A1-BCC,B1/B2
+25CS01PR0407,Basic Competitive Coding (DUMMY uses 2 practical hours),lab,1,2,CSE-4A1,DUMMY-FAC-070,lab,8,true,DUMMY-4-CSE-4A1-BCC,B3/B4
+25CS01TH0401,Compiler Design,lecture,3,1,CSE-4A2,DUMMY-FAC-024,lecture,5,true,,
+25CS01TP0402,Database Management System,lecture,3,1,CSE-4A2,DUMMY-FAC-037,lecture,5,true,,
+25CS01TP0403,Artificial Intelligence,lecture,3,1,CSE-4A2,DUMMY-FAC-050,lecture,5,true,,
+25CSOEC01TH04,Open Elective-II (DUMMY section assignment),lecture,1,1,CSE-4A2,DUMMY-FAC-073,lecture,5,true,,
+25CS01PR0406,"Creativity, Innovation & Design Thinking",lecture,1,1,CSE-4A2,DUMMY-FAC-060,lecture,5,true,,
+DUMMY-IV-COMPILER-LAB,Compiler Design Practical (DUMMY code),lab,2,2,CSE-4A2,DUMMY-FAC-055,lab,8,true,DUMMY-4-CSE-4A2-COMP-LAB,B1/B2
+DUMMY-IV-COMPILER-LAB,Compiler Design Practical (DUMMY code),lab,2,2,CSE-4A2,DUMMY-FAC-056,lab,8,true,DUMMY-4-CSE-4A2-COMP-LAB,B3/B4
+DUMMY-IV-DBMS-LAB,Database Management System Lab (DUMMY code),lab,2,2,CSE-4A2,DUMMY-FAC-081,lab,8,true,DUMMY-4-CSE-4A2-DBMS-LAB,B1/B2
+DUMMY-IV-DBMS-LAB,Database Management System Lab (DUMMY code),lab,2,2,CSE-4A2,DUMMY-FAC-082,lab,8,true,DUMMY-4-CSE-4A2-DBMS-LAB,B3/B4
+DUMMY-IV-AI-LAB,Artificial Intelligence Lab (DUMMY code),lab,2,2,CSE-4A2,DUMMY-FAC-029,lab,8,true,DUMMY-4-CSE-4A2-AI-LAB,B1/B2
+DUMMY-IV-AI-LAB,Artificial Intelligence Lab (DUMMY code),lab,2,2,CSE-4A2,DUMMY-FAC-030,lab,8,true,DUMMY-4-CSE-4A2-AI-LAB,B3/B4
+DUMMY-IV-SL2-WEB,Software Laboratory II - Web Programming (DUMMY section option),lab,1,2,CSE-4A2,DUMMY-FAC-117,lab,8,true,DUMMY-4-CSE-4A2-SL2-LAB,B1/B2
+DUMMY-IV-SL2-WEB,Software Laboratory II - Web Programming (DUMMY section option),lab,1,2,CSE-4A2,DUMMY-FAC-118,lab,8,true,DUMMY-4-CSE-4A2-SL2-LAB,B3/B4
+25CS01PR0405,Community Engagement Project,lab,1,2,CSE-4A2,DUMMY-FAC-053,lab,8,true,DUMMY-4-CSE-4A2-CEP,B1/B2
+25CS01PR0405,Community Engagement Project,lab,1,2,CSE-4A2,DUMMY-FAC-054,lab,8,true,DUMMY-4-CSE-4A2-CEP,B3/B4
+25CS01PR0407,Basic Competitive Coding (DUMMY uses 2 practical hours),lab,1,2,CSE-4A2,DUMMY-FAC-079,lab,8,true,DUMMY-4-CSE-4A2-BCC,B1/B2
+25CS01PR0407,Basic Competitive Coding (DUMMY uses 2 practical hours),lab,1,2,CSE-4A2,DUMMY-FAC-080,lab,8,true,DUMMY-4-CSE-4A2-BCC,B3/B4
+25CS01TH0401,Compiler Design,lecture,3,1,CSE-4A3,DUMMY-FAC-025,lecture,5,true,,
+25CS01TP0402,Database Management System,lecture,3,1,CSE-4A3,DUMMY-FAC-038,lecture,5,true,,
+25CS01TP0403,Artificial Intelligence,lecture,3,1,CSE-4A3,DUMMY-FAC-051,lecture,5,true,,
+25CSOEC01TH04,Open Elective-II (DUMMY section assignment),lecture,1,1,CSE-4A3,DUMMY-FAC-074,lecture,5,true,,
+25CS01PR0406,"Creativity, Innovation & Design Thinking",lecture,1,1,CSE-4A3,DUMMY-FAC-061,lecture,5,true,,
+DUMMY-IV-COMPILER-LAB,Compiler Design Practical (DUMMY code),lab,2,2,CSE-4A3,DUMMY-FAC-057,lab,8,true,DUMMY-4-CSE-4A3-COMP-LAB,B1/B2
+DUMMY-IV-COMPILER-LAB,Compiler Design Practical (DUMMY code),lab,2,2,CSE-4A3,DUMMY-FAC-058,lab,8,true,DUMMY-4-CSE-4A3-COMP-LAB,B3/B4
+DUMMY-IV-DBMS-LAB,Database Management System Lab (DUMMY code),lab,2,2,CSE-4A3,DUMMY-FAC-083,lab,8,true,DUMMY-4-CSE-4A3-DBMS-LAB,B1/B2
+DUMMY-IV-DBMS-LAB,Database Management System Lab (DUMMY code),lab,2,2,CSE-4A3,DUMMY-FAC-084,lab,8,true,DUMMY-4-CSE-4A3-DBMS-LAB,B3/B4
+DUMMY-IV-AI-LAB,Artificial Intelligence Lab (DUMMY code),lab,2,2,CSE-4A3,DUMMY-FAC-031,lab,8,true,DUMMY-4-CSE-4A3-AI-LAB,B1/B2
+DUMMY-IV-AI-LAB,Artificial Intelligence Lab (DUMMY code),lab,2,2,CSE-4A3,DUMMY-FAC-032,lab,8,true,DUMMY-4-CSE-4A3-AI-LAB,B3/B4
+DUMMY-IV-SL2-AIML,Software Laboratory II - Open-Source Tools for AIML (DUMMY section option),lab,1,2,CSE-4A3,DUMMY-FAC-097,lab,8,true,DUMMY-4-CSE-4A3-SL2-LAB,B1/B2
+DUMMY-IV-SL2-AIML,Software Laboratory II - Open-Source Tools for AIML (DUMMY section option),lab,1,2,CSE-4A3,DUMMY-FAC-098,lab,8,true,DUMMY-4-CSE-4A3-SL2-LAB,B3/B4
+25CS01PR0405,Community Engagement Project,lab,1,2,CSE-4A3,DUMMY-FAC-055,lab,8,true,DUMMY-4-CSE-4A3-CEP,B1/B2
+25CS01PR0405,Community Engagement Project,lab,1,2,CSE-4A3,DUMMY-FAC-056,lab,8,true,DUMMY-4-CSE-4A3-CEP,B3/B4
+25CS01PR0407,Basic Competitive Coding (DUMMY uses 2 practical hours),lab,1,2,CSE-4A3,DUMMY-FAC-081,lab,8,true,DUMMY-4-CSE-4A3-BCC,B1/B2
+25CS01PR0407,Basic Competitive Coding (DUMMY uses 2 practical hours),lab,1,2,CSE-4A3,DUMMY-FAC-082,lab,8,true,DUMMY-4-CSE-4A3-BCC,B3/B4
+25CS01TH0401,Compiler Design,lecture,3,1,CSE-4A4,DUMMY-FAC-026,lecture,5,true,,
+25CS01TP0402,Database Management System,lecture,3,1,CSE-4A4,DUMMY-FAC-039,lecture,5,true,,
+25CS01TP0403,Artificial Intelligence,lecture,3,1,CSE-4A4,DUMMY-FAC-052,lecture,5,true,,
+25CSOEC01TH04,Open Elective-II (DUMMY section assignment),lecture,1,1,CSE-4A4,DUMMY-FAC-075,lecture,5,true,,
+25CS01PR0406,"Creativity, Innovation & Design Thinking",lecture,1,1,CSE-4A4,DUMMY-FAC-062,lecture,5,true,,
+DUMMY-IV-COMPILER-LAB,Compiler Design Practical (DUMMY code),lab,2,2,CSE-4A4,DUMMY-FAC-059,lab,8,true,DUMMY-4-CSE-4A4-COMP-LAB,B1/B2
+DUMMY-IV-COMPILER-LAB,Compiler Design Practical (DUMMY code),lab,2,2,CSE-4A4,DUMMY-FAC-060,lab,8,true,DUMMY-4-CSE-4A4-COMP-LAB,B3/B4
+DUMMY-IV-DBMS-LAB,Database Management System Lab (DUMMY code),lab,2,2,CSE-4A4,DUMMY-FAC-085,lab,8,true,DUMMY-4-CSE-4A4-DBMS-LAB,B1/B2
+DUMMY-IV-DBMS-LAB,Database Management System Lab (DUMMY code),lab,2,2,CSE-4A4,DUMMY-FAC-086,lab,8,true,DUMMY-4-CSE-4A4-DBMS-LAB,B3/B4
+DUMMY-IV-AI-LAB,Artificial Intelligence Lab (DUMMY code),lab,2,2,CSE-4A4,DUMMY-FAC-033,lab,8,true,DUMMY-4-CSE-4A4-AI-LAB,B1/B2
+DUMMY-IV-AI-LAB,Artificial Intelligence Lab (DUMMY code),lab,2,2,CSE-4A4,DUMMY-FAC-034,lab,8,true,DUMMY-4-CSE-4A4-AI-LAB,B3/B4
+DUMMY-IV-SL2-CYBER,Software Laboratory II - Open-Source Tools for Cyber Security (DUMMY section option),lab,1,2,CSE-4A4,DUMMY-FAC-103,lab,8,true,DUMMY-4-CSE-4A4-SL2-LAB,B1/B2
+DUMMY-IV-SL2-CYBER,Software Laboratory II - Open-Source Tools for Cyber Security (DUMMY section option),lab,1,2,CSE-4A4,DUMMY-FAC-104,lab,8,true,DUMMY-4-CSE-4A4-SL2-LAB,B3/B4
+25CS01PR0405,Community Engagement Project,lab,1,2,CSE-4A4,DUMMY-FAC-057,lab,8,true,DUMMY-4-CSE-4A4-CEP,B1/B2
+25CS01PR0405,Community Engagement Project,lab,1,2,CSE-4A4,DUMMY-FAC-058,lab,8,true,DUMMY-4-CSE-4A4-CEP,B3/B4
+25CS01PR0407,Basic Competitive Coding (DUMMY uses 2 practical hours),lab,1,2,CSE-4A4,DUMMY-FAC-083,lab,8,true,DUMMY-4-CSE-4A4-BCC,B1/B2
+25CS01PR0407,Basic Competitive Coding (DUMMY uses 2 practical hours),lab,1,2,CSE-4A4,DUMMY-FAC-084,lab,8,true,DUMMY-4-CSE-4A4-BCC,B3/B4
+25CS01TH0401,Compiler Design,lecture,3,1,CSE-4A5,DUMMY-FAC-027,lecture,5,true,,
+25CS01TP0402,Database Management System,lecture,3,1,CSE-4A5,DUMMY-FAC-040,lecture,5,true,,
+25CS01TP0403,Artificial Intelligence,lecture,3,1,CSE-4A5,DUMMY-FAC-053,lecture,5,true,,
+25CSOEC01TH04,Open Elective-II (DUMMY section assignment),lecture,1,1,CSE-4A5,DUMMY-FAC-076,lecture,5,true,,
+25CS01PR0406,"Creativity, Innovation & Design Thinking",lecture,1,1,CSE-4A5,DUMMY-FAC-063,lecture,5,true,,
+DUMMY-IV-COMPILER-LAB,Compiler Design Practical (DUMMY code),lab,2,2,CSE-4A5,DUMMY-FAC-061,lab,8,true,DUMMY-4-CSE-4A5-COMP-LAB,B1/B2
+DUMMY-IV-COMPILER-LAB,Compiler Design Practical (DUMMY code),lab,2,2,CSE-4A5,DUMMY-FAC-062,lab,8,true,DUMMY-4-CSE-4A5-COMP-LAB,B3/B4
+DUMMY-IV-DBMS-LAB,Database Management System Lab (DUMMY code),lab,2,2,CSE-4A5,DUMMY-FAC-087,lab,8,true,DUMMY-4-CSE-4A5-DBMS-LAB,B1/B2
+DUMMY-IV-DBMS-LAB,Database Management System Lab (DUMMY code),lab,2,2,CSE-4A5,DUMMY-FAC-088,lab,8,true,DUMMY-4-CSE-4A5-DBMS-LAB,B3/B4
+DUMMY-IV-AI-LAB,Artificial Intelligence Lab (DUMMY code),lab,2,2,CSE-4A5,DUMMY-FAC-035,lab,8,true,DUMMY-4-CSE-4A5-AI-LAB,B1/B2
+DUMMY-IV-AI-LAB,Artificial Intelligence Lab (DUMMY code),lab,2,2,CSE-4A5,DUMMY-FAC-036,lab,8,true,DUMMY-4-CSE-4A5-AI-LAB,B3/B4
+DUMMY-IV-SL2-DATA,Software Laboratory II - Data Exploration and Handling (DUMMY section option),lab,1,2,CSE-4A5,DUMMY-FAC-111,lab,8,true,DUMMY-4-CSE-4A5-SL2-LAB,B1/B2
+DUMMY-IV-SL2-DATA,Software Laboratory II - Data Exploration and Handling (DUMMY section option),lab,1,2,CSE-4A5,DUMMY-FAC-112,lab,8,true,DUMMY-4-CSE-4A5-SL2-LAB,B3/B4
+25CS01PR0405,Community Engagement Project,lab,1,2,CSE-4A5,DUMMY-FAC-059,lab,8,true,DUMMY-4-CSE-4A5-CEP,B1/B2
+25CS01PR0405,Community Engagement Project,lab,1,2,CSE-4A5,DUMMY-FAC-060,lab,8,true,DUMMY-4-CSE-4A5-CEP,B3/B4
+25CS01PR0407,Basic Competitive Coding (DUMMY uses 2 practical hours),lab,1,2,CSE-4A5,DUMMY-FAC-085,lab,8,true,DUMMY-4-CSE-4A5-BCC,B1/B2
+25CS01PR0407,Basic Competitive Coding (DUMMY uses 2 practical hours),lab,1,2,CSE-4A5,DUMMY-FAC-086,lab,8,true,DUMMY-4-CSE-4A5-BCC,B3/B4
+25CS01TH0401,Compiler Design,lecture,3,1,CSE-4A6,DUMMY-FAC-028,lecture,5,true,,
+25CS01TP0402,Database Management System,lecture,3,1,CSE-4A6,DUMMY-FAC-041,lecture,5,true,,
+25CS01TP0403,Artificial Intelligence,lecture,3,1,CSE-4A6,DUMMY-FAC-054,lecture,5,true,,
+25CSOEC01TH04,Open Elective-II (DUMMY section assignment),lecture,1,1,CSE-4A6,DUMMY-FAC-077,lecture,5,true,,
+25CS01PR0406,"Creativity, Innovation & Design Thinking",lecture,1,1,CSE-4A6,DUMMY-FAC-064,lecture,5,true,,
+DUMMY-IV-COMPILER-LAB,Compiler Design Practical (DUMMY code),lab,2,2,CSE-4A6,DUMMY-FAC-063,lab,8,true,DUMMY-4-CSE-4A6-COMP-LAB,B1/B2
+DUMMY-IV-COMPILER-LAB,Compiler Design Practical (DUMMY code),lab,2,2,CSE-4A6,DUMMY-FAC-064,lab,8,true,DUMMY-4-CSE-4A6-COMP-LAB,B3/B4
+DUMMY-IV-DBMS-LAB,Database Management System Lab (DUMMY code),lab,2,2,CSE-4A6,DUMMY-FAC-089,lab,8,true,DUMMY-4-CSE-4A6-DBMS-LAB,B1/B2
+DUMMY-IV-DBMS-LAB,Database Management System Lab (DUMMY code),lab,2,2,CSE-4A6,DUMMY-FAC-090,lab,8,true,DUMMY-4-CSE-4A6-DBMS-LAB,B3/B4
+DUMMY-IV-AI-LAB,Artificial Intelligence Lab (DUMMY code),lab,2,2,CSE-4A6,DUMMY-FAC-037,lab,8,true,DUMMY-4-CSE-4A6-AI-LAB,B1/B2
+DUMMY-IV-AI-LAB,Artificial Intelligence Lab (DUMMY code),lab,2,2,CSE-4A6,DUMMY-FAC-038,lab,8,true,DUMMY-4-CSE-4A6-AI-LAB,B3/B4
+DUMMY-IV-SL2-WEB,Software Laboratory II - Web Programming (DUMMY section option),lab,1,2,CSE-4A6,DUMMY-FAC-119,lab,8,true,DUMMY-4-CSE-4A6-SL2-LAB,B1/B2
+DUMMY-IV-SL2-WEB,Software Laboratory II - Web Programming (DUMMY section option),lab,1,2,CSE-4A6,DUMMY-FAC-120,lab,8,true,DUMMY-4-CSE-4A6-SL2-LAB,B3/B4
+25CS01PR0405,Community Engagement Project,lab,1,2,CSE-4A6,DUMMY-FAC-061,lab,8,true,DUMMY-4-CSE-4A6-CEP,B1/B2
+25CS01PR0405,Community Engagement Project,lab,1,2,CSE-4A6,DUMMY-FAC-062,lab,8,true,DUMMY-4-CSE-4A6-CEP,B3/B4
+25CS01PR0407,Basic Competitive Coding (DUMMY uses 2 practical hours),lab,1,2,CSE-4A6,DUMMY-FAC-087,lab,8,true,DUMMY-4-CSE-4A6-BCC,B1/B2
+25CS01PR0407,Basic Competitive Coding (DUMMY uses 2 practical hours),lab,1,2,CSE-4A6,DUMMY-FAC-088,lab,8,true,DUMMY-4-CSE-4A6-BCC,B3/B4
+25CS01TH0401,Compiler Design,lecture,3,1,CSE-4A7,DUMMY-FAC-029,lecture,5,true,,
+25CS01TP0402,Database Management System,lecture,3,1,CSE-4A7,DUMMY-FAC-042,lecture,5,true,,
+25CS01TP0403,Artificial Intelligence,lecture,3,1,CSE-4A7,DUMMY-FAC-055,lecture,5,true,,
+25CSOEC01TH04,Open Elective-II (DUMMY section assignment),lecture,1,1,CSE-4A7,DUMMY-FAC-078,lecture,5,true,,
+25CS01PR0406,"Creativity, Innovation & Design Thinking",lecture,1,1,CSE-4A7,DUMMY-FAC-065,lecture,5,true,,
+DUMMY-IV-COMPILER-LAB,Compiler Design Practical (DUMMY code),lab,2,2,CSE-4A7,DUMMY-FAC-065,lab,8,true,DUMMY-4-CSE-4A7-COMP-LAB,B1/B2
+DUMMY-IV-COMPILER-LAB,Compiler Design Practical (DUMMY code),lab,2,2,CSE-4A7,DUMMY-FAC-066,lab,8,true,DUMMY-4-CSE-4A7-COMP-LAB,B3/B4
+DUMMY-IV-DBMS-LAB,Database Management System Lab (DUMMY code),lab,2,2,CSE-4A7,DUMMY-FAC-091,lab,8,true,DUMMY-4-CSE-4A7-DBMS-LAB,B1/B2
+DUMMY-IV-DBMS-LAB,Database Management System Lab (DUMMY code),lab,2,2,CSE-4A7,DUMMY-FAC-092,lab,8,true,DUMMY-4-CSE-4A7-DBMS-LAB,B3/B4
+DUMMY-IV-AI-LAB,Artificial Intelligence Lab (DUMMY code),lab,2,2,CSE-4A7,DUMMY-FAC-039,lab,8,true,DUMMY-4-CSE-4A7-AI-LAB,B1/B2
+DUMMY-IV-AI-LAB,Artificial Intelligence Lab (DUMMY code),lab,2,2,CSE-4A7,DUMMY-FAC-040,lab,8,true,DUMMY-4-CSE-4A7-AI-LAB,B3/B4
+DUMMY-IV-SL2-AIML,Software Laboratory II - Open-Source Tools for AIML (DUMMY section option),lab,1,2,CSE-4A7,DUMMY-FAC-099,lab,8,true,DUMMY-4-CSE-4A7-SL2-LAB,B1/B2
+DUMMY-IV-SL2-AIML,Software Laboratory II - Open-Source Tools for AIML (DUMMY section option),lab,1,2,CSE-4A7,DUMMY-FAC-100,lab,8,true,DUMMY-4-CSE-4A7-SL2-LAB,B3/B4
+25CS01PR0405,Community Engagement Project,lab,1,2,CSE-4A7,DUMMY-FAC-063,lab,8,true,DUMMY-4-CSE-4A7-CEP,B1/B2
+25CS01PR0405,Community Engagement Project,lab,1,2,CSE-4A7,DUMMY-FAC-064,lab,8,true,DUMMY-4-CSE-4A7-CEP,B3/B4
+25CS01PR0407,Basic Competitive Coding (DUMMY uses 2 practical hours),lab,1,2,CSE-4A7,DUMMY-FAC-089,lab,8,true,DUMMY-4-CSE-4A7-BCC,B1/B2
+25CS01PR0407,Basic Competitive Coding (DUMMY uses 2 practical hours),lab,1,2,CSE-4A7,DUMMY-FAC-090,lab,8,true,DUMMY-4-CSE-4A7-BCC,B3/B4
+25CS01TH0401,Compiler Design,lecture,3,1,CSE-4A8,DUMMY-FAC-030,lecture,5,true,,
+25CS01TP0402,Database Management System,lecture,3,1,CSE-4A8,DUMMY-FAC-043,lecture,5,true,,
+25CS01TP0403,Artificial Intelligence,lecture,3,1,CSE-4A8,DUMMY-FAC-056,lecture,5,true,,
+25CSOEC01TH04,Open Elective-II (DUMMY section assignment),lecture,1,1,CSE-4A8,DUMMY-FAC-079,lecture,5,true,,
+25CS01PR0406,"Creativity, Innovation & Design Thinking",lecture,1,1,CSE-4A8,DUMMY-FAC-066,lecture,5,true,,
+DUMMY-IV-COMPILER-LAB,Compiler Design Practical (DUMMY code),lab,2,2,CSE-4A8,DUMMY-FAC-067,lab,8,true,DUMMY-4-CSE-4A8-COMP-LAB,B1/B2
+DUMMY-IV-COMPILER-LAB,Compiler Design Practical (DUMMY code),lab,2,2,CSE-4A8,DUMMY-FAC-068,lab,8,true,DUMMY-4-CSE-4A8-COMP-LAB,B3/B4
+DUMMY-IV-DBMS-LAB,Database Management System Lab (DUMMY code),lab,2,2,CSE-4A8,DUMMY-FAC-093,lab,8,true,DUMMY-4-CSE-4A8-DBMS-LAB,B1/B2
+DUMMY-IV-DBMS-LAB,Database Management System Lab (DUMMY code),lab,2,2,CSE-4A8,DUMMY-FAC-094,lab,8,true,DUMMY-4-CSE-4A8-DBMS-LAB,B3/B4
+DUMMY-IV-AI-LAB,Artificial Intelligence Lab (DUMMY code),lab,2,2,CSE-4A8,DUMMY-FAC-041,lab,8,true,DUMMY-4-CSE-4A8-AI-LAB,B1/B2
+DUMMY-IV-AI-LAB,Artificial Intelligence Lab (DUMMY code),lab,2,2,CSE-4A8,DUMMY-FAC-042,lab,8,true,DUMMY-4-CSE-4A8-AI-LAB,B3/B4
+DUMMY-IV-SL2-CYBER,Software Laboratory II - Open-Source Tools for Cyber Security (DUMMY section option),lab,1,2,CSE-4A8,DUMMY-FAC-105,lab,8,true,DUMMY-4-CSE-4A8-SL2-LAB,B1/B2
+DUMMY-IV-SL2-CYBER,Software Laboratory II - Open-Source Tools for Cyber Security (DUMMY section option),lab,1,2,CSE-4A8,DUMMY-FAC-106,lab,8,true,DUMMY-4-CSE-4A8-SL2-LAB,B3/B4
+25CS01PR0405,Community Engagement Project,lab,1,2,CSE-4A8,DUMMY-FAC-065,lab,8,true,DUMMY-4-CSE-4A8-CEP,B1/B2
+25CS01PR0405,Community Engagement Project,lab,1,2,CSE-4A8,DUMMY-FAC-066,lab,8,true,DUMMY-4-CSE-4A8-CEP,B3/B4
+25CS01PR0407,Basic Competitive Coding (DUMMY uses 2 practical hours),lab,1,2,CSE-4A8,DUMMY-FAC-091,lab,8,true,DUMMY-4-CSE-4A8-BCC,B1/B2
+25CS01PR0407,Basic Competitive Coding (DUMMY uses 2 practical hours),lab,1,2,CSE-4A8,DUMMY-FAC-092,lab,8,true,DUMMY-4-CSE-4A8-BCC,B3/B4
+25CS01TH0401,Compiler Design,lecture,3,1,CSE-4A9,DUMMY-FAC-031,lecture,5,true,,
+25CS01TP0402,Database Management System,lecture,3,1,CSE-4A9,DUMMY-FAC-044,lecture,5,true,,
+25CS01TP0403,Artificial Intelligence,lecture,3,1,CSE-4A9,DUMMY-FAC-057,lecture,5,true,,
+25CSOEC01TH04,Open Elective-II (DUMMY section assignment),lecture,1,1,CSE-4A9,DUMMY-FAC-080,lecture,5,true,,
+25CS01PR0406,"Creativity, Innovation & Design Thinking",lecture,1,1,CSE-4A9,DUMMY-FAC-067,lecture,5,true,,
+DUMMY-IV-COMPILER-LAB,Compiler Design Practical (DUMMY code),lab,2,2,CSE-4A9,DUMMY-FAC-069,lab,8,true,DUMMY-4-CSE-4A9-COMP-LAB,B1/B2
+DUMMY-IV-COMPILER-LAB,Compiler Design Practical (DUMMY code),lab,2,2,CSE-4A9,DUMMY-FAC-070,lab,8,true,DUMMY-4-CSE-4A9-COMP-LAB,B3/B4
+DUMMY-IV-DBMS-LAB,Database Management System Lab (DUMMY code),lab,2,2,CSE-4A9,DUMMY-FAC-095,lab,8,true,DUMMY-4-CSE-4A9-DBMS-LAB,B1/B2
+DUMMY-IV-DBMS-LAB,Database Management System Lab (DUMMY code),lab,2,2,CSE-4A9,DUMMY-FAC-096,lab,8,true,DUMMY-4-CSE-4A9-DBMS-LAB,B3/B4
+DUMMY-IV-AI-LAB,Artificial Intelligence Lab (DUMMY code),lab,2,2,CSE-4A9,DUMMY-FAC-043,lab,8,true,DUMMY-4-CSE-4A9-AI-LAB,B1/B2
+DUMMY-IV-AI-LAB,Artificial Intelligence Lab (DUMMY code),lab,2,2,CSE-4A9,DUMMY-FAC-044,lab,8,true,DUMMY-4-CSE-4A9-AI-LAB,B3/B4
+DUMMY-IV-SL2-DATA,Software Laboratory II - Data Exploration and Handling (DUMMY section option),lab,1,2,CSE-4A9,DUMMY-FAC-113,lab,8,true,DUMMY-4-CSE-4A9-SL2-LAB,B1/B2
+DUMMY-IV-SL2-DATA,Software Laboratory II - Data Exploration and Handling (DUMMY section option),lab,1,2,CSE-4A9,DUMMY-FAC-114,lab,8,true,DUMMY-4-CSE-4A9-SL2-LAB,B3/B4
+25CS01PR0405,Community Engagement Project,lab,1,2,CSE-4A9,DUMMY-FAC-067,lab,8,true,DUMMY-4-CSE-4A9-CEP,B1/B2
+25CS01PR0405,Community Engagement Project,lab,1,2,CSE-4A9,DUMMY-FAC-068,lab,8,true,DUMMY-4-CSE-4A9-CEP,B3/B4
+25CS01PR0407,Basic Competitive Coding (DUMMY uses 2 practical hours),lab,1,2,CSE-4A9,DUMMY-FAC-093,lab,8,true,DUMMY-4-CSE-4A9-BCC,B1/B2
+25CS01PR0407,Basic Competitive Coding (DUMMY uses 2 practical hours),lab,1,2,CSE-4A9,DUMMY-FAC-094,lab,8,true,DUMMY-4-CSE-4A9-BCC,B3/B4
+25CS01TH0401,Compiler Design,lecture,3,1,CSE-4A10,DUMMY-FAC-020,lecture,5,true,,
+25CS01TP0402,Database Management System,lecture,3,1,CSE-4A10,DUMMY-FAC-033,lecture,5,true,,
+25CS01TP0403,Artificial Intelligence,lecture,3,1,CSE-4A10,DUMMY-FAC-046,lecture,5,true,,
+25CSOEC01TH04,Open Elective-II (DUMMY section assignment),lecture,1,1,CSE-4A10,DUMMY-FAC-069,lecture,5,true,,
+25CS01PR0406,"Creativity, Innovation & Design Thinking",lecture,1,1,CSE-4A10,DUMMY-FAC-056,lecture,5,true,,
+DUMMY-IV-COMPILER-LAB,Compiler Design Practical (DUMMY code),lab,2,2,CSE-4A10,DUMMY-FAC-047,lab,8,true,DUMMY-4-CSE-4A10-COMP-LAB,B1/B2
+DUMMY-IV-COMPILER-LAB,Compiler Design Practical (DUMMY code),lab,2,2,CSE-4A10,DUMMY-FAC-048,lab,8,true,DUMMY-4-CSE-4A10-COMP-LAB,B3/B4
+DUMMY-IV-DBMS-LAB,Database Management System Lab (DUMMY code),lab,2,2,CSE-4A10,DUMMY-FAC-073,lab,8,true,DUMMY-4-CSE-4A10-DBMS-LAB,B1/B2
+DUMMY-IV-DBMS-LAB,Database Management System Lab (DUMMY code),lab,2,2,CSE-4A10,DUMMY-FAC-074,lab,8,true,DUMMY-4-CSE-4A10-DBMS-LAB,B3/B4
+DUMMY-IV-AI-LAB,Artificial Intelligence Lab (DUMMY code),lab,2,2,CSE-4A10,DUMMY-FAC-021,lab,8,true,DUMMY-4-CSE-4A10-AI-LAB,B1/B2
+DUMMY-IV-AI-LAB,Artificial Intelligence Lab (DUMMY code),lab,2,2,CSE-4A10,DUMMY-FAC-022,lab,8,true,DUMMY-4-CSE-4A10-AI-LAB,B3/B4
+DUMMY-IV-SL2-WEB,Software Laboratory II - Web Programming (DUMMY section option),lab,1,2,CSE-4A10,DUMMY-FAC-115,lab,8,true,DUMMY-4-CSE-4A10-SL2-LAB,B1/B2
+DUMMY-IV-SL2-WEB,Software Laboratory II - Web Programming (DUMMY section option),lab,1,2,CSE-4A10,DUMMY-FAC-116,lab,8,true,DUMMY-4-CSE-4A10-SL2-LAB,B3/B4
+25CS01PR0405,Community Engagement Project,lab,1,2,CSE-4A10,DUMMY-FAC-045,lab,8,true,DUMMY-4-CSE-4A10-CEP,B1/B2
+25CS01PR0405,Community Engagement Project,lab,1,2,CSE-4A10,DUMMY-FAC-046,lab,8,true,DUMMY-4-CSE-4A10-CEP,B3/B4
+25CS01PR0407,Basic Competitive Coding (DUMMY uses 2 practical hours),lab,1,2,CSE-4A10,DUMMY-FAC-071,lab,8,true,DUMMY-4-CSE-4A10-BCC,B1/B2
+25CS01PR0407,Basic Competitive Coding (DUMMY uses 2 practical hours),lab,1,2,CSE-4A10,DUMMY-FAC-072,lab,8,true,DUMMY-4-CSE-4A10-BCC,B3/B4
+25CS01TH0401,Compiler Design,lecture,3,1,CSE-4A12,DUMMY-FAC-021,lecture,5,true,,
+25CS01TP0402,Database Management System,lecture,3,1,CSE-4A12,DUMMY-FAC-034,lecture,5,true,,
+25CS01TP0403,Artificial Intelligence,lecture,3,1,CSE-4A12,DUMMY-FAC-047,lecture,5,true,,
+25CSOEC01TH04,Open Elective-II (DUMMY section assignment),lecture,1,1,CSE-4A12,DUMMY-FAC-070,lecture,5,true,,
+25CS01PR0406,"Creativity, Innovation & Design Thinking",lecture,1,1,CSE-4A12,DUMMY-FAC-057,lecture,5,true,,
+DUMMY-IV-COMPILER-LAB,Compiler Design Practical (DUMMY code),lab,2,2,CSE-4A12,DUMMY-FAC-049,lab,8,true,DUMMY-4-CSE-4A12-COMP-LAB,B1/B2
+DUMMY-IV-COMPILER-LAB,Compiler Design Practical (DUMMY code),lab,2,2,CSE-4A12,DUMMY-FAC-050,lab,8,true,DUMMY-4-CSE-4A12-COMP-LAB,B3/B4
+DUMMY-IV-DBMS-LAB,Database Management System Lab (DUMMY code),lab,2,2,CSE-4A12,DUMMY-FAC-075,lab,8,true,DUMMY-4-CSE-4A12-DBMS-LAB,B1/B2
+DUMMY-IV-DBMS-LAB,Database Management System Lab (DUMMY code),lab,2,2,CSE-4A12,DUMMY-FAC-076,lab,8,true,DUMMY-4-CSE-4A12-DBMS-LAB,B3/B4
+DUMMY-IV-AI-LAB,Artificial Intelligence Lab (DUMMY code),lab,2,2,CSE-4A12,DUMMY-FAC-023,lab,8,true,DUMMY-4-CSE-4A12-AI-LAB,B1/B2
+DUMMY-IV-AI-LAB,Artificial Intelligence Lab (DUMMY code),lab,2,2,CSE-4A12,DUMMY-FAC-024,lab,8,true,DUMMY-4-CSE-4A12-AI-LAB,B3/B4
+DUMMY-IV-SL2-CYBER,Software Laboratory II - Open-Source Tools for Cyber Security (DUMMY section option),lab,1,2,CSE-4A12,DUMMY-FAC-101,lab,8,true,DUMMY-4-CSE-4A12-SL2-LAB,B1/B2
+DUMMY-IV-SL2-CYBER,Software Laboratory II - Open-Source Tools for Cyber Security (DUMMY section option),lab,1,2,CSE-4A12,DUMMY-FAC-102,lab,8,true,DUMMY-4-CSE-4A12-SL2-LAB,B3/B4
+25CS01PR0405,Community Engagement Project,lab,1,2,CSE-4A12,DUMMY-FAC-047,lab,8,true,DUMMY-4-CSE-4A12-CEP,B1/B2
+25CS01PR0405,Community Engagement Project,lab,1,2,CSE-4A12,DUMMY-FAC-048,lab,8,true,DUMMY-4-CSE-4A12-CEP,B3/B4
+25CS01PR0407,Basic Competitive Coding (DUMMY uses 2 practical hours),lab,1,2,CSE-4A12,DUMMY-FAC-073,lab,8,true,DUMMY-4-CSE-4A12-BCC,B1/B2
+25CS01PR0407,Basic Competitive Coding (DUMMY uses 2 practical hours),lab,1,2,CSE-4A12,DUMMY-FAC-074,lab,8,true,DUMMY-4-CSE-4A12-BCC,B3/B4
+25CS01TH0401,Compiler Design,lecture,3,1,CSE-4A13,DUMMY-FAC-022,lecture,5,true,,
+25CS01TP0402,Database Management System,lecture,3,1,CSE-4A13,DUMMY-FAC-035,lecture,5,true,,
+25CS01TP0403,Artificial Intelligence,lecture,3,1,CSE-4A13,DUMMY-FAC-048,lecture,5,true,,
+25CSOEC01TH04,Open Elective-II (DUMMY section assignment),lecture,1,1,CSE-4A13,DUMMY-FAC-071,lecture,5,true,,
+25CS01PR0406,"Creativity, Innovation & Design Thinking",lecture,1,1,CSE-4A13,DUMMY-FAC-058,lecture,5,true,,
+DUMMY-IV-COMPILER-LAB,Compiler Design Practical (DUMMY code),lab,2,2,CSE-4A13,DUMMY-FAC-051,lab,8,true,DUMMY-4-CSE-4A13-COMP-LAB,B1/B2
+DUMMY-IV-COMPILER-LAB,Compiler Design Practical (DUMMY code),lab,2,2,CSE-4A13,DUMMY-FAC-052,lab,8,true,DUMMY-4-CSE-4A13-COMP-LAB,B3/B4
+DUMMY-IV-DBMS-LAB,Database Management System Lab (DUMMY code),lab,2,2,CSE-4A13,DUMMY-FAC-077,lab,8,true,DUMMY-4-CSE-4A13-DBMS-LAB,B1/B2
+DUMMY-IV-DBMS-LAB,Database Management System Lab (DUMMY code),lab,2,2,CSE-4A13,DUMMY-FAC-078,lab,8,true,DUMMY-4-CSE-4A13-DBMS-LAB,B3/B4
+DUMMY-IV-AI-LAB,Artificial Intelligence Lab (DUMMY code),lab,2,2,CSE-4A13,DUMMY-FAC-025,lab,8,true,DUMMY-4-CSE-4A13-AI-LAB,B1/B2
+DUMMY-IV-AI-LAB,Artificial Intelligence Lab (DUMMY code),lab,2,2,CSE-4A13,DUMMY-FAC-026,lab,8,true,DUMMY-4-CSE-4A13-AI-LAB,B3/B4
+DUMMY-IV-SL2-DATA,Software Laboratory II - Data Exploration and Handling (DUMMY section option),lab,1,2,CSE-4A13,DUMMY-FAC-109,lab,8,true,DUMMY-4-CSE-4A13-SL2-LAB,B1/B2
+DUMMY-IV-SL2-DATA,Software Laboratory II - Data Exploration and Handling (DUMMY section option),lab,1,2,CSE-4A13,DUMMY-FAC-110,lab,8,true,DUMMY-4-CSE-4A13-SL2-LAB,B3/B4
+25CS01PR0405,Community Engagement Project,lab,1,2,CSE-4A13,DUMMY-FAC-049,lab,8,true,DUMMY-4-CSE-4A13-CEP,B1/B2
+25CS01PR0405,Community Engagement Project,lab,1,2,CSE-4A13,DUMMY-FAC-050,lab,8,true,DUMMY-4-CSE-4A13-CEP,B3/B4
+25CS01PR0407,Basic Competitive Coding (DUMMY uses 2 practical hours),lab,1,2,CSE-4A13,DUMMY-FAC-075,lab,8,true,DUMMY-4-CSE-4A13-BCC,B1/B2
+25CS01PR0407,Basic Competitive Coding (DUMMY uses 2 practical hours),lab,1,2,CSE-4A13,DUMMY-FAC-076,lab,8,true,DUMMY-4-CSE-4A13-BCC,B3/B4
+25CS01TH0401,Compiler Design,lecture,3,1,CSE-4A15,DUMMY-FAC-023,lecture,5,true,,
+25CS01TP0402,Database Management System,lecture,3,1,CSE-4A15,DUMMY-FAC-036,lecture,5,true,,
+25CS01TP0403,Artificial Intelligence,lecture,3,1,CSE-4A15,DUMMY-FAC-049,lecture,5,true,,
+25CSOEC01TH04,Open Elective-II (DUMMY section assignment),lecture,1,1,CSE-4A15,DUMMY-FAC-072,lecture,5,true,,
+25CS01PR0406,"Creativity, Innovation & Design Thinking",lecture,1,1,CSE-4A15,DUMMY-FAC-059,lecture,5,true,,
+DUMMY-IV-COMPILER-LAB,Compiler Design Practical (DUMMY code),lab,2,2,CSE-4A15,DUMMY-FAC-053,lab,8,true,DUMMY-4-CSE-4A15-COMP-LAB,B1/B2
+DUMMY-IV-COMPILER-LAB,Compiler Design Practical (DUMMY code),lab,2,2,CSE-4A15,DUMMY-FAC-054,lab,8,true,DUMMY-4-CSE-4A15-COMP-LAB,B3/B4
+DUMMY-IV-DBMS-LAB,Database Management System Lab (DUMMY code),lab,2,2,CSE-4A15,DUMMY-FAC-079,lab,8,true,DUMMY-4-CSE-4A15-DBMS-LAB,B1/B2
+DUMMY-IV-DBMS-LAB,Database Management System Lab (DUMMY code),lab,2,2,CSE-4A15,DUMMY-FAC-080,lab,8,true,DUMMY-4-CSE-4A15-DBMS-LAB,B3/B4
+DUMMY-IV-AI-LAB,Artificial Intelligence Lab (DUMMY code),lab,2,2,CSE-4A15,DUMMY-FAC-027,lab,8,true,DUMMY-4-CSE-4A15-AI-LAB,B1/B2
+DUMMY-IV-AI-LAB,Artificial Intelligence Lab (DUMMY code),lab,2,2,CSE-4A15,DUMMY-FAC-028,lab,8,true,DUMMY-4-CSE-4A15-AI-LAB,B3/B4
+DUMMY-IV-SL2-AIML,Software Laboratory II - Open-Source Tools for AIML (DUMMY section option),lab,1,2,CSE-4A15,DUMMY-FAC-095,lab,8,true,DUMMY-4-CSE-4A15-SL2-LAB,B1/B2
+DUMMY-IV-SL2-AIML,Software Laboratory II - Open-Source Tools for AIML (DUMMY section option),lab,1,2,CSE-4A15,DUMMY-FAC-096,lab,8,true,DUMMY-4-CSE-4A15-SL2-LAB,B3/B4
+25CS01PR0405,Community Engagement Project,lab,1,2,CSE-4A15,DUMMY-FAC-051,lab,8,true,DUMMY-4-CSE-4A15-CEP,B1/B2
+25CS01PR0405,Community Engagement Project,lab,1,2,CSE-4A15,DUMMY-FAC-052,lab,8,true,DUMMY-4-CSE-4A15-CEP,B3/B4
+25CS01PR0407,Basic Competitive Coding (DUMMY uses 2 practical hours),lab,1,2,CSE-4A15,DUMMY-FAC-077,lab,8,true,DUMMY-4-CSE-4A15-BCC,B1/B2
+25CS01PR0407,Basic Competitive Coding (DUMMY uses 2 practical hours),lab,1,2,CSE-4A15,DUMMY-FAC-078,lab,8,true,DUMMY-4-CSE-4A15-BCC,B3/B4
+24CS01TH0601,Deep Learning-I,lecture,3,1,CSE-6A1,DUMMY-FAC-001,lecture,5,true,,
+24CS01TH0602,Generative AI,lecture,3,1,CSE-6A1,DUMMY-FAC-010,lecture,5,true,,
+24HS02TH0601,Business Communication,lecture,1,1,CSE-6A1,DUMMY-FAC-046,lecture,5,true,,
+DUMMY-VI-PE-II,Program Elective II (DUMMY per-section placeholder),lecture,3,1,CSE-6A1,DUMMY-FAC-112,lecture,5,true,,
+DUMMY-VI-PE-III,Program Elective III (DUMMY per-section placeholder),lecture,3,1,CSE-6A1,DUMMY-FAC-001,lecture,5,true,,
+24CS01PR0601,Deep Learning-I Lab,lab,1,2,CSE-6A1,DUMMY-FAC-097,lab,8,true,DUMMY-6-CSE-6A1-DLI-LAB,B1/B2
+24CS01PR0601,Deep Learning-I Lab,lab,1,2,CSE-6A1,DUMMY-FAC-098,lab,8,true,DUMMY-6-CSE-6A1-DLI-LAB,B3/B4
+24CS01PR0602,Generative AI Lab,lab,1,2,CSE-6A1,DUMMY-FAC-115,lab,8,true,DUMMY-6-CSE-6A1-GENAI-LAB,B1/B2
+24CS01PR0602,Generative AI Lab,lab,1,2,CSE-6A1,DUMMY-FAC-116,lab,8,true,DUMMY-6-CSE-6A1-GENAI-LAB,B3/B4
+24CS01PR0605,Comprehensive Viva,lab,1,2,CSE-6A1,DUMMY-FAC-109,lab,8,true,DUMMY-6-CSE-6A1-VIVA,B1/B2
+24CS01PR0605,Comprehensive Viva,lab,1,2,CSE-6A1,DUMMY-FAC-110,lab,8,true,DUMMY-6-CSE-6A1-VIVA,B3/B4
+24HS02PR0601,Business Communication Lab,lab,1,2,CSE-6A1,DUMMY-FAC-025,lab,8,true,DUMMY-6-CSE-6A1-BC-LAB,B1/B2
+24HS02PR0601,Business Communication Lab,lab,1,2,CSE-6A1,DUMMY-FAC-026,lab,8,true,DUMMY-6-CSE-6A1-BC-LAB,B3/B4
+24CS01PR0606,Mini Project,lab,2,2,CSE-6A1,DUMMY-FAC-001,lab,8,true,DUMMY-6-CSE-6A1-MINI-PROJECT,B1/B2
+24CS01PR0606,Mini Project,lab,2,2,CSE-6A1,DUMMY-FAC-002,lab,8,true,DUMMY-6-CSE-6A1-MINI-PROJECT,B3/B4
+24CS01PR0607,Advanced Competitive Coding,lab,1,2,CSE-6A1,DUMMY-FAC-007,lab,8,true,DUMMY-6-CSE-6A1-ACC,B1/B2
+24CS01PR0607,Advanced Competitive Coding,lab,1,2,CSE-6A1,DUMMY-FAC-008,lab,8,true,DUMMY-6-CSE-6A1-ACC,B3/B4
+24CS01TH0601,Deep Learning-I,lecture,3,1,CSE-6A2,DUMMY-FAC-002,lecture,5,true,,
+24CS01TH0602,Generative AI,lecture,3,1,CSE-6A2,DUMMY-FAC-011,lecture,5,true,,
+24HS02TH0601,Business Communication,lecture,1,1,CSE-6A2,DUMMY-FAC-047,lecture,5,true,,
+DUMMY-VI-PE-II,Program Elective II (DUMMY per-section placeholder),lecture,3,1,CSE-6A2,DUMMY-FAC-113,lecture,5,true,,
+DUMMY-VI-PE-III,Program Elective III (DUMMY per-section placeholder),lecture,3,1,CSE-6A2,DUMMY-FAC-002,lecture,5,true,,
+24CS01PR0601,Deep Learning-I Lab,lab,1,2,CSE-6A2,DUMMY-FAC-099,lab,8,true,DUMMY-6-CSE-6A2-DLI-LAB,B1/B2
+24CS01PR0601,Deep Learning-I Lab,lab,1,2,CSE-6A2,DUMMY-FAC-100,lab,8,true,DUMMY-6-CSE-6A2-DLI-LAB,B3/B4
+24CS01PR0602,Generative AI Lab,lab,1,2,CSE-6A2,DUMMY-FAC-117,lab,8,true,DUMMY-6-CSE-6A2-GENAI-LAB,B1/B2
+24CS01PR0602,Generative AI Lab,lab,1,2,CSE-6A2,DUMMY-FAC-118,lab,8,true,DUMMY-6-CSE-6A2-GENAI-LAB,B3/B4
+24CS01PR0605,Comprehensive Viva,lab,1,2,CSE-6A2,DUMMY-FAC-111,lab,8,true,DUMMY-6-CSE-6A2-VIVA,B1/B2
+24CS01PR0605,Comprehensive Viva,lab,1,2,CSE-6A2,DUMMY-FAC-112,lab,8,true,DUMMY-6-CSE-6A2-VIVA,B3/B4
+24HS02PR0601,Business Communication Lab,lab,1,2,CSE-6A2,DUMMY-FAC-027,lab,8,true,DUMMY-6-CSE-6A2-BC-LAB,B1/B2
+24HS02PR0601,Business Communication Lab,lab,1,2,CSE-6A2,DUMMY-FAC-028,lab,8,true,DUMMY-6-CSE-6A2-BC-LAB,B3/B4
+24CS01PR0606,Mini Project,lab,2,2,CSE-6A2,DUMMY-FAC-003,lab,8,true,DUMMY-6-CSE-6A2-MINI-PROJECT,B1/B2
+24CS01PR0606,Mini Project,lab,2,2,CSE-6A2,DUMMY-FAC-004,lab,8,true,DUMMY-6-CSE-6A2-MINI-PROJECT,B3/B4
+24CS01PR0607,Advanced Competitive Coding,lab,1,2,CSE-6A2,DUMMY-FAC-009,lab,8,true,DUMMY-6-CSE-6A2-ACC,B1/B2
+24CS01PR0607,Advanced Competitive Coding,lab,1,2,CSE-6A2,DUMMY-FAC-010,lab,8,true,DUMMY-6-CSE-6A2-ACC,B3/B4
+24CS01TH0601,Deep Learning-I,lecture,3,1,CSE-6A3,DUMMY-FAC-003,lecture,5,true,,
+24CS01TH0602,Generative AI,lecture,3,1,CSE-6A3,DUMMY-FAC-012,lecture,5,true,,
+24HS02TH0601,Business Communication,lecture,1,1,CSE-6A3,DUMMY-FAC-048,lecture,5,true,,
+DUMMY-VI-PE-II,Program Elective II (DUMMY per-section placeholder),lecture,3,1,CSE-6A3,DUMMY-FAC-114,lecture,5,true,,
+DUMMY-VI-PE-III,Program Elective III (DUMMY per-section placeholder),lecture,3,1,CSE-6A3,DUMMY-FAC-003,lecture,5,true,,
+24CS01PR0601,Deep Learning-I Lab,lab,1,2,CSE-6A3,DUMMY-FAC-101,lab,8,true,DUMMY-6-CSE-6A3-DLI-LAB,B1/B2
+24CS01PR0601,Deep Learning-I Lab,lab,1,2,CSE-6A3,DUMMY-FAC-102,lab,8,true,DUMMY-6-CSE-6A3-DLI-LAB,B3/B4
+24CS01PR0602,Generative AI Lab,lab,1,2,CSE-6A3,DUMMY-FAC-119,lab,8,true,DUMMY-6-CSE-6A3-GENAI-LAB,B1/B2
+24CS01PR0602,Generative AI Lab,lab,1,2,CSE-6A3,DUMMY-FAC-120,lab,8,true,DUMMY-6-CSE-6A3-GENAI-LAB,B3/B4
+24CS01PR0605,Comprehensive Viva,lab,1,2,CSE-6A3,DUMMY-FAC-113,lab,8,true,DUMMY-6-CSE-6A3-VIVA,B1/B2
+24CS01PR0605,Comprehensive Viva,lab,1,2,CSE-6A3,DUMMY-FAC-114,lab,8,true,DUMMY-6-CSE-6A3-VIVA,B3/B4
+24HS02PR0601,Business Communication Lab,lab,1,2,CSE-6A3,DUMMY-FAC-029,lab,8,true,DUMMY-6-CSE-6A3-BC-LAB,B1/B2
+24HS02PR0601,Business Communication Lab,lab,1,2,CSE-6A3,DUMMY-FAC-030,lab,8,true,DUMMY-6-CSE-6A3-BC-LAB,B3/B4
+24CS01PR0606,Mini Project,lab,2,2,CSE-6A3,DUMMY-FAC-005,lab,8,true,DUMMY-6-CSE-6A3-MINI-PROJECT,B1/B2
+24CS01PR0606,Mini Project,lab,2,2,CSE-6A3,DUMMY-FAC-006,lab,8,true,DUMMY-6-CSE-6A3-MINI-PROJECT,B3/B4
+24CS01PR0607,Advanced Competitive Coding,lab,1,2,CSE-6A3,DUMMY-FAC-011,lab,8,true,DUMMY-6-CSE-6A3-ACC,B1/B2
+24CS01PR0607,Advanced Competitive Coding,lab,1,2,CSE-6A3,DUMMY-FAC-012,lab,8,true,DUMMY-6-CSE-6A3-ACC,B3/B4
+24CS01TH0601,Deep Learning-I,lecture,3,1,CSE-6A4,DUMMY-FAC-004,lecture,5,true,,
+24CS01TH0602,Generative AI,lecture,3,1,CSE-6A4,DUMMY-FAC-013,lecture,5,true,,
+24HS02TH0601,Business Communication,lecture,1,1,CSE-6A4,DUMMY-FAC-049,lecture,5,true,,
+DUMMY-VI-PE-II,Program Elective II (DUMMY per-section placeholder),lecture,3,1,CSE-6A4,DUMMY-FAC-115,lecture,5,true,,
+DUMMY-VI-PE-III,Program Elective III (DUMMY per-section placeholder),lecture,3,1,CSE-6A4,DUMMY-FAC-004,lecture,5,true,,
+24CS01PR0601,Deep Learning-I Lab,lab,1,2,CSE-6A4,DUMMY-FAC-103,lab,8,true,DUMMY-6-CSE-6A4-DLI-LAB,B1/B2
+24CS01PR0601,Deep Learning-I Lab,lab,1,2,CSE-6A4,DUMMY-FAC-104,lab,8,true,DUMMY-6-CSE-6A4-DLI-LAB,B3/B4
+24CS01PR0602,Generative AI Lab,lab,1,2,CSE-6A4,DUMMY-FAC-097,lab,8,true,DUMMY-6-CSE-6A4-GENAI-LAB,B1/B2
+24CS01PR0602,Generative AI Lab,lab,1,2,CSE-6A4,DUMMY-FAC-098,lab,8,true,DUMMY-6-CSE-6A4-GENAI-LAB,B3/B4
+24CS01PR0605,Comprehensive Viva,lab,1,2,CSE-6A4,DUMMY-FAC-115,lab,8,true,DUMMY-6-CSE-6A4-VIVA,B1/B2
+24CS01PR0605,Comprehensive Viva,lab,1,2,CSE-6A4,DUMMY-FAC-116,lab,8,true,DUMMY-6-CSE-6A4-VIVA,B3/B4
+24HS02PR0601,Business Communication Lab,lab,1,2,CSE-6A4,DUMMY-FAC-031,lab,8,true,DUMMY-6-CSE-6A4-BC-LAB,B1/B2
+24HS02PR0601,Business Communication Lab,lab,1,2,CSE-6A4,DUMMY-FAC-032,lab,8,true,DUMMY-6-CSE-6A4-BC-LAB,B3/B4
+24CS01PR0606,Mini Project,lab,2,2,CSE-6A4,DUMMY-FAC-007,lab,8,true,DUMMY-6-CSE-6A4-MINI-PROJECT,B1/B2
+24CS01PR0606,Mini Project,lab,2,2,CSE-6A4,DUMMY-FAC-008,lab,8,true,DUMMY-6-CSE-6A4-MINI-PROJECT,B3/B4
+24CS01PR0607,Advanced Competitive Coding,lab,1,2,CSE-6A4,DUMMY-FAC-013,lab,8,true,DUMMY-6-CSE-6A4-ACC,B1/B2
+24CS01PR0607,Advanced Competitive Coding,lab,1,2,CSE-6A4,DUMMY-FAC-014,lab,8,true,DUMMY-6-CSE-6A4-ACC,B3/B4
+24CS01TH0601,Deep Learning-I,lecture,3,1,CSE-6A5,DUMMY-FAC-005,lecture,5,true,,
+24CS01TH0602,Generative AI,lecture,3,1,CSE-6A5,DUMMY-FAC-014,lecture,5,true,,
+24HS02TH0601,Business Communication,lecture,1,1,CSE-6A5,DUMMY-FAC-050,lecture,5,true,,
+DUMMY-VI-PE-II,Program Elective II (DUMMY per-section placeholder),lecture,3,1,CSE-6A5,DUMMY-FAC-116,lecture,5,true,,
+DUMMY-VI-PE-III,Program Elective III (DUMMY per-section placeholder),lecture,3,1,CSE-6A5,DUMMY-FAC-005,lecture,5,true,,
+24CS01PR0601,Deep Learning-I Lab,lab,1,2,CSE-6A5,DUMMY-FAC-105,lab,8,true,DUMMY-6-CSE-6A5-DLI-LAB,B1/B2
+24CS01PR0601,Deep Learning-I Lab,lab,1,2,CSE-6A5,DUMMY-FAC-106,lab,8,true,DUMMY-6-CSE-6A5-DLI-LAB,B3/B4
+24CS01PR0602,Generative AI Lab,lab,1,2,CSE-6A5,DUMMY-FAC-099,lab,8,true,DUMMY-6-CSE-6A5-GENAI-LAB,B1/B2
+24CS01PR0602,Generative AI Lab,lab,1,2,CSE-6A5,DUMMY-FAC-100,lab,8,true,DUMMY-6-CSE-6A5-GENAI-LAB,B3/B4
+24CS01PR0605,Comprehensive Viva,lab,1,2,CSE-6A5,DUMMY-FAC-117,lab,8,true,DUMMY-6-CSE-6A5-VIVA,B1/B2
+24CS01PR0605,Comprehensive Viva,lab,1,2,CSE-6A5,DUMMY-FAC-118,lab,8,true,DUMMY-6-CSE-6A5-VIVA,B3/B4
+24HS02PR0601,Business Communication Lab,lab,1,2,CSE-6A5,DUMMY-FAC-033,lab,8,true,DUMMY-6-CSE-6A5-BC-LAB,B1/B2
+24HS02PR0601,Business Communication Lab,lab,1,2,CSE-6A5,DUMMY-FAC-034,lab,8,true,DUMMY-6-CSE-6A5-BC-LAB,B3/B4
+24CS01PR0606,Mini Project,lab,2,2,CSE-6A5,DUMMY-FAC-009,lab,8,true,DUMMY-6-CSE-6A5-MINI-PROJECT,B1/B2
+24CS01PR0606,Mini Project,lab,2,2,CSE-6A5,DUMMY-FAC-010,lab,8,true,DUMMY-6-CSE-6A5-MINI-PROJECT,B3/B4
+24CS01PR0607,Advanced Competitive Coding,lab,1,2,CSE-6A5,DUMMY-FAC-015,lab,8,true,DUMMY-6-CSE-6A5-ACC,B1/B2
+24CS01PR0607,Advanced Competitive Coding,lab,1,2,CSE-6A5,DUMMY-FAC-016,lab,8,true,DUMMY-6-CSE-6A5-ACC,B3/B4
+24CS01TH0601,Deep Learning-I,lecture,3,1,CSE-6A6,DUMMY-FAC-006,lecture,5,true,,
+24CS01TH0602,Generative AI,lecture,3,1,CSE-6A6,DUMMY-FAC-015,lecture,5,true,,
+24HS02TH0601,Business Communication,lecture,1,1,CSE-6A6,DUMMY-FAC-051,lecture,5,true,,
+DUMMY-VI-PE-II,Program Elective II (DUMMY per-section placeholder),lecture,3,1,CSE-6A6,DUMMY-FAC-117,lecture,5,true,,
+DUMMY-VI-PE-III,Program Elective III (DUMMY per-section placeholder),lecture,3,1,CSE-6A6,DUMMY-FAC-006,lecture,5,true,,
+24CS01PR0601,Deep Learning-I Lab,lab,1,2,CSE-6A6,DUMMY-FAC-107,lab,8,true,DUMMY-6-CSE-6A6-DLI-LAB,B1/B2
+24CS01PR0601,Deep Learning-I Lab,lab,1,2,CSE-6A6,DUMMY-FAC-108,lab,8,true,DUMMY-6-CSE-6A6-DLI-LAB,B3/B4
+24CS01PR0602,Generative AI Lab,lab,1,2,CSE-6A6,DUMMY-FAC-101,lab,8,true,DUMMY-6-CSE-6A6-GENAI-LAB,B1/B2
+24CS01PR0602,Generative AI Lab,lab,1,2,CSE-6A6,DUMMY-FAC-102,lab,8,true,DUMMY-6-CSE-6A6-GENAI-LAB,B3/B4
+24CS01PR0605,Comprehensive Viva,lab,1,2,CSE-6A6,DUMMY-FAC-119,lab,8,true,DUMMY-6-CSE-6A6-VIVA,B1/B2
+24CS01PR0605,Comprehensive Viva,lab,1,2,CSE-6A6,DUMMY-FAC-120,lab,8,true,DUMMY-6-CSE-6A6-VIVA,B3/B4
+24HS02PR0601,Business Communication Lab,lab,1,2,CSE-6A6,DUMMY-FAC-035,lab,8,true,DUMMY-6-CSE-6A6-BC-LAB,B1/B2
+24HS02PR0601,Business Communication Lab,lab,1,2,CSE-6A6,DUMMY-FAC-036,lab,8,true,DUMMY-6-CSE-6A6-BC-LAB,B3/B4
+24CS01PR0606,Mini Project,lab,2,2,CSE-6A6,DUMMY-FAC-011,lab,8,true,DUMMY-6-CSE-6A6-MINI-PROJECT,B1/B2
+24CS01PR0606,Mini Project,lab,2,2,CSE-6A6,DUMMY-FAC-012,lab,8,true,DUMMY-6-CSE-6A6-MINI-PROJECT,B3/B4
+24CS01PR0607,Advanced Competitive Coding,lab,1,2,CSE-6A6,DUMMY-FAC-017,lab,8,true,DUMMY-6-CSE-6A6-ACC,B1/B2
+24CS01PR0607,Advanced Competitive Coding,lab,1,2,CSE-6A6,DUMMY-FAC-018,lab,8,true,DUMMY-6-CSE-6A6-ACC,B3/B4
+24CS01TH0601,Deep Learning-I,lecture,3,1,CSE-6A7,DUMMY-FAC-007,lecture,5,true,,
+24CS01TH0602,Generative AI,lecture,3,1,CSE-6A7,DUMMY-FAC-016,lecture,5,true,,
+24HS02TH0601,Business Communication,lecture,1,1,CSE-6A7,DUMMY-FAC-052,lecture,5,true,,
+DUMMY-VI-PE-II,Program Elective II (DUMMY per-section placeholder),lecture,3,1,CSE-6A7,DUMMY-FAC-118,lecture,5,true,,
+DUMMY-VI-PE-III,Program Elective III (DUMMY per-section placeholder),lecture,3,1,CSE-6A7,DUMMY-FAC-007,lecture,5,true,,
+24CS01PR0601,Deep Learning-I Lab,lab,1,2,CSE-6A7,DUMMY-FAC-109,lab,8,true,DUMMY-6-CSE-6A7-DLI-LAB,B1/B2
+24CS01PR0601,Deep Learning-I Lab,lab,1,2,CSE-6A7,DUMMY-FAC-110,lab,8,true,DUMMY-6-CSE-6A7-DLI-LAB,B3/B4
+24CS01PR0602,Generative AI Lab,lab,1,2,CSE-6A7,DUMMY-FAC-103,lab,8,true,DUMMY-6-CSE-6A7-GENAI-LAB,B1/B2
+24CS01PR0602,Generative AI Lab,lab,1,2,CSE-6A7,DUMMY-FAC-104,lab,8,true,DUMMY-6-CSE-6A7-GENAI-LAB,B3/B4
+24CS01PR0605,Comprehensive Viva,lab,1,2,CSE-6A7,DUMMY-FAC-001,lab,8,true,DUMMY-6-CSE-6A7-VIVA,B1/B2
+24CS01PR0605,Comprehensive Viva,lab,1,2,CSE-6A7,DUMMY-FAC-002,lab,8,true,DUMMY-6-CSE-6A7-VIVA,B3/B4
+24HS02PR0601,Business Communication Lab,lab,1,2,CSE-6A7,DUMMY-FAC-037,lab,8,true,DUMMY-6-CSE-6A7-BC-LAB,B1/B2
+24HS02PR0601,Business Communication Lab,lab,1,2,CSE-6A7,DUMMY-FAC-038,lab,8,true,DUMMY-6-CSE-6A7-BC-LAB,B3/B4
+24CS01PR0606,Mini Project,lab,2,2,CSE-6A7,DUMMY-FAC-013,lab,8,true,DUMMY-6-CSE-6A7-MINI-PROJECT,B1/B2
+24CS01PR0606,Mini Project,lab,2,2,CSE-6A7,DUMMY-FAC-014,lab,8,true,DUMMY-6-CSE-6A7-MINI-PROJECT,B3/B4
+24CS01PR0607,Advanced Competitive Coding,lab,1,2,CSE-6A7,DUMMY-FAC-019,lab,8,true,DUMMY-6-CSE-6A7-ACC,B1/B2
+24CS01PR0607,Advanced Competitive Coding,lab,1,2,CSE-6A7,DUMMY-FAC-020,lab,8,true,DUMMY-6-CSE-6A7-ACC,B3/B4
+24CS01TH0601,Deep Learning-I,lecture,3,1,CSE-6A8,DUMMY-FAC-008,lecture,5,true,,
+24CS01TH0602,Generative AI,lecture,3,1,CSE-6A8,DUMMY-FAC-017,lecture,5,true,,
+24HS02TH0601,Business Communication,lecture,1,1,CSE-6A8,DUMMY-FAC-053,lecture,5,true,,
+DUMMY-VI-PE-II,Program Elective II (DUMMY per-section placeholder),lecture,3,1,CSE-6A8,DUMMY-FAC-119,lecture,5,true,,
+DUMMY-VI-PE-III,Program Elective III (DUMMY per-section placeholder),lecture,3,1,CSE-6A8,DUMMY-FAC-008,lecture,5,true,,
+24CS01PR0601,Deep Learning-I Lab,lab,1,2,CSE-6A8,DUMMY-FAC-111,lab,8,true,DUMMY-6-CSE-6A8-DLI-LAB,B1/B2
+24CS01PR0601,Deep Learning-I Lab,lab,1,2,CSE-6A8,DUMMY-FAC-112,lab,8,true,DUMMY-6-CSE-6A8-DLI-LAB,B3/B4
+24CS01PR0602,Generative AI Lab,lab,1,2,CSE-6A8,DUMMY-FAC-105,lab,8,true,DUMMY-6-CSE-6A8-GENAI-LAB,B1/B2
+24CS01PR0602,Generative AI Lab,lab,1,2,CSE-6A8,DUMMY-FAC-106,lab,8,true,DUMMY-6-CSE-6A8-GENAI-LAB,B3/B4
+24CS01PR0605,Comprehensive Viva,lab,1,2,CSE-6A8,DUMMY-FAC-003,lab,8,true,DUMMY-6-CSE-6A8-VIVA,B1/B2
+24CS01PR0605,Comprehensive Viva,lab,1,2,CSE-6A8,DUMMY-FAC-004,lab,8,true,DUMMY-6-CSE-6A8-VIVA,B3/B4
+24HS02PR0601,Business Communication Lab,lab,1,2,CSE-6A8,DUMMY-FAC-039,lab,8,true,DUMMY-6-CSE-6A8-BC-LAB,B1/B2
+24HS02PR0601,Business Communication Lab,lab,1,2,CSE-6A8,DUMMY-FAC-040,lab,8,true,DUMMY-6-CSE-6A8-BC-LAB,B3/B4
+24CS01PR0606,Mini Project,lab,2,2,CSE-6A8,DUMMY-FAC-015,lab,8,true,DUMMY-6-CSE-6A8-MINI-PROJECT,B1/B2
+24CS01PR0606,Mini Project,lab,2,2,CSE-6A8,DUMMY-FAC-016,lab,8,true,DUMMY-6-CSE-6A8-MINI-PROJECT,B3/B4
+24CS01PR0607,Advanced Competitive Coding,lab,1,2,CSE-6A8,DUMMY-FAC-021,lab,8,true,DUMMY-6-CSE-6A8-ACC,B1/B2
+24CS01PR0607,Advanced Competitive Coding,lab,1,2,CSE-6A8,DUMMY-FAC-022,lab,8,true,DUMMY-6-CSE-6A8-ACC,B3/B4
+24CS01TH0601,Deep Learning-I,lecture,3,1,CSE-6A9,DUMMY-FAC-009,lecture,5,true,,
+24CS01TH0602,Generative AI,lecture,3,1,CSE-6A9,DUMMY-FAC-018,lecture,5,true,,
+24HS02TH0601,Business Communication,lecture,1,1,CSE-6A9,DUMMY-FAC-054,lecture,5,true,,
+DUMMY-VI-PE-II,Program Elective II (DUMMY per-section placeholder),lecture,3,1,CSE-6A9,DUMMY-FAC-120,lecture,5,true,,
+DUMMY-VI-PE-III,Program Elective III (DUMMY per-section placeholder),lecture,3,1,CSE-6A9,DUMMY-FAC-009,lecture,5,true,,
+24CS01PR0601,Deep Learning-I Lab,lab,1,2,CSE-6A9,DUMMY-FAC-113,lab,8,true,DUMMY-6-CSE-6A9-DLI-LAB,B1/B2
+24CS01PR0601,Deep Learning-I Lab,lab,1,2,CSE-6A9,DUMMY-FAC-114,lab,8,true,DUMMY-6-CSE-6A9-DLI-LAB,B3/B4
+24CS01PR0602,Generative AI Lab,lab,1,2,CSE-6A9,DUMMY-FAC-107,lab,8,true,DUMMY-6-CSE-6A9-GENAI-LAB,B1/B2
+24CS01PR0602,Generative AI Lab,lab,1,2,CSE-6A9,DUMMY-FAC-108,lab,8,true,DUMMY-6-CSE-6A9-GENAI-LAB,B3/B4
+24CS01PR0605,Comprehensive Viva,lab,1,2,CSE-6A9,DUMMY-FAC-005,lab,8,true,DUMMY-6-CSE-6A9-VIVA,B1/B2
+24CS01PR0605,Comprehensive Viva,lab,1,2,CSE-6A9,DUMMY-FAC-006,lab,8,true,DUMMY-6-CSE-6A9-VIVA,B3/B4
+24HS02PR0601,Business Communication Lab,lab,1,2,CSE-6A9,DUMMY-FAC-041,lab,8,true,DUMMY-6-CSE-6A9-BC-LAB,B1/B2
+24HS02PR0601,Business Communication Lab,lab,1,2,CSE-6A9,DUMMY-FAC-042,lab,8,true,DUMMY-6-CSE-6A9-BC-LAB,B3/B4
+24CS01PR0606,Mini Project,lab,2,2,CSE-6A9,DUMMY-FAC-017,lab,8,true,DUMMY-6-CSE-6A9-MINI-PROJECT,B1/B2
+24CS01PR0606,Mini Project,lab,2,2,CSE-6A9,DUMMY-FAC-018,lab,8,true,DUMMY-6-CSE-6A9-MINI-PROJECT,B3/B4
+24CS01PR0607,Advanced Competitive Coding,lab,1,2,CSE-6A9,DUMMY-FAC-023,lab,8,true,DUMMY-6-CSE-6A9-ACC,B1/B2
+24CS01PR0607,Advanced Competitive Coding,lab,1,2,CSE-6A9,DUMMY-FAC-024,lab,8,true,DUMMY-6-CSE-6A9-ACC,B3/B4

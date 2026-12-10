@@ -1,9 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from app.core.security import require_coordinator
 from app.database.session import get_db
-from app.models.user import User
 from app.schemas.constraint_profile import ConstraintProfileResponse, ConstraintProfileUpdate
 from app.services.constraint_profiles import get_current_profile, save_profile
 
@@ -63,7 +61,6 @@ def _serialize(profile) -> dict:
 @router.get("/config")
 def read_constraint_config(
     db: Session = Depends(get_db),
-    _coordinator: User = Depends(require_coordinator),
 ):
     profile = get_current_profile(db)
     return {**_serialize(profile), "editable_constraints": EDITABLE_CONSTRAINTS}
@@ -73,7 +70,6 @@ def read_constraint_config(
 def update_constraint_config(
     data: ConstraintProfileUpdate,
     db: Session = Depends(get_db),
-    coordinator: User = Depends(require_coordinator),
 ):
     if data.MAX_LECTURE_PERIODS_PER_DAY > data.MAX_SECTION_DAILY_HOURS:
         raise HTTPException(
@@ -87,5 +83,5 @@ def update_constraint_config(
         )
 
     config = data.model_dump(exclude={"change_reason"})
-    profile = save_profile(db, config, data.change_reason, coordinator.id)
+    profile = save_profile(db, config, data.change_reason)
     return _serialize(profile)

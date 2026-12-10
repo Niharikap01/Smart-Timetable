@@ -67,7 +67,7 @@ class TimetableSession(Base):
     def teacher_ids(self):
         if not self.course:
             return [self.teacher_id]
-        # A coordinator may replace the lead teacher on one generated
+        # A manual timetable edit may replace the lead teacher on one generated
         # session without changing the course master record. Preserve the
         # course's co-instructors but do not resurrect its old lead teacher.
         course_lead = self.course.teacher_id

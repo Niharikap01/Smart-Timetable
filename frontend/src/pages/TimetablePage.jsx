@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
-import { getCurrentUser, getSections, getTeachers, getRooms, getCourses, getTimeslots, getReservedSlots, getSectionTimetable, getTeacherTimetable, getRoomTimetable, getLatestTimetableSessions, previewMove, applyMove, previewSwap, applySwap } from '../services/api';
+import { getSections, getTeachers, getRooms, getCourses, getTimeslots, getReservedSlots, getSectionTimetable, getTeacherTimetable, getRoomTimetable, getLatestTimetableSessions, previewMove, applyMove, previewSwap, applySwap } from '../services/api';
 
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const DEFAULT_SLOTS = [
@@ -11,8 +11,6 @@ const DEFAULT_SLOTS = [
 ];
 
 export default function TimetablePage() {
-  const [canEdit, setCanEdit] = useState(false);
-  const [accessChecked, setAccessChecked] = useState(false);
   const [viewType, setViewType] = useState('section');
   const [entityId, setEntityId] = useState('');
   const [sessions, setSessions] = useState([]);
@@ -39,20 +37,6 @@ export default function TimetablePage() {
   const [toast, setToast] = useState('');
   const [undoStack, setUndoStack] = useState([]);
   const [search, setSearch] = useState('');
-
-  useEffect(() => {
-    let active = true;
-    if (!localStorage.getItem('token')) {
-      setCanEdit(false);
-      setAccessChecked(true);
-      return () => { active = false; };
-    }
-    getCurrentUser()
-      .then(({ data }) => { if (active) setCanEdit(Boolean(data.is_admin || data.is_coordinator)); })
-      .catch(() => { if (active) setCanEdit(false); })
-      .finally(() => { if (active) setAccessChecked(true); });
-    return () => { active = false; };
-  }, []);
 
   useEffect(() => {
     Promise.all([getSections(), getTeachers(), getRooms(), getCourses(), getReservedSlots(), getTimeslots()]).then(([s, t, r, c, reserved, slots]) => {
@@ -449,22 +433,20 @@ export default function TimetablePage() {
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
           {undoStack.length > 0 && <button className="btn btn-secondary btn-sm" onClick={handleUndo} disabled={busy}>Undo last</button>}
           <button className="btn btn-secondary" onClick={() => window.print()}>Print</button>
-          {accessChecked && canEdit && <button
+          <button
               className={`btn ${editMode ? 'btn-success' : 'btn-primary'}`}
               onClick={() => { setEditMode(v => !v); setSelectedSessionId(null); setSwapPick(null); setMoveTarget(null); setPreview(null); setMoveRoomId(''); setMoveTeacherId(''); setEditAction('move'); }}
             >
               {editMode ? 'Finish editing' : 'Edit timetable'}
-            </button>}
+            </button>
         </div>
       </div>
-
-      {accessChecked && !canEdit && <div className="alert alert-info timetable-access-note">Coordinator access is required to save timetable changes.</div>}
 
       {editMode && (
         <div className="card timetable-edit-panel">
           <div className="timetable-edit-heading">
             <div>
-              <span className="timetable-edit-kicker">Coordinator tools</span>
+              <span className="timetable-edit-kicker">Timetable editing</span>
               <h2>Make a timetable change</h2>
               <p>Every change is checked against the scheduling rules before it can be saved.</p>
             </div>
@@ -659,7 +641,7 @@ export default function TimetablePage() {
         <div className="alert alert-info">No timetable data found. Generate a timetable first.</div>
       )}
       {!loading && !entityId && (
-        <div className="alert alert-info">Pick a {viewType} above to view its timetable. Coordinators can use <strong>Edit timetable</strong> to make a last-minute move or swap, review the rule check, and save the change.</div>
+        <div className="alert alert-info">Pick a {viewType} above to view its timetable. Use <strong>Edit timetable</strong> to make a last-minute move or swap, review the rule check, and save the change.</div>
       )}
     </div>
   );

@@ -2,7 +2,6 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from typing import List, Optional
 from app.database.session import get_db
-from app.core.security import require_coordinator
 from app.models.timeslot import Timeslot
 from app.schemas.timeslot import TimeslotCreate, TimeslotUpdate, TimeslotResponse
 
@@ -25,7 +24,7 @@ def get_timeslot(timeslot_id: int, db: Session = Depends(get_db)):
     return t
 
 
-@router.post("/", response_model=TimeslotResponse, status_code=201, dependencies=[Depends(require_coordinator)])
+@router.post("/", response_model=TimeslotResponse, status_code=201)
 def create_timeslot(data: TimeslotCreate, db: Session = Depends(get_db)):
     t = Timeslot(**data.model_dump())
     db.add(t)
@@ -34,7 +33,7 @@ def create_timeslot(data: TimeslotCreate, db: Session = Depends(get_db)):
     return t
 
 
-@router.put("/{timeslot_id}", response_model=TimeslotResponse, dependencies=[Depends(require_coordinator)])
+@router.put("/{timeslot_id}", response_model=TimeslotResponse)
 def update_timeslot(timeslot_id: int, data: TimeslotUpdate, db: Session = Depends(get_db)):
     t = db.query(Timeslot).get(timeslot_id)
     if not t:
@@ -46,7 +45,7 @@ def update_timeslot(timeslot_id: int, data: TimeslotUpdate, db: Session = Depend
     return t
 
 
-@router.delete("/{timeslot_id}", dependencies=[Depends(require_coordinator)])
+@router.delete("/{timeslot_id}")
 def delete_timeslot(timeslot_id: int, db: Session = Depends(get_db)):
     t = db.query(Timeslot).get(timeslot_id)
     if not t:

@@ -2,7 +2,6 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from typing import List, Optional
 from app.database.session import get_db
-from app.core.security import require_coordinator
 from app.models.course import Course
 from app.models.teacher import Teacher
 from app.models.section import Section
@@ -49,7 +48,7 @@ def get_course(course_id: int, db: Session = Depends(get_db)):
     return c
 
 
-@router.post("/", response_model=CourseResponse, status_code=201, dependencies=[Depends(require_coordinator)])
+@router.post("/", response_model=CourseResponse, status_code=201)
 def create_course(data: CourseCreate, db: Session = Depends(get_db)):
     if not db.query(Teacher).get(data.teacher_id):
         raise HTTPException(422, "Teacher does not exist")
@@ -66,7 +65,7 @@ def create_course(data: CourseCreate, db: Session = Depends(get_db)):
     return c
 
 
-@router.put("/{course_id}", response_model=CourseResponse, dependencies=[Depends(require_coordinator)])
+@router.put("/{course_id}", response_model=CourseResponse)
 def update_course(course_id: int, data: CourseUpdate, db: Session = Depends(get_db)):
     c = db.query(Course).get(course_id)
     if not c:
@@ -95,7 +94,7 @@ def update_course(course_id: int, data: CourseUpdate, db: Session = Depends(get_
     return c
 
 
-@router.delete("/{course_id}", dependencies=[Depends(require_coordinator)])
+@router.delete("/{course_id}")
 def delete_course(course_id: int, db: Session = Depends(get_db)):
     c = db.query(Course).get(course_id)
     if not c:

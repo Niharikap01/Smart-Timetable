@@ -2,7 +2,6 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from typing import List
 from app.database.session import get_db
-from app.core.security import require_coordinator
 from app.models.teacher_availability import TeacherAvailability
 from app.models.teacher import Teacher
 from app.schemas.teacher_availability import TeacherAvailabilityCreate, TeacherAvailabilityResponse
@@ -19,7 +18,7 @@ def get_teacher_availability(teacher_id: int, db: Session = Depends(get_db)):
     ).all()
 
 
-@router.post("/", response_model=TeacherAvailabilityResponse, status_code=201, dependencies=[Depends(require_coordinator)])
+@router.post("/", response_model=TeacherAvailabilityResponse, status_code=201)
 def create_availability(data: TeacherAvailabilityCreate, db: Session = Depends(get_db)):
     if not db.query(Teacher).get(data.teacher_id):
         raise HTTPException(422, "Teacher does not exist")
@@ -30,7 +29,7 @@ def create_availability(data: TeacherAvailabilityCreate, db: Session = Depends(g
     return a
 
 
-@router.delete("/{avail_id}", dependencies=[Depends(require_coordinator)])
+@router.delete("/{avail_id}")
 def delete_availability(avail_id: int, db: Session = Depends(get_db)):
     a = db.query(TeacherAvailability).get(avail_id)
     if not a:

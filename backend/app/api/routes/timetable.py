@@ -3,7 +3,6 @@ from sqlalchemy.orm import Session, joinedload
 from typing import List, Optional
 from pydantic import BaseModel
 from app.database.session import get_db
-from app.core.security import require_coordinator
 from app.models.section import Section
 from app.models.timetable import GeneratedSchedule, TimetableSession
 from app.schemas.timetable import (
@@ -85,7 +84,7 @@ def get_schedule(schedule_id: int, db: Session = Depends(get_db)):
     return s
 
 
-@router.post("/generate", response_model=GenerateResultResponse, dependencies=[Depends(require_coordinator)])
+@router.post("/generate", response_model=GenerateResultResponse)
 def generate_timetable(req: GenerateRequest, db: Session = Depends(get_db)):
     from app.services.scheduler_service import run_scheduler
     result = run_scheduler(
@@ -119,7 +118,7 @@ def get_room_timetable(room_id: int, db: Session = Depends(get_db)):
     return [session for session in sessions if session.room_id == room_id]
 
 
-# ── Coordinator inline editing (constraint-checked, vacancy-synced) ──────────
+# ── Timetable inline editing (constraint-checked, vacancy-synced) ──────────
 
 @router.get("/latest/id")
 def get_latest_schedule_id(db: Session = Depends(get_db)):
@@ -141,7 +140,7 @@ def preview_move(req: PreviewMoveRequest, db: Session = Depends(get_db)):
     return do_preview(db, schedule, req.session_id, req.day, req.slot_index, req.room_id, req.teacher_id)
 
 
-@router.post("/latest/move", dependencies=[Depends(require_coordinator)])
+@router.post("/latest/move")
 def apply_move(req: ApplyMoveRequest, db: Session = Depends(get_db)):
     from app.services.timetable_editor import apply_move as do_move, latest_valid_schedule
     schedule = latest_valid_schedule(db)
@@ -162,7 +161,7 @@ def preview_swap(req: PreviewSwapRequest, db: Session = Depends(get_db)):
     return do_preview(db, schedule, req.a_session_id, req.b_session_id)
 
 
-@router.post("/latest/swap", dependencies=[Depends(require_coordinator)])
+@router.post("/latest/swap")
 def apply_swap(req: ApplySwapRequest, db: Session = Depends(get_db)):
     from app.services.timetable_editor import apply_swap as do_swap, latest_valid_schedule
     schedule = latest_valid_schedule(db)
@@ -185,9 +184,9 @@ def get_latest_sessions(db: Session = Depends(get_db)):
     ).all()
 
 
-@router.post("/latest/undo", dependencies=[Depends(require_coordinator)])
+@router.post("/latest/undo")
 def undo_last_edit(db: Session = Depends(get_db)):
-    """Undo by snapshot? Minimal: coordinator can regenerate. This endpoint
+    """Undo by snapshot? Minimal: regenerate the timetable to undo the change. This endpoint
     exists as a fast 'revert last move/swap' is not auto-tracked server-side;
     frontend keeps its own undo stack. Returns latest sessions for refresh."""
     from app.services.timetable_editor import latest_valid_schedule

@@ -6,24 +6,7 @@ const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8000',
 });
 
-api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('token');
-  if (token) config.headers.Authorization = `Bearer ${token}`;
-  return config;
-});
 
-api.interceptors.response.use(
-  (res) => res,
-  (err) => {
-    if (err.response?.status === 401) {
-      localStorage.removeItem('token');
-    }
-    return Promise.reject(err);
-  }
-);
-
-// Current user
-export const getCurrentUser = () => api.get('/api/auth/me');
 export const getConstraintConfig = () => api.get('/api/constraints/config');
 export const updateConstraintConfig = (data) => api.put('/api/constraints/config', data);
 

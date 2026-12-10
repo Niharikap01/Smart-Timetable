@@ -6,7 +6,6 @@ from app.models.timeslot import Timeslot, DayOfWeek
 from app.models.teacher_availability import TeacherAvailability
 from app.models.timetable import GeneratedSchedule, TimetableSession, ScheduleStatus
 from app.models.reserved_slot import ReservedSlot
-from app.models.user import User
 from app.models.constraint_profile import ConstraintProfile
 from app.models.program_elective import ProgramElective, ProgramElectiveGroup
 
@@ -19,7 +18,6 @@ __all__ = [
     "TeacherAvailability",
     "GeneratedSchedule", "TimetableSession", "ScheduleStatus",
     "ReservedSlot",
-    "User",
     "ConstraintProfile",
     "ProgramElective", "ProgramElectiveGroup",
 ]

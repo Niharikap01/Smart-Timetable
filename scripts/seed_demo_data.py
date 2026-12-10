@@ -14,7 +14,6 @@ from datetime import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "backend"))
 
-from app.core.security import hash_password
 from app.database.session import Base, SessionLocal, engine
 from app.models import (
     Course,
@@ -26,7 +25,6 @@ from app.models import (
     TeacherAvailability,
     Timeslot,
     TimetableSession,
-    User,
 )
 
 
@@ -118,16 +116,10 @@ def seed_demo_data():
         # parent records so this also works when SQLite foreign keys are on.
         for model in [
             TimetableSession, GeneratedSchedule, ReservedSlot,
-            TeacherAvailability, Course, Timeslot, Room, Section, Teacher, User,
+            TeacherAvailability, Course, Timeslot, Room, Section, Teacher,
         ]:
             db.query(model).delete()
         db.commit()
-
-        db.add(User(
-            username="demo_admin",
-            hashed_password=hash_password("demo123"),
-            is_admin=True,
-        ))
 
         teachers = {}
         for index, (key, name, faculty_type) in enumerate(TEACHERS, start=1):
@@ -315,7 +307,6 @@ def seed_demo_data():
         print("  Sections: 9 | Faculty: 30 | Rooms: 16 | Timeslots: 48")
         print("  Active course offerings: 72 | Session records to schedule: 144")
         print("  This is fictional test data. Replace it with official data when available.")
-        print("  Demo login (if authentication is enabled): demo_admin / demo123")
     finally:
         db.close()
 

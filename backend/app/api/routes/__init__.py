@@ -1,12 +1,11 @@
 from fastapi import APIRouter
 from app.api.routes import (
-    auth, teachers, sections, courses, rooms,
+    teachers, sections, courses, rooms,
     timeslots, availability, reserved_slots, timetable, imports, constraints, program_electives,
 )
 
 api_router = APIRouter()
 
-api_router.include_router(auth.router)
 api_router.include_router(teachers.router)
 api_router.include_router(sections.router)
 api_router.include_router(courses.router)

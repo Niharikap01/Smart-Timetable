@@ -1,7 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
-from app.core.security import require_coordinator
 from app.database.session import get_db
 from app.models import Course, ProgramElective, ProgramElectiveGroup, Section, Teacher, TimetableSession
 from app.models.course import CourseType, RoomType
@@ -140,7 +139,6 @@ def _sync_group_courses(db: Session, elective: ProgramElective, data: ProgramEle
 def list_program_electives(
     semester: int = Query(ge=1, le=12),
     db: Session = Depends(get_db),
-    _coordinator=Depends(require_coordinator),
 ):
     electives = (
         db.query(ProgramElective)
@@ -151,7 +149,7 @@ def list_program_electives(
     return [_elective_response(elective) for elective in electives]
 
 
-@router.post("/", status_code=201, dependencies=[Depends(require_coordinator)])
+@router.post("/", status_code=201)
 def create_program_elective(data: ProgramElectiveCreate, db: Session = Depends(get_db)):
     code, name, section_by_id = _validate_elective_data(data, db)
 
@@ -181,7 +179,7 @@ def create_program_elective(data: ProgramElectiveCreate, db: Session = Depends(g
         raise HTTPException(422, f"Program elective could not be saved: {exc}") from exc
 
 
-@router.put("/{elective_id}", dependencies=[Depends(require_coordinator)])
+@router.put("/{elective_id}")
 def update_program_elective(elective_id: int, data: ProgramElectiveCreate, db: Session = Depends(get_db)):
     elective = db.query(ProgramElective).filter(
         ProgramElective.id == elective_id,
@@ -223,7 +221,7 @@ def update_program_elective(elective_id: int, data: ProgramElectiveCreate, db: S
         raise HTTPException(422, f"Program elective could not be updated: {exc}") from exc
 
 
-@router.delete("/{elective_id}", dependencies=[Depends(require_coordinator)])
+@router.delete("/{elective_id}")
 def deactivate_program_elective(elective_id: int, db: Session = Depends(get_db)):
     elective = db.query(ProgramElective).filter(ProgramElective.id == elective_id).first()
     if elective is None or not elective.active:

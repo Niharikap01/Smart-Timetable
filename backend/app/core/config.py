@@ -18,10 +18,6 @@ class Settings(BaseSettings):
     # Set DATABASE_URL in .env to use MySQL/PostgreSQL instead.
     DATABASE_URL: str = f"sqlite:///{BACKEND_DIR / 'smart_timetable.db'}"
 
-    # Auth
-    SECRET_KEY: str = "change-this-to-a-random-secret-key"
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
-    ALGORITHM: str = "HS256"
 
     # Scheduler
     SCHEDULER_TIMEOUT_SECONDS: int = 30

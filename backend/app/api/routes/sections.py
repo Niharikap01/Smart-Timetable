@@ -2,7 +2,6 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from typing import List, Optional
 from app.database.session import get_db
-from app.core.security import require_coordinator
 from app.models.section import Section
 from app.schemas.section import SectionCreate, SectionUpdate, SectionResponse
 
@@ -27,7 +26,7 @@ def get_section(section_id: int, db: Session = Depends(get_db)):
     return s
 
 
-@router.post("/", response_model=SectionResponse, status_code=201, dependencies=[Depends(require_coordinator)])
+@router.post("/", response_model=SectionResponse, status_code=201)
 def create_section(data: SectionCreate, db: Session = Depends(get_db)):
     if db.query(Section).filter(Section.name == data.name).first():
         raise HTTPException(409, "Section name already exists")
@@ -38,7 +37,7 @@ def create_section(data: SectionCreate, db: Session = Depends(get_db)):
     return s
 
 
-@router.put("/{section_id}", response_model=SectionResponse, dependencies=[Depends(require_coordinator)])
+@router.put("/{section_id}", response_model=SectionResponse)
 def update_section(section_id: int, data: SectionUpdate, db: Session = Depends(get_db)):
     s = db.query(Section).get(section_id)
     if not s:
@@ -50,7 +49,7 @@ def update_section(section_id: int, data: SectionUpdate, db: Session = Depends(g
     return s
 
 
-@router.delete("/{section_id}", dependencies=[Depends(require_coordinator)])
+@router.delete("/{section_id}")
 def delete_section(section_id: int, db: Session = Depends(get_db)):
     s = db.query(Section).get(section_id)
     if not s:

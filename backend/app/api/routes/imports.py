@@ -20,7 +20,6 @@ from pydantic import ValidationError
 from sqlalchemy.orm import Session
 
 from app.database.session import get_db
-from app.core.security import require_coordinator
 from app.models import (
     Course, GeneratedSchedule, Room, Section, Teacher, Timeslot,
 )
@@ -409,7 +408,7 @@ def _upsert(entity: str, records: list[dict[str, Any]], db: Session) -> tuple[in
     return created, updated
 
 
-@router.post("/estimate-section-strengths", dependencies=[Depends(require_coordinator)])
+@router.post("/estimate-section-strengths")
 def apply_estimated_section_strengths(db: Session = Depends(get_db)):
     """Apply the user-approved 60–65 planning estimate to CSE sections.
 
@@ -436,7 +435,7 @@ def apply_estimated_section_strengths(db: Session = Depends(get_db)):
     }
 
 
-@router.post("/{entity}", dependencies=[Depends(require_coordinator)])
+@router.post("/{entity}")
 async def import_records(entity: str, file: UploadFile = File(...), db: Session = Depends(get_db)):
     """Create/update master data from a CSV or first worksheet of an XLSX file."""
     if entity not in SUPPORTED_ENTITIES:
@@ -803,7 +802,7 @@ def _apply_batch_faculty_workbook(filename: str, content: bytes, db: Session):
     }
 
 
-@router.post("/batch-faculty-workbook", dependencies=[Depends(require_coordinator)])
+@router.post("/batch-faculty-workbook")
 async def import_batch_faculty_workbook(file: UploadFile = File(...), db: Session = Depends(get_db)):
     """Apply section/batch lab instructor assignments from the college workbook."""
     filename = file.filename or "batch-faculty.xlsx"

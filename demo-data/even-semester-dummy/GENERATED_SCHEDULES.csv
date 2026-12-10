@@ -1,0 +1,7 @@
+﻿semester,schedule_id,algorithm,generation_time_ms,hard_constraint_violations,soft_constraint_score,sessions_scheduled,sessions_expected,result
+1,55,GOOGLE_OR_TOOLS_CP_SAT,18562,0,93.4,195,195,VALID
+3,56,GOOGLE_OR_TOOLS_CP_SAT,48890,0,85.4,237,237,VALID
+4,57,GOOGLE_OR_TOOLS_CP_SAT,12030,0,85.5,377,377,VALID
+5,58,GOOGLE_OR_TOOLS_CP_SAT,11467,0,87.8,228,228,VALID
+6,59,GOOGLE_OR_TOOLS_CP_SAT,7796,0,88.1,243,243,VALID
+7,60,GOOGLE_OR_TOOLS_CP_SAT,2500,0,94.9,39,39,VALID

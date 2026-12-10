@@ -1,0 +1,17 @@
+﻿semester,item,temporary choice,replace when real data arrives
+VI,all section strengths,Retained Elective-II-derived proxy values,Replace all nine with official section enrolment
+IV,Software Laboratory II,One of four branches assigned round-robin by section; batch pairs B1/B2 and B3/B4,"Replace branch, student membership, batch labels, periods and faculty"
+VI,Program Elective II / III,One placeholder lecture per section for each elective slot,Replace with verified option and joint-group membership in Program Electives UI
+all,faculty,120 dummy regular faculty; all course assignments are synthetic and balanced across terms,Replace teacher records and every DUMMY-FAC reference in all dummy course CSVs
+IV,Compiler Design practical,DUMMY course code; two 2-period sessions per week,Confirm practical code and official lab allocation
+IV,Basic Competitive Coding,Uses the catalogue practical column of 2 hours,Confirm whether the modified 3-hour note is correct
+IV/VI,lab batches,B1/B2 and B3/B4 are placeholder half-section cohorts linked in parallel,Replace with actual student cohort membership and faculty split
+all,optional/non-CSE tracks,"MDM, Minor, Honours, and non-CSE cohorts are not modeled in this CSE section demo",Add only when enrolled cohorts and section mapping are supplied
+all,rooms and timeslots,Uses the timetable app's existing master inventory; no room/slot file is included,Verify active room capacities and timeslots in the target database
+IV,weekly load fit,Dummy course periods reduced to 29 periods per section per week to fit current project capacity preflight,Replace with the official full load and adjust active timetable constraints/inventory if it exceeds 29
+IV,OEC / Creativity,Each temporarily uses 1 weekly lecture period,Confirm official weekly hours; source catalogue indicates 2 each
+IV,Community Engagement Project,Temporarily 1 weekly 2-period lab session,Confirm official 4 practical hours and whether sessions should be contiguous
+IV,Software Laboratory II,Temporarily 1 weekly 2-period lab session per section,Replace with selected branch hours and confirmed student batches; source options vary
+I,entire load,"Five generic dummy lecture courses per existing CSE section, 13 periods/week","Replace codes, titles, hours, faculty and type with official Semester I allocation"
+VII,entire load,"Five generic dummy lecture courses for CSE-7A1 through CSE-7A3, 13 periods/week","Replace codes, titles, hours, faculty and type with official Semester VII allocation"
+VII,invalid section rows,"Nine existing section names are course titles, with no course rows",They are recorded in DUMMY_SEM7_CLEANUP.csv and temporarily set inactive for generation; restore/reconcile if the college confirms they are legitimate sections

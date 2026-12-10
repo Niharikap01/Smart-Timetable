@@ -26,7 +26,6 @@ export default function ProgramElectivesPage() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
-  const [accessDenied, setAccessDenied] = useState(false);
 
   const load = async () => {
     setLoading(true);
@@ -40,15 +39,8 @@ export default function ProgramElectivesPage() {
       setSections(sectionResponse.data.filter(section => section.active));
       setTeachers(teacherResponse.data.filter(teacher => teacher.active));
       setElectives(electiveResponse.data);
-      setAccessDenied(false);
     } catch (loadError) {
-      const status = loadError.response?.status;
-      setAccessDenied([401, 403].includes(status));
-      setError(status === 401
-        ? 'Coordinator access is required to manage program electives.'
-        : status === 403
-          ? 'This account does not have coordinator permissions. Ask an administrator to provision a coordinator account.'
-          : describeError(loadError));
+      setError(describeError(loadError));
     } finally {
       setLoading(false);
     }
@@ -129,14 +121,7 @@ export default function ProgramElectivesPage() {
       setNotice(`${form.course_code.toUpperCase()} was ${editingElectiveId === null ? 'added' : 'updated'}. Regenerate Semester ${semester}; its timetable updates after a valid generation.`);
       await load();
     } catch (saveError) {
-      const status = saveError.response?.status;
-      setAccessDenied([401, 403].includes(status));
-      setError(status === 401
-        ? 'Coordinator access is required to manage program electives.'
-        : status === 403
-          ? 'This account does not have coordinator permissions. Ask an administrator to provision a coordinator account.'
-          : describeError(saveError));
-      if ([401, 403].includes(status)) setModalOpen(false);
+      setError(describeError(saveError));
     } finally {
       setSaving(false);
     }
@@ -150,13 +135,7 @@ export default function ProgramElectivesPage() {
       setElectives(current => current.filter(item => item.id !== elective.id));
       setNotice(`${elective.course_code} was removed. Regenerate Semester ${semester}; its timetable updates after a valid generation.`);
     } catch (removeError) {
-      const status = removeError.response?.status;
-      setAccessDenied([401, 403].includes(status));
-      setError(status === 401
-        ? 'Coordinator access is required to manage program electives.'
-        : status === 403
-          ? 'This account does not have coordinator permissions. Ask an administrator to provision a coordinator account.'
-          : describeError(removeError));
+      setError(describeError(removeError));
     }
   };
 
@@ -167,15 +146,10 @@ export default function ProgramElectivesPage() {
           <h1>Program Electives</h1>
           <p>Create elective classes and combine sections that attend together.</p>
         </div>
-        {!accessDenied && <button className="btn btn-primary" onClick={openCreate}>+ Add Program Elective</button>}
+        <button className="btn btn-primary" onClick={openCreate}>+ Add Program Elective</button>
       </div>
 
-      {accessDenied ? (
-        <div className="card constraint-note">
-          <h2>Coordinator access required</h2>
-          <p>Program elective changes are restricted to coordinator and administrator accounts.</p>
-        </div>
-      ) : <>
+      <>
       <div className="program-elective-controls card">
         <div className="form-group">
           <label htmlFor="elective-semester">Semester</label>
@@ -281,7 +255,7 @@ export default function ProgramElectivesPage() {
           </form>
         </Modal>
       )}
-      </>}
+      </>
     </div>
   );
 }
