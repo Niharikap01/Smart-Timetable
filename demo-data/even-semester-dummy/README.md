@@ -36,4 +36,4 @@ Semester II and VIII have no active sections in this project database. The combi
 
 Replace DUMMY-FAC-* records and every matching teacher_employee_id, the placeholder course codes/hours, provisional strengths, batch labels, and per-section elective placeholders. Add the real Sem I/VII curriculum when provided. Review DUMMY_SEM7_CLEANUP.csv with the college before restoring or deleting those nine inactive records.
 
-The backend importer and generate API still require coordinator authorization even though the sign-in screen was removed. The data import and schedule generation for this database were applied directly through the app's importer and scheduler services.
+The app has no login or API authentication; data editing, imports, and timetable generation work without credentials. The data import and schedule generation for this database were applied directly through the app's importer and scheduler services.
