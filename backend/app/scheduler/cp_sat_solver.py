@@ -115,6 +115,7 @@ class CPSATSolver:
         self._add_resource_constraints(model, choices)
         self._add_teacher_gap_constraints(model, choices, cfg)
         self._add_course_daily_constraints(model, choices)
+        self._add_lab_day_constraints(model, choices)
         self._add_daily_load_constraints(model, choices, cfg)
         self._add_daily_batch_coverage_constraints(model, choices, cfg)
         section_occupancy = self._section_occupancy(model, choices)
@@ -503,6 +504,31 @@ class CPSATSolver:
         for variables in lecture_choices.values():
             if len(variables) > 1:
                 model.Add(sum(variables) <= 1)
+
+    @staticmethod
+    def _add_lab_day_constraints(model, choices: List[_Choice]) -> None:
+        """C27: allow one lab start per section-day, including parallel batches."""
+        choices_by_lab_start: DefaultDict[tuple, set] = defaultdict(set)
+        for choice in choices:
+            for member in choice.unit:
+                course_type = str(getattr(member.course_type, "value", member.course_type)).lower()
+                if course_type == "lab":
+                    choices_by_lab_start[
+                        (member.section_id, choice.candidate.day, choice.candidate.slot_index)
+                    ].add(choice.variable)
+
+        starts_by_section_day = defaultdict(list)
+        for (section_id, day, slot_index), variables in choices_by_lab_start.items():
+            active = model.NewBoolVar(f"lab_start_{section_id}_{day}_{slot_index}")
+            variable_list = list(variables)
+            for variable in variable_list:
+                model.Add(variable <= active)
+            model.Add(active <= sum(variable_list))
+            starts_by_section_day[(section_id, day)].append(active)
+
+        for start_variables in starts_by_section_day.values():
+            if len(start_variables) > 1:
+                model.Add(sum(start_variables) <= 1)
 
     def _day_distribution_quality(self, assignments: List[ScheduleAssignment]) -> tuple[int, int, int]:
         """Rank valid solutions by active days, then empty and singleton days."""

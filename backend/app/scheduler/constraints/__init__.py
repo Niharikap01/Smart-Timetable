@@ -25,6 +25,7 @@ from .c23_institutional_day_frame import InstitutionalDayFrameConstraint
 from .c24_teacher_consecutive_activity import TeacherConsecutiveActivityConstraint
 from .c25_daily_batch_coverage import DailyBatchCoverageConstraint
 from .c26_teacher_gaps import TeacherGapsConstraint
+from .c27_one_lab_per_section_day import OneLabPerSectionPerDayConstraint
 
 
 ALL_CONSTRAINTS = [
@@ -54,6 +55,7 @@ ALL_CONSTRAINTS = [
     TeacherConsecutiveActivityConstraint(),
     DailyBatchCoverageConstraint(),
     TeacherGapsConstraint(),
+    OneLabPerSectionPerDayConstraint(),
 ]
 
 
