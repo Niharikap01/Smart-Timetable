@@ -128,6 +128,7 @@ class CSPSolver:
         honours = cfg.get("honours_slots", set())
         honours_en = cfg.get("HONOURS_RESERVED_ENABLED", False)
         teacher_unavail = cfg.get("teacher_unavailable", set())
+        room_unavailable = cfg.get("room_unavailable", set())
 
         units = group_sessions(sessions)
 
@@ -165,7 +166,7 @@ class CSPSolver:
             cands = generate_unit_candidates(
                 unit, rooms, self.config.days, self.config.slots_per_day,
                 reserved, recess, honours, honours_en, teacher_unavail,
-                room_limits,
+                room_limits, room_unavailable,
             )
             key = unit_key(unit)
             domains[key] = order_group_candidates(cands)

@@ -49,6 +49,28 @@ def _weekly_lab_blocks_by_cohort(courses: list[dict]) -> dict[tuple[int, int], i
     return {cohort: len(cohort_blocks) for cohort, cohort_blocks in blocks.items()}
 
 
+def _saved_other_semester_resource_reservations(db: Session, semester: Optional[int]) -> tuple[set, set]:
+    """Return room and faculty periods already occupied by other latest semesters."""
+    if semester is None:
+        return set(), set()
+
+    from app.services.schedule_versions import latest_sessions_by_semester
+
+    room_unavailable = set()
+    teacher_unavailable = set()
+    for saved_session, saved_semester in latest_sessions_by_semester(db):
+        if saved_semester == semester:
+            continue
+        day = saved_session.day.value if hasattr(saved_session.day, "value") else saved_session.day
+        start_slot = saved_session.timeslot.slot_index
+        duration = saved_session.course.duration
+        for slot in range(start_slot, start_slot + duration):
+            room_unavailable.add((saved_session.room_id, day, slot))
+            for teacher_id in saved_session.teacher_ids:
+                teacher_unavailable.add((teacher_id, day, slot))
+    return room_unavailable, teacher_unavailable
+
+
 
 def _load_warm_start_slots(db: Session, courses: list, timeslots: list) -> dict:
     """Return previous valid course placements as optional solver hints."""
@@ -158,6 +180,7 @@ def run_scheduler(
     timeslots = db.query(Timeslot).all()
     avail = db.query(TeacherAvailability).all()
     reserved = db.query(ReservedSlot).all()
+    room_unavailable, other_semester_teacher_unavailable = _saved_other_semester_resource_reservations(db, semester)
 
     if not courses:
         return {"status": "FAILED", "message": "No active courses found"}
@@ -281,6 +304,7 @@ def run_scheduler(
         if not a.is_available:
             day_val = a.day.value if hasattr(a.day, 'value') else a.day
             teacher_unavailable.add((a.teacher_id, day_val, a.slot_index))
+    teacher_unavailable.update(other_semester_teacher_unavailable)
 
     # A NULL section_id is global.  A recess/lunch row with a section_id
     # blocks only that section; global recess/lunch rows are expanded to every
@@ -483,6 +507,7 @@ def run_scheduler(
         "honours_slots": set(),
         "HONOURS_RESERVED_ENABLED": settings.HONOURS_RESERVED_ENABLED,
         "teacher_unavailable": teacher_unavailable,
+        "room_unavailable": room_unavailable,
         "MAX_CONSECUTIVE_PERIODS": constraint_values["MAX_CONSECUTIVE_PERIODS"],
         "MAX_SECTION_DAILY_HOURS": constraint_values["MAX_SECTION_DAILY_HOURS"],
         "MAX_LECTURE_PERIODS_PER_DAY": constraint_values["MAX_LECTURE_PERIODS_PER_DAY"],

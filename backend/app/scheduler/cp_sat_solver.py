@@ -79,12 +79,14 @@ class CPSATSolver:
         honours = cfg.get("honours_slots", set())
         honours_enabled = cfg.get("HONOURS_RESERVED_ENABLED", False)
         unavailable = cfg.get("teacher_unavailable", set())
+        room_unavailable = cfg.get("room_unavailable", set())
 
         for unit_index, raw_unit in enumerate(units):
             unit = tuple(raw_unit)
             candidates = generate_unit_candidates(
                 list(unit), rooms, self.config.days, self.config.slots_per_day,
                 reserved, recess, honours, honours_enabled, unavailable,
+                room_unavailable=room_unavailable,
             )
             candidates = [
                 candidate for candidate in candidates

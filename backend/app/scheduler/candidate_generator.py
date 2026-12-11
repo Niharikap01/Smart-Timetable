@@ -16,6 +16,7 @@ def _best_fitting_rooms(
     session: SchedulingSession,
     rooms: List[RoomInfo],
     room_limits: Optional[Dict[str, int]] = None,
+    include_all: bool = False,
 ) -> List[RoomInfo]:
     matching = [
         room for room in rooms
@@ -30,10 +31,18 @@ def _best_fitting_rooms(
             == (session.program_elective_student_count > 70)
         ]
     limit = (room_limits or {}).get(session.required_room_type, MAX_CANDIDATE_ROOMS_PER_TYPE)
-    return sorted(
+    matching = sorted(
         matching,
         key=lambda room: (room.capacity - max(group_capacity(session.section_strength, session.batch_label), session.program_elective_student_count), room.room_id),
-    )[:min(MAX_CANDIDATE_ROOMS_PER_TYPE, max(1, limit))]
+    )
+    return matching if include_all else matching[:min(MAX_CANDIDATE_ROOMS_PER_TYPE, max(1, limit))]
+
+
+def _room_is_busy(room: RoomInfo, day: str, start_slot: int, duration: int, room_unavailable: Set[Tuple[int, str, int]]) -> bool:
+    return any(
+        (room.room_id, day, slot) in room_unavailable
+        for slot in range(start_slot, start_slot + duration)
+    )
 
 
 def generate_candidates(
@@ -47,10 +56,12 @@ def generate_candidates(
     honours_enabled: bool,
     teacher_unavailable: Set[Tuple[int, str, int]],
     room_limits: Optional[Dict[str, int]] = None,
+    room_unavailable: Optional[Set[Tuple[int, str, int]]] = None,
 ) -> List[Candidate]:
     """Pre-filter rooms and timeslots to create valid candidates for a session."""
     # Room pre-filtering: type match + capacity
-    valid_rooms = _best_fitting_rooms(session, rooms, room_limits)
+    room_unavailable = room_unavailable or set()
+    valid_rooms = _best_fitting_rooms(session, rooms, room_limits, include_all=bool(room_unavailable))
 
     candidates = []
     for day in days:
@@ -78,7 +89,13 @@ def generate_candidates(
             if blocked:
                 continue
 
-            for room in valid_rooms:
+            available_rooms = [
+                room for room in valid_rooms
+                if not _room_is_busy(room, day, start_slot, session.duration, room_unavailable)
+            ]
+            if room_unavailable:
+                available_rooms = available_rooms[:MAX_CANDIDATE_ROOMS_PER_TYPE]
+            for room in available_rooms:
                 candidates.append(Candidate(
                     day=day,
                     slot_index=start_slot,
@@ -173,17 +190,19 @@ def generate_unit_candidates(
     honours_enabled: bool,
     teacher_unavailable: Set[Tuple[int, str, int]],
     room_limits: Optional[Dict[str, int]] = None,
+    room_unavailable: Optional[Set[Tuple[int, str, int]]] = None,
 ) -> List[GroupCandidate]:
     """Generate (day, slot) candidates for a whole unit. For a lone session
     this is equivalent to generate_candidates, just re-shaped into a
     GroupCandidate. For a real link-group, every member must fit the same
     (day, slot) and get its own distinct room.
     """
+    room_unavailable = room_unavailable or set()
     if len(unit) == 1:
         s = unit[0]
         cands = generate_candidates(
             s, rooms, days, slots_per_day, reserved_slots, recess_slots,
-            honours_slots, honours_enabled, teacher_unavailable, room_limits,
+            honours_slots, honours_enabled, teacher_unavailable, room_limits, room_unavailable,
         )
         return [
             GroupCandidate(
@@ -241,7 +260,9 @@ def generate_unit_candidates(
                 room.capacity - max(max(group_capacity(member.section_strength, member.batch_label), member.program_elective_student_count) for member in unit),
                 room.room_id,
             ),
-        )[:min(MAX_CANDIDATE_ROOMS_PER_TYPE, max(1, room_limit))]
+        )
+        if not room_unavailable:
+            common_rooms = common_rooms[:min(MAX_CANDIDATE_ROOMS_PER_TYPE, max(1, room_limit))]
         room_assignments = {}
         out: List[GroupCandidate] = []
         for day in days:
@@ -256,14 +277,20 @@ def generate_unit_candidates(
                 )
                 if blocked:
                     continue
-                for room in common_rooms:
+                available_rooms = [
+                    room for room in common_rooms
+                    if not _room_is_busy(room, day, start_slot, duration, room_unavailable)
+                ]
+                if room_unavailable:
+                    available_rooms = available_rooms[:MAX_CANDIDATE_ROOMS_PER_TYPE]
+                for room in available_rooms:
                     room_assignments = {member.session_id: room for member in unit}
                     out.append(GroupCandidate(day=day, slot_index=start_slot, room_assignments=room_assignments))
         return out
 
     rooms_by_member = []
     for m in unit:
-        valid = _best_fitting_rooms(m, rooms, room_limits)
+        valid = _best_fitting_rooms(m, rooms, room_limits, include_all=bool(room_unavailable))
         rooms_by_member.append(valid)
         if not valid:
             return []
@@ -281,7 +308,11 @@ def generate_unit_candidates(
             )
             if blocked:
                 continue
-            room_assignments = _assign_distinct_rooms(unit, rooms_by_member)
+            available_rooms_by_member = [
+                [room for room in member_rooms if not _room_is_busy(room, day, start_slot, duration, room_unavailable)]
+                for member_rooms in rooms_by_member
+            ]
+            room_assignments = _assign_distinct_rooms(unit, available_rooms_by_member)
             if room_assignments is None:
                 continue
             out.append(GroupCandidate(day=day, slot_index=start_slot, room_assignments=room_assignments))
