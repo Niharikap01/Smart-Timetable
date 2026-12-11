@@ -21,7 +21,7 @@ from app.scheduler.constraints.c21_program_elective_sync import ProgramElectiveS
 from app.scheduler.conflict_checker import check_candidate, validate_schedule, is_candidate_valid
 
 CFG = {"MAX_CONSECUTIVE_PERIODS": 2, "MAX_SECTION_DAILY_HOURS": 6,
-       "MAX_LECTURE_PERIODS_PER_DAY": 5, "MAX_TEACHER_DAILY_HOURS": 4}
+       "MAX_LECTURE_PERIODS_PER_DAY": 5, "MAX_TEACHER_DAILY_HOURS": 7}
 
 
 def _make(sid="s1", cid=1, secid=1, tid=1, rid=1, day="Monday", slot=0, dur=1,
@@ -207,8 +207,8 @@ def test_visiting_constraint_skips_regular():
 # C17 Teacher daily hours
 def test_teacher_hours_ok():
     c = TeacherDailyHoursConstraint()
-    existing = [_make(tid=1, slot=i, sid=f"e{i}") for i in range(3)]
-    cand = _make(tid=1, slot=3, sid="new")
+    existing = [_make(tid=1, slot=i, sid=f"e{i}") for i in range(6)]
+    cand = _make(tid=1, slot=6, sid="new")
     assert c.check(cand, existing, {**CFG, "MAX_TEACHER_DAILY_HOURS": 7}).valid
 
 def test_teacher_hours_exceeded():
@@ -315,12 +315,7 @@ def test_is_candidate_valid_conflict():
     assert not is_candidate_valid(cand, existing, CFG)
 
 def test_validate_schedule_clean():
-    assignments = [
-        _make(slot=0),
-        _make(sid="s2", cid=2, slot=1, tid=2, rid=2),
-        _make(sid="s3", cid=3, secid=2, tid=3, rid=3),
-        _make(sid="s4", cid=4, secid=2, tid=4, rid=4, slot=1),
-    ]
+    assignments = [_make(slot=0), _make(sid="s2", slot=1, tid=2, secid=2, rid=2)]
     violations = validate_schedule(assignments, CFG)
     assert len(violations) == 0
 

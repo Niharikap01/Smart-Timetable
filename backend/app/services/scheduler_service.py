@@ -253,9 +253,6 @@ def run_scheduler(
             allowed_break_slots.update(section_breaks)
         else:
             reserved_slots.add(slot)
-            # A department-wide fixed event makes this an unavoidable student
-            # gap for every section, just like the event itself is unavailable.
-            allowed_break_slots.update((section.id, day_val, r.slot_index) for section in sections)
 
     # Also mark timeslots that are flagged as reserved
     for ts in timeslots:
@@ -268,17 +265,12 @@ def run_scheduler(
                 allowed_break_slots.update(section_breaks)
             else:
                 reserved_slots.add(slot)
-                allowed_break_slots.update((section.id, day_val, ts.slot_index) for section in sections)
 
     expected_per_course = {c["id"]: c["weekly_sessions"] for c in enriched}
     valid_room_ids = {r.id for r in rooms_db if r.active}
 
     constraint_profile = get_current_profile(db)
-    constraint_values = dict(constraint_profile.config)
-    # Existing profiles may predate H19's four-hour faculty ceiling.
-    constraint_values["MAX_TEACHER_DAILY_HOURS"] = min(
-        4, int(constraint_values.get("MAX_TEACHER_DAILY_HOURS", settings.MAX_TEACHER_DAILY_HOURS))
-    )
+    constraint_values = constraint_profile.config
 
     # Determine slots per day
     slots_per_day = 8
@@ -292,17 +284,10 @@ def run_scheduler(
         day_val = ts.day.value if hasattr(ts.day, 'value') else ts.day
         days_set.add(day_val)
     days = sorted(days_set, key=lambda d: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"].index(d)) if days_set else ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]
-    # H20/H21: the institution is open for seven one-hour periods on weekdays
-    # and five on Saturday. Block out-of-frame slots before candidate creation
-    # as well as validating them afterward.
-    max_slot_index_by_day = {day: (4 if day == "Saturday" else 6) for day in days}
-    reserved_slots.update(
-        (day, slot)
-        for day in days
-        for slot in range(max_slot_index_by_day[day] + 1, slots_per_day)
-    )
 
-    # Preserve the existing coordinator-configurable section start cutoff.
+    # Resolve the coordinator's clock-time policy before the feasibility
+    # preflight, so its weekly capacity bound can account for reserved first
+    # periods that interact with C20.
     latest_start_time = time.fromisoformat(
         constraint_values.get("LATEST_SECTION_START_TIME", settings.MAX_SECTION_START_TIME)
     )
@@ -326,8 +311,6 @@ def run_scheduler(
     # checks, so they only reject schedules that are mathematically impossible.
     section_period_demand = {}
     section_lecture_demand = {}
-    section_course_lecture_sessions = defaultdict(list)
-    section_long_practical_sessions = defaultdict(int)
     teacher_period_demand = {}
     counted_elective_teacher_groups = set()
     for course in enriched:
@@ -337,9 +320,6 @@ def run_scheduler(
             section_period_demand[section_key] = section_period_demand.get(section_key, 0) + periods
             if course["course_type"] == "lecture":
                 section_lecture_demand[section_key] = section_lecture_demand.get(section_key, 0) + periods
-                section_course_lecture_sessions[section_key].append(course["weekly_sessions"])
-            if course["course_type"] == "lab" and course["duration"] >= 2:
-                section_long_practical_sessions[section_key] += course["weekly_sessions"]
         elective_group_id = course.get("program_elective_group_id")
         for teacher_id in course["teacher_ids"]:
             group_teacher_key = (elective_group_id, teacher_id) if elective_group_id is not None else None
@@ -357,32 +337,10 @@ def run_scheduler(
     section_names = {section.id: section.name for section in sections}
     teacher_names = {teacher.id: teacher.name for teacher in teachers}
     section_capacity_groups = {}
-    for section_key, lecture_counts in section_course_lecture_sessions.items():
-        required_days = max(lecture_counts, default=0)
-        long_practicals = section_long_practical_sessions.get(section_key, 0)
-        required_theory_hours = 2 * max(0, required_days - long_practicals)
-        lecture_hours = section_lecture_demand.get(section_key, 0)
-        if lecture_hours < required_theory_hours:
-            section_id, batch = section_key
-            batch_name = "B1/B2" if batch in (1, 2) else "B3/B4"
-            lecture_courses = [
-                f"{course['course_code']} ({course['weekly_sessions']} weekly sessions)"
-                for course in enriched
-                if course["section_id"] == section_id
-                and course["course_type"] == "lecture"
-                and batch in batch_indices(course.get("batch_label"))
-            ]
-            issue = (
-                f"Section {section_names.get(section_id, f'Section {section_id}')} {batch_name} has only {lecture_hours} theory hours, "
-                f"but C22 requires at least {required_days} distinct days for its most frequent lecture course and H43 needs "
-                f"at least {required_theory_hours} theory hours across those days (or enough two-hour practical sessions). "
-                f"Affected courses: {', '.join(lecture_courses)}."
-            )
-            if issue not in capacity_issues:
-                capacity_issues.append(issue)
     for (section_id, batch), demand in section_period_demand.items():
         # C19 disallows unexplained student gaps, so a section cannot take
-        # classes on both sides of a non-break reserved slot. Select the most generous
+        # classes on both sides of a non-break reserved slot. C20 also requires
+        # at least one class before the cutoff. Select the most generous
         # eligible side, then cap its continuous runs using C11.
         week_capacity = 0
         for day in days:
@@ -391,12 +349,12 @@ def run_scheduler(
                 slot for section, recess_day, slot in recess_slots
                 if section == section_id and recess_day == day
             }
+            latest_slot = latest_start_slot_by_day.get(day, -1)
             day_capacity = 0
             region_start = 0
             for region_end in sorted((*nonbreak_blocked, slots_per_day)):
                 region = range(region_start, region_end)
                 usable_region = [slot for slot in region if slot not in recess_blocked]
-                latest_slot = latest_start_slot_by_day.get(day, -1)
                 if any(slot <= latest_slot for slot in usable_region):
                     run_length = 0
                     region_capacity = 0
@@ -432,9 +390,9 @@ def run_scheduler(
 
     for (demand, capacity), names in section_capacity_groups.items():
         capacity_issues.append(
-            f"{', '.join(names)} each need {demand} periods/week, but C11/C12/C19 and the reserved-slot pattern "
+            f"{', '.join(names)} each need {demand} periods/week, but C11/C12/C19/C20 and the reserved-slot pattern "
             f"allow at most {capacity} periods across {len(days)} days (even this upper bound assumes every available run can be filled). "
-            "Review the daily, consecutive-period, reserved-slot, and batch-coverage limits together, or correct the weekly course load."
+            "Review the daily, consecutive-period, and first-class start limits together, or correct the weekly course load."
         )
 
     if capacity_issues:
@@ -463,8 +421,7 @@ def run_scheduler(
         "MAX_CONSECUTIVE_PERIODS": constraint_values["MAX_CONSECUTIVE_PERIODS"],
         "MAX_SECTION_DAILY_HOURS": constraint_values["MAX_SECTION_DAILY_HOURS"],
         "MAX_LECTURE_PERIODS_PER_DAY": constraint_values["MAX_LECTURE_PERIODS_PER_DAY"],
-        "MAX_TEACHER_DAILY_HOURS": min(4, int(constraint_values["MAX_TEACHER_DAILY_HOURS"])),
-        "max_slot_index_by_day": max_slot_index_by_day,
+        "MAX_TEACHER_DAILY_HOURS": constraint_values["MAX_TEACHER_DAILY_HOURS"],
         "MAX_SECTION_START_SLOT": settings.MAX_SECTION_START_SLOT,
         "MAX_SECTION_START_SLOT_BY_DAY": latest_start_slot_by_day,
         # Keep full-schedule validation aligned with the master timeslot

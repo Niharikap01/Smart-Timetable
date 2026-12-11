@@ -22,7 +22,7 @@ def _small_config():
             "MAX_CONSECUTIVE_PERIODS": 3,
             "MAX_SECTION_DAILY_HOURS": 6,
             "MAX_LECTURE_PERIODS_PER_DAY": 5,
-            "MAX_TEACHER_DAILY_HOURS": 4,
+            "MAX_TEACHER_DAILY_HOURS": 7,
         },
     )
 
@@ -177,11 +177,11 @@ def test_teacher_daily_hours_respected():
     for a in result.assignments:
         by_teacher_day[(a.teacher_id, a.day)] += a.duration
     for (tid, day), hours in by_teacher_day.items():
-        assert hours <= 4, f"Teacher {tid} has {hours} hours on {day}"
+        assert hours <= 7, f"Teacher {tid} has {hours} hours on {day}"
 
 
-def test_balanced_mode_respects_daily_batch_coverage_before_spreading():
-    """Soft balance cannot create one-hour batch-days that violate H43."""
+def test_balanced_mode_spreads_a_section_across_the_week():
+    """Balanced mode must not leave working days empty when load permits."""
     courses = [
         {"id": index, "course_code": f"CS{index}", "course_name": f"Course {index}",
          "course_type": "lecture", "weekly_sessions": 1, "duration": 1,
@@ -197,7 +197,6 @@ def test_balanced_mode_respects_daily_batch_coverage_before_spreading():
     ])
 
     assert result.status == "VALID"
-    day_load = {}
-    for assignment in result.assignments:
-        day_load[assignment.day] = day_load.get(assignment.day, 0) + assignment.duration
-    assert sorted(day_load.values()) == [2, 3]
+    assert {assignment.day for assignment in result.assignments} == {
+        "Monday", "Tuesday", "Wednesday", "Thursday", "Friday",
+    }

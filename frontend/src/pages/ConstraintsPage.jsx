@@ -5,7 +5,7 @@ const FIELDS = [
   { key: 'MAX_LECTURE_PERIODS_PER_DAY', code: 'C10', label: 'Lecture periods per section per day', help: 'Maximum lecture periods for one section on any day.' },
   { key: 'MAX_SECTION_DAILY_HOURS', code: 'C12', label: 'Total periods per section per day', help: 'Maximum total class periods for one section in a day.' },
   { key: 'MAX_CONSECUTIVE_PERIODS', code: 'C11', label: 'Consecutive periods', help: 'Maximum uninterrupted periods before a free or reserved break.' },
-  { key: 'MAX_TEACHER_DAILY_HOURS', code: 'C17', label: 'Teaching periods per teacher per day', help: 'Hard ceiling is four teaching hours per faculty member per day.' },
+  { key: 'MAX_TEACHER_DAILY_HOURS', code: 'C17', label: 'Teaching periods per teacher per day', help: 'Maximum periods assigned to one teacher in a day.' },
 ];
 
 function getErrorMessage(error) {
@@ -80,7 +80,7 @@ export default function ConstraintsPage() {
           <div className="card constraint-note">
             <h2>Editable scheduling rules</h2>
             <p>Values are applied during solver generation and final validation. Each save creates a version, and generated timetables retain a snapshot of the profile they used.</p>
-            <p><strong>Fixed rules:</strong> room and teacher conflict prevention, room suitability and capacity, weekly session completion, reserved periods, faculty availability, the four-hour faculty cap, institutional day frames, faculty consecutive activity limits, daily batch coverage, at most one lab block per section per day, and no avoidable student or faculty gaps remain enforced.</p>
+            <p><strong>Fixed rules:</strong> room and teacher conflict prevention, room suitability and capacity, required weekly sessions, reserved periods, faculty availability, at most one lecture for a course in a section per day, and at most one lab block per section per day remain enforced.</p>
           </div>
 
           <form className="card constraint-form" onSubmit={handleSave}>
@@ -92,13 +92,13 @@ export default function ConstraintsPage() {
                     id={field.key}
                     type="number"
                     min="1"
-                    max={field.key === 'MAX_TEACHER_DAILY_HOURS' ? 4 : 24}
+                    max="24"
                     step="1"
                     required
                     value={values[field.key] ?? ''}
                     onChange={(event) => setValues({ ...values, [field.key]: event.target.value })}
                   />
-                  <small>{field.help}{field.key === 'MAX_TEACHER_DAILY_HOURS' ? ' Range: 1–4 hours.' : ' Range: 1–24 periods.'}</small>
+                  <small>{field.help} Range: 1–24 periods.</small>
                 </div>
               ))}
               <div className="form-group">

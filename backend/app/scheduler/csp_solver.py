@@ -4,7 +4,6 @@ from __future__ import annotations
 import time
 import random
 import logging
-from collections import defaultdict
 from typing import List, Dict, Optional, Set, Tuple
 from dataclasses import dataclass, field
 
@@ -361,53 +360,6 @@ class CSPSolver:
             check_against.append(assignment)
         return True
 
-    def _daily_batch_coverage_can_be_completed(
-        self,
-        remaining: List[List[SchedulingSession]],
-        domains: Dict[str, List[GroupCandidate]],
-    ) -> bool:
-        """Prune partial CSP plans whose active batch-day cannot meet H43.
-
-        This is a conservative upper bound: a day is rejected only when none
-        of the remaining units has a surviving placement that could supply
-        enough theory periods or a two-period practical there.
-        """
-        coverage = defaultdict(lambda: {"theory": 0, "long_lab": False})
-        for assignment in self.assigned:
-            for batch in batch_indices(assignment.batch_label):
-                entry = coverage[(assignment.section_id, batch, assignment.day)]
-                if assignment.course_type == "lecture":
-                    entry["theory"] += assignment.duration
-                if assignment.course_type == "lab" and assignment.duration >= 2:
-                    entry["long_lab"] = True
-
-        for (section_id, batch, day), current in coverage.items():
-            if current["theory"] >= 2 or current["long_lab"]:
-                continue
-            possible_theory = current["theory"]
-            possible_long_lab = current["long_lab"]
-            for unit in remaining:
-                key = unit_key(unit)
-                if not any(candidate.day == day for candidate in domains.get(key, ())):
-                    continue
-                relevant = [
-                    member for member in unit
-                    if member.section_id == section_id and batch in batch_indices(member.batch_label)
-                ]
-                if not relevant:
-                    continue
-                theory_duration = max(
-                    (member.duration for member in relevant if member.course_type == "lecture"),
-                    default=0,
-                )
-                if theory_duration:
-                    possible_theory += theory_duration
-                if any(member.course_type == "lab" and member.duration >= 2 for member in relevant):
-                    possible_long_lab = True
-            if possible_theory < 2 and not possible_long_lab:
-                return False
-        return True
-
     def _try_balanced_construction(
         self,
         units: List[List[SchedulingSession]],
@@ -495,10 +447,7 @@ class CSPSolver:
         cfg: dict,
     ) -> bool:
         if not unassigned:
-            # Global rules such as daily batch coverage cannot be decided from
-            # one candidate alone. Treat an invalid complete plan as a dead end
-            # so CSP continues searching instead of returning it as FAILED.
-            return not validate_schedule(self.assigned, cfg)
+            return True
         if self._timed_out():
             return False
 
@@ -537,11 +486,7 @@ class CSPSolver:
                 saved_domains[rkey] = old_domain
                 domains[rkey] = new_domain
 
-            if (
-                feasible
-                and self._daily_batch_coverage_can_be_completed(remaining, domains)
-                and self._backtrack(remaining, domains, cfg)
-            ):
+            if feasible and self._backtrack(remaining, domains, cfg):
                 return True
 
             # Backtrack: undo this unit's assignments.

@@ -33,13 +33,12 @@ class Settings(BaseSettings):
     MAX_CONSECUTIVE_PERIODS: int = 3
     RECESS_START: str = "11:00"
     RECESS_END: str = "13:00"
-    # Retained for older constraint profiles only. The RBU register allows
-    # late starts and does not make this preference a hard generation rule.
+    # Slot 4 is 12:00–13:00 when the normal 08:00 master pattern is used.
+    # A section may have later classes, but its first class on an active day
+    # cannot begin at 13:00 or later.
     MAX_SECTION_START_SLOT: int = 4
     MAX_SECTION_START_TIME: str = "12:00"
-    # RBU Constraint Register H19: this is a hard cap, independent of
-    # the longer institutional operating frame in H20.
-    MAX_TEACHER_DAILY_HOURS: int = 4
+    MAX_TEACHER_DAILY_HOURS: int = 7
     HONOURS_RESERVED_ENABLED: bool = False
     SENIOR_FACULTY_CONSTRAINT_MODE: str = "SOFT"  # HARD | SOFT | DISABLED
 

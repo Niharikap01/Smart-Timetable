@@ -21,10 +21,6 @@ from .c19_section_gaps import SectionGapsConstraint
 from .c20_section_start_time import SectionStartTimeConstraint
 from .c21_program_elective_sync import ProgramElectiveSynchronizationConstraint
 from .c22_no_repeat_lecture_day import NoRepeatLecturePerDayConstraint
-from .c23_institutional_day_frame import InstitutionalDayFrameConstraint
-from .c24_teacher_consecutive_activity import TeacherConsecutiveActivityConstraint
-from .c25_daily_batch_coverage import DailyBatchCoverageConstraint
-from .c26_teacher_gaps import TeacherGapsConstraint
 from .c27_one_lab_per_section_day import OneLabPerSectionPerDayConstraint
 
 
@@ -51,10 +47,6 @@ ALL_CONSTRAINTS = [
     SectionStartTimeConstraint(),
     ProgramElectiveSynchronizationConstraint(),
     NoRepeatLecturePerDayConstraint(),
-    InstitutionalDayFrameConstraint(),
-    TeacherConsecutiveActivityConstraint(),
-    DailyBatchCoverageConstraint(),
-    TeacherGapsConstraint(),
     OneLabPerSectionPerDayConstraint(),
 ]
 

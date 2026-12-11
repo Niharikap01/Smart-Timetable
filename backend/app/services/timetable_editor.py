@@ -68,7 +68,6 @@ def _constraint_config(db: Session) -> Tuple[dict, List[str], int]:
             allowed_break_slots.update(section_breaks)
         else:
             reserved_slots.add(slot)
-            allowed_break_slots.update((section.id, day_val, r.slot_index) for section in sections_all)
     for ts in timeslots:
         if ts.is_reserved:
             day_val = ts.day.value if hasattr(ts.day, "value") else ts.day
@@ -79,15 +78,6 @@ def _constraint_config(db: Session) -> Tuple[dict, List[str], int]:
                 allowed_break_slots.update(section_breaks)
             else:
                 reserved_slots.add(slot)
-                allowed_break_slots.update((section.id, day_val, ts.slot_index) for section in sections_all)
-
-    # Keep manual edits under the same institutional day limits as generation.
-    max_slot_index_by_day = {day: (4 if day == "Saturday" else 6) for day in days}
-    reserved_slots.update(
-        (day, slot)
-        for day in days
-        for slot in range(max_slot_index_by_day[day] + 1, slots_per_day)
-    )
 
     rooms_db = db.query(Room).filter(Room.active == True).all()
     valid_room_ids = {r.id for r in rooms_db if r.active}
@@ -121,8 +111,7 @@ def _constraint_config(db: Session) -> Tuple[dict, List[str], int]:
         "MAX_CONSECUTIVE_PERIODS": constraint_values.get("MAX_CONSECUTIVE_PERIODS", settings.MAX_CONSECUTIVE_PERIODS),
         "MAX_SECTION_DAILY_HOURS": constraint_values.get("MAX_SECTION_DAILY_HOURS", settings.MAX_SECTION_DAILY_HOURS),
         "MAX_LECTURE_PERIODS_PER_DAY": constraint_values.get("MAX_LECTURE_PERIODS_PER_DAY", settings.MAX_LECTURE_PERIODS_PER_DAY),
-        "MAX_TEACHER_DAILY_HOURS": min(4, int(constraint_values.get("MAX_TEACHER_DAILY_HOURS", settings.MAX_TEACHER_DAILY_HOURS))),
-        "max_slot_index_by_day": max_slot_index_by_day,
+        "MAX_TEACHER_DAILY_HOURS": constraint_values.get("MAX_TEACHER_DAILY_HOURS", settings.MAX_TEACHER_DAILY_HOURS),
         "MAX_SECTION_START_SLOT": settings.MAX_SECTION_START_SLOT,
         "MAX_SECTION_START_SLOT_BY_DAY": latest_start_slot_by_day,
         "max_slot_index": slots_per_day - 1,

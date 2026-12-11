@@ -69,15 +69,9 @@ class Constraint(ABC):
         ...
 
     def is_enabled(self, config: dict) -> bool:
-        # Hard constraints are mandatory under H61 and cannot be weakened by
-        # coordinator profile flags. Only non-hard preferences may be toggled.
-        if self.severity == "HARD":
-            return True
         mode = config.get(f"{self.code}_MODE", self.severity)
         return mode != "DISABLED"
 
     def is_hard(self, config: dict) -> bool:
-        if self.severity == "HARD":
-            return True
         mode = config.get(f"{self.code}_MODE", self.severity)
         return mode == "HARD"

@@ -9,7 +9,7 @@ class TeacherDailyHoursConstraint(Constraint):
     name = "Faculty working hours must not exceed limit per day"
 
     def check(self, candidate: ScheduleAssignment, existing: List[ScheduleAssignment], config: dict) -> ConstraintResult:
-        limit = min(4, config.get("MAX_TEACHER_DAILY_HOURS", 4))
+        limit = config.get("MAX_TEACHER_DAILY_HOURS", 7)
         for teacher_id in teacher_ids(candidate.teacher_id, candidate.teacher_ids):
             groups = {}
             for assignment in existing:
@@ -26,7 +26,7 @@ class TeacherDailyHoursConstraint(Constraint):
         return ConstraintResult(valid=True, constraint=self.code)
 
     def validate_full(self, assignments: List[ScheduleAssignment], config: dict) -> List[ConstraintResult]:
-        limit = min(4, config.get("MAX_TEACHER_DAILY_HOURS", 4))
+        limit = config.get("MAX_TEACHER_DAILY_HOURS", 7)
         by_teacher_day: dict = defaultdict(dict)
         for a in assignments:
             key = a.shared_room_group_id or a.session_id
