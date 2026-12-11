@@ -119,6 +119,7 @@ class CPSATSolver:
         self._add_resource_constraints(model, choices)
         self._add_room_inventory_constraints(model, choices, rooms, cfg)
         self._add_course_daily_constraints(model, choices)
+        self._add_lab_day_constraints(model, choices, cfg.get("days") or self.config.days)
         self._add_daily_load_constraints(model, choices, cfg)
         section_occupancy = self._section_occupancy(model, choices)
         self._add_compact_day_constraints(model, section_occupancy, cfg)
@@ -921,6 +922,56 @@ class CPSATSolver:
                     model.Add(variable <= sum(early))
                 else:
                     model.Add(variable == 0)
+
+    @staticmethod
+    def _add_lab_day_constraints(model, choices: List[_Choice], days: List[str]) -> None:
+        """C27: allow at most one lab start per section-day and propagate the weekly minimum."""
+        choices_by_lab_start: DefaultDict[tuple, set] = defaultdict(set)
+        lab_units_by_cohort = defaultdict(set)
+        for choice in choices:
+            for member in choice.unit:
+                course_type = str(getattr(member.course_type, "value", member.course_type)).lower()
+                if course_type != "lab":
+                    continue
+                choices_by_lab_start[
+                    (member.section_id, choice.candidate.day, choice.candidate.slot_index)
+                ].add(choice.variable)
+                for batch in batch_indices(member.batch_label):
+                    lab_units_by_cohort[(member.section_id, batch)].add(choice.unit_index)
+
+        starts_by_section_day = defaultdict(list)
+        for (section_id, day, slot_index), variables in choices_by_lab_start.items():
+            active = model.NewBoolVar(f"lab_start_{section_id}_{day}_{slot_index}")
+            variable_list = list(variables)
+            for variable in variable_list:
+                model.Add(variable <= active)
+            model.Add(active <= sum(variable_list))
+            starts_by_section_day[(section_id, day)].append(active)
+
+        for start_variables in starts_by_section_day.values():
+            if len(start_variables) > 1:
+                model.Add(sum(start_variables) <= 1)
+
+        required_days_by_section = defaultdict(int)
+        for (section_id, _batch), unit_indices in lab_units_by_cohort.items():
+            required_days_by_section[section_id] = max(
+                required_days_by_section[section_id], len(unit_indices)
+            )
+        for section_id, required_days in required_days_by_section.items():
+            active_days = []
+            for day in days:
+                start_variables = starts_by_section_day.get((section_id, day), [])
+                active = model.NewBoolVar(f"section_{section_id}_{day}_has_lab")
+                if start_variables:
+                    for variable in start_variables:
+                        model.Add(variable <= active)
+                    model.Add(active <= sum(start_variables))
+                else:
+                    model.Add(active == 0)
+                active_days.append(active)
+                if required_days == len(days):
+                    model.Add(sum(start_variables) == 1)
+            model.Add(sum(active_days) >= required_days)
 
     @staticmethod
     def _lab_day_count_objective(model, choices: List[_Choice]):
