@@ -25,6 +25,7 @@ class TeacherGapsConstraint(Constraint):
 
         unavailable = config.get("teacher_unavailable", set())
         reserved = config.get("reserved_slots", set())
+        teacher_breaks = config.get("teacher_break_slots", set())
         results = []
         for (faculty_id, day), slots in occupied.items():
             if len(slots) < 2:
@@ -34,6 +35,7 @@ class TeacherGapsConstraint(Constraint):
                     slot not in slots
                     and (faculty_id, day, slot) not in unavailable
                     and (day, slot) not in reserved
+                    and (day, slot) not in teacher_breaks
                 ):
                     results.append(ConstraintResult(False, self.code,
                         f"Faculty {faculty_id} has an avoidable idle gap at {day} slot {slot}."))
