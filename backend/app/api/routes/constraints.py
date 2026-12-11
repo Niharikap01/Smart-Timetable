@@ -37,7 +37,7 @@ EDITABLE_CONSTRAINTS = [
         "code": "C17",
         "label": "Maximum teaching periods per teacher per day",
         "minimum": 1,
-        "maximum": 24,
+        "maximum": 4,
         "unit": "periods",
     },
     {
@@ -50,9 +50,13 @@ EDITABLE_CONSTRAINTS = [
 
 
 def _serialize(profile) -> dict:
+    effective_config = dict(profile.config)
+    effective_config["MAX_TEACHER_DAILY_HOURS"] = min(
+        4, int(effective_config.get("MAX_TEACHER_DAILY_HOURS", 4))
+    )
     return {
         "version": profile.version,
-        "config": profile.config,
+        "config": effective_config,
         "change_reason": profile.change_reason,
         "created_at": profile.created_at,
     }

@@ -113,8 +113,10 @@ class CPSATSolver:
             model.AddExactlyOne(by_unit[unit_index])
 
         self._add_resource_constraints(model, choices)
+        self._add_teacher_gap_constraints(model, choices, cfg)
         self._add_course_daily_constraints(model, choices)
         self._add_daily_load_constraints(model, choices, cfg)
+        self._add_daily_batch_coverage_constraints(model, choices, cfg)
         section_occupancy = self._section_occupancy(model, choices)
         self._add_compact_day_constraints(model, section_occupancy, cfg)
         self._add_start_time_constraints(model, section_occupancy, cfg)
@@ -197,7 +199,7 @@ class CPSATSolver:
                     bottlenecks=last_bottlenecks or [
                         "CP-SAT reached the time limit before finding a complete timetable."
                         if timed_out else
-                        "CP-SAT found the supplied rooms, faculty availability, and timetable rules infeasible."
+                        "CP-SAT found the supplied rooms, faculty availability, and hard rules infeasible. Review the reported section, resource, and batch-coverage bottlenecks."
                     ],
                 )
 
@@ -436,6 +438,58 @@ class CPSATSolver:
                 model.Add(sum(variables) <= 1)
 
     @staticmethod
+    def _add_teacher_gap_constraints(model, choices: List[_Choice], cfg: dict) -> None:
+        """Encode H49/H50 as gapless occupancy inside actual available spans."""
+        by_teacher_slot: DefaultDict[tuple, set] = defaultdict(set)
+        for choice in choices:
+            for member in choice.unit:
+                for faculty_id in teacher_ids(member.teacher_id, member.teacher_ids):
+                    for slot in range(choice.candidate.slot_index, choice.candidate.slot_index + member.duration):
+                        by_teacher_slot[(faculty_id, choice.candidate.day, slot)].add(choice.variable)
+
+        by_teacher_day = defaultdict(list)
+        for faculty_id, day, slot in by_teacher_slot:
+            by_teacher_day[(faculty_id, day)].append(slot)
+        unavailable = cfg.get("teacher_unavailable", set())
+        reserved = cfg.get("reserved_slots", set())
+
+        for (faculty_id, day), candidate_slots in by_teacher_day.items():
+            max_slot = max(candidate_slots)
+            possible = set(candidate_slots)
+            occupied = {}
+            for slot in candidate_slots:
+                variable = model.NewBoolVar(f"teacher_{faculty_id}_{day}_{slot}_occupied")
+                model.AddMaxEquality(variable, list(by_teacher_slot[(faculty_id, day, slot)]))
+                occupied[slot] = variable
+
+            # Missing candidates, declared unavailability, and reserved
+            # institutional time split the day into separate availability spans.
+            segment = []
+            segments = []
+            for slot in range(max_slot + 1):
+                available = (
+                    slot in possible
+                    and (faculty_id, day, slot) not in unavailable
+                    and (day, slot) not in reserved
+                )
+                if available:
+                    segment.append(slot)
+                elif segment:
+                    segments.append(segment)
+                    segment = []
+            if segment:
+                segments.append(segment)
+
+            for span in segments:
+                for left_index, left in enumerate(span):
+                    for right_index in range(left_index + 2, len(span)):
+                        right = span[right_index]
+                        for middle in span[left_index + 1:right_index]:
+                            # If both endpoints are occupied, each available
+                            # period between them must also be occupied.
+                            model.Add(occupied[middle] >= occupied[left] + occupied[right] - 1)
+
+    @staticmethod
     def _add_course_daily_constraints(model, choices: List[_Choice]) -> None:
         """C22: a lecture course can occur at most once per section-day."""
         lecture_choices: DefaultDict[tuple, set] = defaultdict(set)
@@ -595,7 +649,7 @@ class CPSATSolver:
         for terms in section_loads.values():
             model.Add(sum(terms) <= cfg.get("MAX_SECTION_DAILY_HOURS", 6))
         for terms in teacher_loads.values():
-            model.Add(sum(terms) <= cfg.get("MAX_TEACHER_DAILY_HOURS", 7))
+            model.Add(sum(terms) <= min(4, cfg.get("MAX_TEACHER_DAILY_HOURS", 4)))
 
     def _section_occupancy(self, model, choices: List[_Choice]) -> Dict[tuple, object]:
         """Create one Boolean occupancy variable per section/day/period.
@@ -624,6 +678,34 @@ class CPSATSolver:
             model.Add(sum(variables) == occupied)
             occupancy[(section_id, batch, day, slot)] = occupied
         return occupancy
+
+    @staticmethod
+    def _add_daily_batch_coverage_constraints(model, choices: List[_Choice], cfg: dict) -> None:
+        """Encode H43 directly so search cannot settle on one-hour batch days."""
+        days = cfg.get("days") or sorted({choice.candidate.day for choice in choices})
+        batches = defaultdict(lambda: {"active": [], "theory": [], "long_lab": []})
+        for choice in choices:
+            for member in choice.unit:
+                for batch in batch_indices(member.batch_label):
+                    entry = batches[(member.section_id, batch, choice.candidate.day)]
+                    entry["active"].append(choice.variable)
+                    if member.course_type == "lecture":
+                        entry["theory"].append((choice.variable, member.duration))
+                    if member.course_type == "lab" and member.duration >= 2:
+                        entry["long_lab"].append(choice.variable)
+
+        for (section_id, batch, day), entry in batches.items():
+            active = model.NewBoolVar(f"batch_{section_id}_{batch}_{day}_active")
+            model.AddMaxEquality(active, entry["active"])
+            has_long_lab = model.NewBoolVar(f"batch_{section_id}_{batch}_{day}_long_lab")
+            if entry["long_lab"]:
+                model.AddMaxEquality(has_long_lab, entry["long_lab"])
+            else:
+                model.Add(has_long_lab == 0)
+            theory_hours = sum(variable * duration for variable, duration in entry["theory"])
+            # On a day with sessions, either a continuous 2h practical is
+            # present or at least two theory periods are assigned.
+            model.Add(theory_hours >= 2 * active - 2 * has_long_lab)
 
     def _add_compact_day_constraints(self, model, occupancy: Dict[tuple, object], cfg: dict) -> None:
         """C11/C19: cap continuous classes and forbid non-recess gaps."""

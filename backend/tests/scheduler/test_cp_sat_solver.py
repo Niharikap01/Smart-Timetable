@@ -24,9 +24,9 @@ def _config():
             "MAX_CONSECUTIVE_PERIODS": 3,
             "MAX_SECTION_DAILY_HOURS": 6,
             "MAX_LECTURE_PERIODS_PER_DAY": 5,
-            "MAX_TEACHER_DAILY_HOURS": 7,
+            "MAX_TEACHER_DAILY_HOURS": 4,
             "MAX_SECTION_START_SLOT": 3,
-            "expected_sessions_per_course": {1: 3, 2: 2, 3: 1},
+            "expected_sessions_per_course": {1: 3, 2: 3, 3: 1},
             "valid_room_ids": {1, 2},
             "PREFER_BALANCED_DAYS": True,
         },
@@ -39,7 +39,7 @@ def _courses():
          "weekly_sessions": 3, "duration": 1, "section_id": 1, "teacher_id": 1,
          "required_room_type": "lecture", "section_strength": 50, "faculty_type": "regular", "priority": 5},
         {"id": 2, "course_code": "CS302", "course_name": "OS", "course_type": "lecture",
-         "weekly_sessions": 2, "duration": 1, "section_id": 1, "teacher_id": 2,
+         "weekly_sessions": 3, "duration": 1, "section_id": 1, "teacher_id": 2,
          "required_room_type": "lecture", "section_strength": 50, "faculty_type": "regular", "priority": 5},
         {"id": 3, "course_code": "CS303", "course_name": "Networks Lab", "course_type": "lab",
          "weekly_sessions": 1, "duration": 2, "section_id": 2, "teacher_id": 1,
@@ -58,7 +58,7 @@ def test_cp_sat_generates_and_validates_a_timetable():
 
     assert result.status == "VALID"
     assert result.algorithm == "GOOGLE_OR_TOOLS_CP_SAT"
-    assert result.sessions_scheduled == result.sessions_expected == 6
+    assert result.sessions_scheduled == result.sessions_expected == 7
     assert result.hard_constraint_violations == 0
 
 

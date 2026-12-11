@@ -218,12 +218,16 @@ All rules are implemented as separate modules. Whether a rule is active or treat
 | C14 | Respect visiting faculty availability |
 | C15 | Apply senior faculty preferences according to configured mode |
 | C16 | Use rooms from the active room inventory |
-| C17 | Limit teacher teaching hours per day |
+| C17 | Limit faculty teaching hours to four per day (H19) |
 | C18 | Respect configured honours reservations |
 | C19 | Avoid unregistered or overly long gaps in a section's day |
 | C20 | Require a section's first class to start by its configured latest start time |
 | C21 | Synchronize linked program elective sessions across sections |
 | C22 | Avoid scheduling repeat lectures for the same course and section on one day |
+| C23 | Keep assignments within the seven-hour weekday and five-hour Saturday frame (H20/H21) |
+| C24 | Enforce faculty activity-specific consecutive teaching limits (H22) |
+| C25 | Require two theory hours or one continuous two-hour practical for each scheduled batch-day (H43) |
+| C26 | Reject avoidable faculty idle gaps, respecting declared unavailability and reserved times (H49/H50) |
 
 ## Run Tests and Benchmark
 
