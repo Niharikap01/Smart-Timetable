@@ -391,13 +391,16 @@ def run_scheduler(
                 slot for section, recess_day, slot in recess_slots
                 if section == section_id and recess_day == day
             }
-            day_capacity = 0
+            day_region_capacity = 0
+            has_eligible_start = False
             region_start = 0
             for region_end in sorted((*nonbreak_blocked, slots_per_day)):
                 region = range(region_start, region_end)
                 usable_region = [slot for slot in region if slot not in recess_blocked]
                 latest_slot = latest_start_slot_by_day.get(day, -1)
                 if any(slot <= latest_slot for slot in usable_region):
+                    has_eligible_start = True
+                if usable_region:
                     run_length = 0
                     region_capacity = 0
                     for slot in region:
@@ -407,9 +410,15 @@ def run_scheduler(
                         else:
                             run_length += 1
                     region_capacity += min(run_length, consecutive_limit)
-                    day_capacity = max(day_capacity, min(section_daily_limit, region_capacity))
+                    # A single reserved MDM/fixed-event period creates an
+                    # approved interruption. Capacity on both sides can be
+                    # used, provided the section starts before the C20 cutoff.
+                    # Summing here keeps this a safe upper bound; the solver
+                    # still enforces actual gaps and daily limits.
+                    day_region_capacity += region_capacity
                 region_start = region_end + 1
-            week_capacity += day_capacity
+            if has_eligible_start:
+                week_capacity += min(section_daily_limit, day_region_capacity)
 
         if demand > week_capacity:
             section_capacity_groups.setdefault((demand, week_capacity), []).append(
