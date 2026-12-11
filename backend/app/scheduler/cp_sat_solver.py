@@ -113,7 +113,6 @@ class CPSATSolver:
             model.AddExactlyOne(by_unit[unit_index])
 
         self._add_resource_constraints(model, choices)
-        self._add_teacher_activity_constraints(model, choices, cfg)
         self._add_teacher_gap_constraints(model, choices, cfg)
         self._add_course_daily_constraints(model, choices)
         self._add_lab_day_constraints(model, choices)
@@ -136,10 +135,7 @@ class CPSATSolver:
         # that add only a few sessions, this turns the old schedule into a
         # near-complete solution instead of asking CP-SAT to rediscover it.
         remaining = deadline - time.monotonic()
-        # A near-complete valid schedule can usually be repaired by moving a
-        # small neighbourhood of sessions. Give that constrained repair pass
-        # enough time on a large import before falling back to a full search.
-        seed_budget = min(30.0, max(0.0, remaining * 0.5))
+        seed_budget = min(5.0, max(0.0, remaining * 0.35))
         if warm_choices and seed_budget > 0.25:
             seed_model = model.clone()
             for choice in warm_choices.values():
@@ -171,11 +167,13 @@ class CPSATSolver:
 
         if not warm_seeded:
             self._add_warm_start_hints(model, choices, warm_choices)
-            # Treat prior placements as hints only during feasibility search.
-            # Maximizing the number of reused slots here can keep CP-SAT
-            # optimizing an incomplete schedule without finding any feasible
-            # incumbent before the deadline. Optional quality objectives run
-            # after a fully validated timetable exists.
+            if warm_choices:
+                # Preserve previous course times where possible, moving only
+                # the units needed to place the new or changed offerings.
+                # This gives CP-SAT a useful direction when a timetable is
+                # almost valid but additions require a small neighbourhood of
+                # existing classes to move.
+                model.Maximize(sum(choice.variable for choice in warm_choices.values()))
 
         while not warm_seeded:
             remaining = deadline - time.monotonic()
@@ -441,70 +439,8 @@ class CPSATSolver:
                 model.Add(sum(variables) <= 1)
 
     @staticmethod
-    def _add_teacher_activity_constraints(model, choices: List[_Choice], cfg: dict) -> None:
-        """Encode C24 faculty activity pairing and the two-hour run limit."""
-        activities: DefaultDict[tuple, DefaultDict[object, Dict[str, str]]] = defaultdict(
-            lambda: defaultdict(dict)
-        )
-        for choice in choices:
-            for member in choice.unit:
-                kind = str(getattr(member.course_type, "value", member.course_type)).lower()
-                for faculty_id in teacher_ids(member.teacher_id, member.teacher_ids):
-                    for slot in range(
-                        choice.candidate.slot_index,
-                        choice.candidate.slot_index + member.duration,
-                    ):
-                        activities[(faculty_id, choice.candidate.day, slot)][choice.variable][
-                            member.session_id
-                        ] = kind
-
-        teacher_day_occupancy = defaultdict(dict)
-        for (faculty_id, day, slot), by_choice in activities.items():
-            occupied = model.NewBoolVar(f"teacher_activity_{faculty_id}_{day}_{slot}")
-            model.AddMaxEquality(occupied, list(by_choice))
-            teacher_day_occupancy[(faculty_id, day)][slot] = occupied
-
-        unavailable = cfg.get("teacher_unavailable", set())
-        max_slot_by_day = cfg.get("max_slot_index_by_day", {})
-        for (faculty_id, day), slots in teacher_day_occupancy.items():
-            # C24: no faculty member can teach three consecutive periods.
-            max_slot = max_slot_by_day.get(day, max(slots))
-            for start in range(max(0, max_slot - 1)):
-                terms = [slots[index] for index in range(start, start + 3) if index in slots]
-                if len(terms) == 3 and not any(
-                    (faculty_id, day, index) in unavailable
-                    for index in range(start, start + 3)
-                ):
-                    model.Add(sum(terms) <= 2)
-
-            # C24 also disallows lab-to-lecture and unrelated lab-to-lab
-            # transitions. Add only pairwise exclusions that cannot satisfy
-            # the rule for any member represented by the two choices.
-            for slot in sorted(slots):
-                next_slot = slot + 1
-                first_choices = activities[(faculty_id, day, slot)]
-                second_choices = activities.get((faculty_id, day, next_slot), {})
-                if (faculty_id, day, next_slot) in unavailable:
-                    continue
-                for first_var, first_members in first_choices.items():
-                    first_types = set(first_members.values())
-                    for second_var, second_members in second_choices.items():
-                        second_types = set(second_members.values())
-                        same_lab_continuation = any(
-                            session_id in second_members and course_type == "lab"
-                            for session_id, course_type in first_members.items()
-                        )
-                        allowed = (
-                            ("lecture" in first_types and "lecture" in second_types)
-                            or ("lecture" in first_types and "lab" in second_types)
-                            or same_lab_continuation
-                        )
-                        if not allowed:
-                            model.Add(first_var + second_var <= 1)
-
-    @staticmethod
     def _add_teacher_gap_constraints(model, choices: List[_Choice], cfg: dict) -> None:
-        """Encode C26 as gapless occupancy inside teacher-available spans."""
+        """Encode H49/H50 as gapless occupancy inside actual available spans."""
         by_teacher_slot: DefaultDict[tuple, set] = defaultdict(set)
         for choice in choices:
             for member in choice.unit:
@@ -517,27 +453,25 @@ class CPSATSolver:
             by_teacher_day[(faculty_id, day)].append(slot)
         unavailable = cfg.get("teacher_unavailable", set())
         reserved = cfg.get("reserved_slots", set())
-        teacher_breaks = cfg.get("teacher_break_slots", set())
 
-        max_slot_by_day = cfg.get("max_slot_index_by_day", {})
         for (faculty_id, day), candidate_slots in by_teacher_day.items():
-            max_slot = max_slot_by_day.get(day, max(candidate_slots))
+            max_slot = max(candidate_slots)
+            possible = set(candidate_slots)
             occupied = {}
             for slot in candidate_slots:
                 variable = model.NewBoolVar(f"teacher_{faculty_id}_{day}_{slot}_occupied")
                 model.AddMaxEquality(variable, list(by_teacher_slot[(faculty_id, day, slot)]))
                 occupied[slot] = variable
 
-            # Declared unavailability and reserved institutional periods split
-            # a teacher's day. A slot with no candidate is still an empty slot,
-            # so it cannot be used to hide an internal idle gap.
+            # Missing candidates, declared unavailability, and reserved
+            # institutional time split the day into separate availability spans.
             segment = []
             segments = []
             for slot in range(max_slot + 1):
                 available = (
-                    (faculty_id, day, slot) not in unavailable
+                    slot in possible
+                    and (faculty_id, day, slot) not in unavailable
                     and (day, slot) not in reserved
-                    and (day, slot) not in teacher_breaks
                 )
                 if available:
                     segment.append(slot)
@@ -554,10 +488,7 @@ class CPSATSolver:
                         for middle in span[left_index + 1:right_index]:
                             # If both endpoints are occupied, each available
                             # period between them must also be occupied.
-                            model.Add(
-                                occupied.get(middle, 0)
-                                >= occupied.get(left, 0) + occupied.get(right, 0) - 1
-                            )
+                            model.Add(occupied[middle] >= occupied[left] + occupied[right] - 1)
 
     @staticmethod
     def _add_course_daily_constraints(model, choices: List[_Choice]) -> None:

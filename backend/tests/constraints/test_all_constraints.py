@@ -18,7 +18,6 @@ from app.scheduler.constraints.c18_honours_slot import HonoursSlotConstraint
 from app.scheduler.constraints.c19_section_gaps import SectionGapsConstraint
 from app.scheduler.constraints.c20_section_start_time import SectionStartTimeConstraint
 from app.scheduler.constraints.c21_program_elective_sync import ProgramElectiveSynchronizationConstraint
-from app.scheduler.constraints.c26_teacher_gaps import TeacherGapsConstraint
 from app.scheduler.conflict_checker import check_candidate, validate_schedule, is_candidate_valid
 
 CFG = {"MAX_CONSECUTIVE_PERIODS": 2, "MAX_SECTION_DAILY_HOURS": 6,
@@ -303,13 +302,6 @@ def test_program_elective_validation_ignores_other_semesters():
         "program_elective_weekly_sessions": {3: 1, 4: 1},
     }
     assert c.validate_full(assignments, config) == []
-
-
-def test_teacher_gap_allows_registered_institutional_break():
-    c = TeacherGapsConstraint()
-    assignments = [_make(slot=0), _make(sid="s2", cid=2, slot=2)]
-    assert c.validate_full(assignments, {**CFG, "teacher_break_slots": {("Monday", 1)}}) == []
-    assert c.validate_full(assignments, CFG)[0].constraint == "C26"
 
 
 # Full conflict checker

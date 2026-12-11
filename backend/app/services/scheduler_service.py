@@ -36,13 +36,10 @@ def _load_warm_start_slots(db: Session, courses: list, timeslots: list) -> dict:
 
     previous = (
         db.query(GeneratedSchedule)
-        .join(TimetableSession, TimetableSession.generated_schedule_id == GeneratedSchedule.id)
         .filter(
             GeneratedSchedule.status == ScheduleStatus.VALID,
             GeneratedSchedule.is_stale.is_(False),
-            TimetableSession.course_id.in_(course_ids),
         )
-        .distinct()
         .order_by(GeneratedSchedule.generated_at.desc(), GeneratedSchedule.id.desc())
         .first()
     )
@@ -237,7 +234,6 @@ def run_scheduler(
     reserved_slots = set()
     recess_slots = set()
     allowed_break_slots = set()
-    teacher_break_slots = set()
     # Accept the label from the current A2 demo data ("LUNCH BREAK (Demo)")
     # as well as the clean labels used by imports and future official data.
     def is_break_reason(reason):
@@ -252,7 +248,6 @@ def run_scheduler(
             allowed_break_slots.add((r.section_id, day_val, r.slot_index))
         elif is_break:
             # Global recess/lunch rows apply to every active section.
-            teacher_break_slots.add(slot)
             section_breaks = {(section.id, day_val, r.slot_index) for section in sections}
             recess_slots.update(section_breaks)
             allowed_break_slots.update(section_breaks)
@@ -268,7 +263,6 @@ def run_scheduler(
             day_val = ts.day.value if hasattr(ts.day, 'value') else ts.day
             slot = (day_val, ts.slot_index)
             if is_break_reason(ts.reservation_reason):
-                teacher_break_slots.add(slot)
                 section_breaks = {(section.id, day_val, ts.slot_index) for section in sections}
                 recess_slots.update(section_breaks)
                 allowed_break_slots.update(section_breaks)
@@ -472,7 +466,6 @@ def run_scheduler(
         "reserved_slots": reserved_slots,
         "recess_slots": recess_slots,
         "allowed_break_slots": allowed_break_slots,
-        "teacher_break_slots": teacher_break_slots,
         "honours_slots": set(),
         "HONOURS_RESERVED_ENABLED": settings.HONOURS_RESERVED_ENABLED,
         "teacher_unavailable": teacher_unavailable,
@@ -541,15 +534,11 @@ def run_scheduler(
                 fallback.generation_time_ms = int((clock.monotonic() - solver_started) * 1000)
                 result = fallback
             else:
-                # Keep a CP-SAT proof of infeasibility visible when the slower
-                # CSP fallback also times out. A timeout in the fallback must
-                # not erase the stronger primary-solver diagnosis.
-                if result.status != "FAILED" or fallback.status == "VALID":
-                    result.status = (
-                        "TIMEOUT"
-                        if "TIMEOUT" in {result.status, fallback.status}
-                        else fallback.status
-                    )
+                result.status = (
+                    "TIMEOUT"
+                    if "TIMEOUT" in {result.status, fallback.status}
+                    else fallback.status
+                )
                 result.generation_time_ms = int((clock.monotonic() - solver_started) * 1000)
                 result.backtracks += fallback.backtracks
                 result.restarts = fallback.restarts
