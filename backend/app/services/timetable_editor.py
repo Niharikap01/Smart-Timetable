@@ -1,6 +1,6 @@
 """Timetable edit layer: validate and apply single-session moves/swaps on a published timetable.
 
-Every edit is checked against the same hard constraints the solver uses,
+Every edit is checked against the SAME 20 hard constraints the solver uses,
 via the shared validate_schedule() checker. Edits are rejected with precise
 codes/messages so the UI can show a preview before committing.
 """
@@ -134,6 +134,10 @@ def _assignments_for_schedule(db: Session, schedule: GeneratedSchedule) -> Tuple
     sessions: List[TimetableSession] = db.query(TimetableSession).filter(
         TimetableSession.generated_schedule_id == schedule.id
     ).all()
+    return assignments_for_sessions(db, sessions)
+
+
+def assignments_for_sessions(db: Session, sessions: List[TimetableSession]) -> Tuple[List[ScheduleAssignment], Dict[int, TimetableSession]]:
     course_ids = {s.course_id for s in sessions}
     courses = {c.id: c for c in db.query(Course).filter(Course.id.in_(course_ids)).all()} if course_ids else {}
     elective_group_ids = {c.program_elective_group_id for c in courses.values() if c.program_elective_group_id is not None}

@@ -6,7 +6,7 @@ An academic scheduling web application for generating department timetables and 
 
 - **Primary scheduler:** Google OR-Tools CP-SAT
 - **Fallback scheduler:** CSP backtracking solver with bitmask occupancy, MRV ordering and forward checking
-- **Scheduling rules:** 27 modular constraints, with selected rules configurable by the active constraint profile
+- **Scheduling rules:** 22 modular constraints, with selected rules configurable by the active constraint profile
 - **Timetable quality:** 7 weighted soft-constraint measures on a 0–100 scale
 - **Web application:** React frontend and FastAPI backend
 - **Storage:** SQLite for local use; MySQL can be configured for deployment
@@ -23,6 +23,26 @@ An academic scheduling web application for generating department timetables and 
 - Let users preview timetable changes against constraints before saving them.
 - View room vacancy cards with filters and search; changes to a saved schedule refresh the vacancy information.
 - Review the constraint profile and generation status, including hard violations, quality score and runtime.
+
+## AI Scheduler and Excel Timetables
+
+1. Open **AI Scheduler**. The default **Semesters 4 and 6** scope uses the latest saved timetable for each semester. For a new timetable, select **Generate Fresh Timetable**.
+2. Enter a scheduling instruction and select **Parse & Preview Timetable**. A valid instruction starts the solver automatically. Use the section selector to compare the original and updated grids for each semester. The scheduler tries a shared solve first. If that fails and separate semester previews succeed, the preview flags that rooms or faculty can overlap across semesters.
+3. Select **Approve & Save Version** to publish the preview. Version history retains the five latest successful saves, including rollbacks. Existing installations can apply the history cleanup with `python -m alembic upgrade head` from `backend`.
+
+To reschedule an existing Excel timetable, select **Import Excel Timetable** first. The first worksheet of the `.xlsx` workbook must contain these headers in row 1.
+
+| Column | Value |
+| --- | --- |
+| Section | Existing section name |
+| Course Code | Existing course offering in the section |
+| Day | Weekday from the configured timetable |
+| Slot Index | Zero-based starting period |
+| Room Number | Existing room number |
+| Session Number | Weekly occurrence number starting at 1 for each course offering |
+| Batch Label | Required when a section has multiple offerings with the same course code |
+
+Include one row per weekly session, using the starting period for a multi-period lab. The app uses the faculty and duration from the course record. An upload is a draft. Approving its preview replaces the active timetable for each semester represented in the workbook, so include all timetable rows you want published for those semesters.
 
 ## Project Report
 
@@ -72,7 +92,7 @@ flowchart TD
 6. **Optimize and validate:** When enabled, improve weekly balance or lab-day grouping. Validate the complete schedule against the active constraints and compute its soft score.
 7. **Save and display:** Persist valid sessions and generation details, update the vacancy cache, and display the timetable in the web interface.
 
-The project defines 27 modular constraints. Examples include no teacher, section or room double-booking; room capacity and room-type checks; weekly session counts; contiguous labs; teacher availability; reserved and recess periods; daily and consecutive-period limits; section gaps; first-class start times; synchronized program electives, avoiding repeated lectures for a course on the same day, and limiting each section to one lab block per day. Some rules or thresholds can be configured in the active constraint profile.
+The project defines 22 modular constraints. Examples include no teacher, section or room double-booking; room capacity and room-type checks; weekly session counts; contiguous labs; teacher availability; reserved and recess periods; daily and consecutive-period limits; section gaps; first-class start times; synchronized program electives; and avoiding repeated lectures for a course on the same day. Some rules or thresholds can be configured in the active constraint profile.
 
 The soft score uses seven weighted measures: section idle gaps, teacher idle gaps, course spread across days, heavy daily stacking, daily workload balance, room locality and number of rooms used. The score is normalized to a 0–100 scale; higher scores indicate fewer soft-constraint penalties.
 
@@ -105,7 +125,7 @@ React + Vite
     ├── Timetable, data import and timetable management APIs
     ├── OR-Tools CP-SAT scheduler
     ├── CSP backtracking fallback
-    ├── 27 modular constraint checks and soft scorer
+    ├── 22 modular constraint checks and soft scorer
     └── Vacancy cache + WebSocket manager
                                      │
                                      ▼

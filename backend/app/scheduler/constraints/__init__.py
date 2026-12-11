@@ -21,7 +21,6 @@ from .c19_section_gaps import SectionGapsConstraint
 from .c20_section_start_time import SectionStartTimeConstraint
 from .c21_program_elective_sync import ProgramElectiveSynchronizationConstraint
 from .c22_no_repeat_lecture_day import NoRepeatLecturePerDayConstraint
-from .c27_one_lab_per_section_day import OneLabPerSectionPerDayConstraint
 
 
 ALL_CONSTRAINTS = [
@@ -47,7 +46,6 @@ ALL_CONSTRAINTS = [
     SectionStartTimeConstraint(),
     ProgramElectiveSynchronizationConstraint(),
     NoRepeatLecturePerDayConstraint(),
-    OneLabPerSectionPerDayConstraint(),
 ]
 
 

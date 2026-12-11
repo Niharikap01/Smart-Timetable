@@ -11,6 +11,7 @@ import TimetablePage from './pages/TimetablePage';
 import VacancyPage from './pages/VacancyPage';
 import ConstraintsPage from './pages/ConstraintsPage';
 import ProgramElectivesPage from './pages/ProgramElectivesPage';
+import AiSchedulerPage from './pages/AiSchedulerPage';
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
           <Route path="timeslots" element={<TimeslotsPage />} />
           <Route path="constraints" element={<ConstraintsPage />} />
           <Route path="generate" element={<GeneratePage />} />
+          <Route path="ai-scheduler" element={<AiSchedulerPage />} />
           <Route path="timetable" element={<TimetablePage />} />
           <Route path="vacancy" element={<VacancyPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />

@@ -28,27 +28,6 @@ logger = logging.getLogger(__name__)
 LARGE_PROGRAM_ELECTIVE_ROOMS = {"DT-301", "DT-701", "DT-702"}
 
 
-def _weekly_lab_blocks_by_cohort(courses: list[dict]) -> dict[tuple[int, int], int]:
-    """Count distinct weekly lab blocks for each section student cohort.
-
-    Multiple linked offerings and the parallel B1/B2 and B3/B4 records share
-    one placed block per linked occurrence, so count their shared link group
-    once per cohort.
-    """
-    blocks = defaultdict(set)
-    for course in courses:
-        course_type = str(getattr(course.get("course_type"), "value", course.get("course_type"))).lower()
-        if course_type != "lab":
-            continue
-        section_id = course["section_id"]
-        link_group = course.get("link_group")
-        group_key = ("link", section_id, link_group) if link_group else ("course", course["id"])
-        for batch in batch_indices(course.get("batch_label")):
-            for session_number in range(1, int(course["weekly_sessions"]) + 1):
-                blocks[(section_id, batch)].add((group_key, session_number))
-    return {cohort: len(cohort_blocks) for cohort, cohort_blocks in blocks.items()}
-
-
 def _load_warm_start_slots(db: Session, courses: list, timeslots: list) -> dict:
     """Return previous valid course placements as optional solver hints."""
     course_ids = {course.id for course in courses}
@@ -57,11 +36,9 @@ def _load_warm_start_slots(db: Session, courses: list, timeslots: list) -> dict:
 
     previous = (
         db.query(GeneratedSchedule)
-        .join(TimetableSession, TimetableSession.generated_schedule_id == GeneratedSchedule.id)
         .filter(
             GeneratedSchedule.status == ScheduleStatus.VALID,
             GeneratedSchedule.is_stale.is_(False),
-            TimetableSession.course_id.in_(course_ids),
         )
         .order_by(GeneratedSchedule.generated_at.desc(), GeneratedSchedule.id.desc())
         .first()
@@ -78,43 +55,13 @@ def _load_warm_start_slots(db: Session, courses: list, timeslots: list) -> dict:
         )
         .all()
     )
-    course_by_id = {course.id: course for course in courses}
     occurrences = defaultdict(list)
-    lab_start_counts_by_section_day = defaultdict(lambda: defaultdict(int))
     for row in previous_rows:
         timeslot = timeslot_by_id.get(row.timeslot_id)
         if timeslot is None:
             continue
         day = row.day.value if hasattr(row.day, "value") else row.day
-        course = course_by_id.get(row.course_id)
-        if course is None:
-            continue
-        if row.session_number <= course.weekly_sessions:
-            occurrences[(row.course_id, row.section_id)].append((day, timeslot.slot_index))
-            course_type = str(getattr(course.course_type, "value", course.course_type)).lower()
-            if course_type == "lab":
-                lab_start_counts_by_section_day[(row.section_id, day)][timeslot.slot_index] += 1
-
-    # A saved timetable may predate the one-lab-per-day rule. Keep the most
-    # represented old lab block as a hint for each conflicting section-day,
-    # while retaining compliant lab placements and all lecture hints.
-    conflicted_lab_days = {
-        key for key, starts in lab_start_counts_by_section_day.items() if len(starts) > 1
-    }
-    preferred_lab_starts = {
-        key: max(starts, key=lambda slot: (starts[slot], -slot))
-        for key, starts in lab_start_counts_by_section_day.items()
-        if key in conflicted_lab_days
-    }
-    for key, prior_occurrences in list(occurrences.items()):
-        course = course_by_id[key[0]]
-        course_type = str(getattr(course.course_type, "value", course.course_type)).lower()
-        if course_type == "lab":
-            occurrences[key] = [
-                (day, slot) for day, slot in prior_occurrences
-                if (key[1], day) not in conflicted_lab_days
-                or preferred_lab_starts[(key[1], day)] == slot
-            ]
+        occurrences[(row.course_id, row.section_id)].append((day, timeslot.slot_index))
 
     day_order = {day: index for index, day in enumerate(
         ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
@@ -382,24 +329,13 @@ def run_scheduler(
                 counted_elective_teacher_groups.add(group_teacher_key)
             teacher_period_demand[teacher_id] = teacher_period_demand.get(teacher_id, 0) + periods
 
-    section_names = {section.id: section.name for section in sections}
-    teacher_names = {teacher.id: teacher.name for teacher in teachers}
     capacity_issues = []
-    max_lab_blocks_per_week = len(days)
-    for (section_id, batch), lab_blocks in _weekly_lab_blocks_by_cohort(enriched).items():
-        if lab_blocks > max_lab_blocks_per_week:
-            batch_name = "B1/B2" if batch in (1, 2) else "B3/B4"
-            issue = (
-                f"Section {section_names.get(section_id, f'Section {section_id}')} ({batch_name}) has "
-                f"{lab_blocks} weekly lab blocks, but C27 allows at most {max_lab_blocks_per_week} "
-                "in the active teaching week (one per day). Correct the weekly lab load before generating."
-            )
-            if issue not in capacity_issues:
-                capacity_issues.append(issue)
     section_daily_limit = constraint_values["MAX_SECTION_DAILY_HOURS"]
     lecture_daily_limit = constraint_values["MAX_LECTURE_PERIODS_PER_DAY"]
     teacher_daily_limit = constraint_values["MAX_TEACHER_DAILY_HOURS"]
     consecutive_limit = constraint_values["MAX_CONSECUTIVE_PERIODS"]
+    section_names = {section.id: section.name for section in sections}
+    teacher_names = {teacher.id: teacher.name for teacher in teachers}
     section_capacity_groups = {}
     for (section_id, batch), demand in section_period_demand.items():
         # C19 disallows unexplained student gaps, so a section cannot take
@@ -565,10 +501,35 @@ def run_scheduler(
     if result.status == "VALID" and result.assignments:
         soft_score = compute_soft_score(result.assignments, config=constraint_config)
 
-    # Persist
+    schedule_id = None
+    if result.status == "VALID":
+        schedule_id = _save_schedule(
+            db, result, soft_score, constraint_profile, constraint_values, timeslots,
+        ).id
+
+    return {
+        "status": result.status,
+        "schedule_id": schedule_id,
+        "generation_time_ms": result.generation_time_ms,
+        "hard_constraint_violations": result.hard_constraint_violations,
+        "soft_constraint_score": soft_score,
+        "sessions_scheduled": result.sessions_scheduled,
+        "sessions_expected": result.sessions_expected,
+        "backtracks": result.backtracks,
+        "restarts": result.restarts,
+        "algorithm": result.algorithm,
+        "unscheduled_sessions": result.unscheduled_sessions,
+        "bottlenecks": result.bottlenecks,
+    }
+
+
+def _save_schedule(db, result, soft_score, constraint_profile, constraint_values, timeslots):
+    from app.services.schedule_versions import prune_schedule_versions
+    from app.services.timetable_editor import refresh_vacancy_cache
+
     schedule = GeneratedSchedule(
         generated_at=datetime.utcnow(),
-        status=ScheduleStatus.VALID if result.status == "VALID" else ScheduleStatus.FAILED,
+        status=ScheduleStatus.VALID,
         hard_constraint_violations=result.hard_constraint_violations,
         soft_constraint_score=soft_score,
         generation_time_ms=result.generation_time_ms,
@@ -587,40 +548,21 @@ def run_scheduler(
         day_val = ts.day.value if hasattr(ts.day, 'value') else ts.day
         ts_map[(day_val, ts.slot_index)] = ts
 
-    if result.status == "VALID":
-        for a in result.assignments:
-            ts = ts_map.get((a.day, a.slot_index))
-            db.add(TimetableSession(
-                course_id=a.course_id,
-                section_id=a.section_id,
-                teacher_id=a.teacher_id,
-                room_id=a.room_id,
-                timeslot_id=ts.id if ts else 0,
-                day=a.day,
-                start_time=ts.start_time if ts else "09:00",
-                end_time=ts.end_time if ts else "10:00",
-                session_number=a.session_number,
-                generated_schedule_id=schedule.id,
-            ))
-        db.commit()
-    else:
-        db.commit()
-
-    if result.status == "VALID":
-        from app.services.timetable_editor import refresh_vacancy_cache
-        refresh_vacancy_cache(db, schedule)
-
-    return {
-        "status": result.status,
-        "schedule_id": schedule.id,
-        "generation_time_ms": result.generation_time_ms,
-        "hard_constraint_violations": result.hard_constraint_violations,
-        "soft_constraint_score": soft_score,
-        "sessions_scheduled": result.sessions_scheduled,
-        "sessions_expected": result.sessions_expected,
-        "backtracks": result.backtracks,
-        "restarts": result.restarts,
-        "algorithm": result.algorithm,
-        "unscheduled_sessions": result.unscheduled_sessions,
-        "bottlenecks": result.bottlenecks,
-    }
+    for a in result.assignments:
+        ts = ts_map.get((a.day, a.slot_index))
+        db.add(TimetableSession(
+            course_id=a.course_id,
+            section_id=a.section_id,
+            teacher_id=a.teacher_id,
+            room_id=a.room_id,
+            timeslot_id=ts.id if ts else 0,
+            day=a.day,
+            start_time=ts.start_time if ts else "09:00",
+            end_time=ts.end_time if ts else "10:00",
+            session_number=a.session_number,
+            generated_schedule_id=schedule.id,
+        ))
+    prune_schedule_versions(db)
+    db.commit()
+    refresh_vacancy_cache(db, schedule)
+    return schedule

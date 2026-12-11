@@ -80,7 +80,7 @@ export default function ConstraintsPage() {
           <div className="card constraint-note">
             <h2>Editable scheduling rules</h2>
             <p>Values are applied during solver generation and final validation. Each save creates a version, and generated timetables retain a snapshot of the profile they used.</p>
-            <p><strong>Fixed rules:</strong> room and teacher conflict prevention, room suitability and capacity, required weekly sessions, reserved periods, faculty availability, at most one lecture for a course in a section per day, and at most one lab block per section per day remain enforced.</p>
+            <p><strong>Fixed rules:</strong> room and teacher conflict prevention, room suitability and capacity, required weekly sessions, reserved periods, faculty availability, and at most one lecture for a course in a section per day remain enforced.</p>
           </div>
 
           <form className="card constraint-form" onSubmit={handleSave}>

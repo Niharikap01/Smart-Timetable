@@ -1,48 +1,21 @@
 from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy.orm import Session, joinedload
+from sqlalchemy.orm import Session
 from typing import List, Optional
 from pydantic import BaseModel
 from app.database.session import get_db
-from app.models.section import Section
 from app.models.timetable import GeneratedSchedule, TimetableSession
 from app.schemas.timetable import (
     GeneratedScheduleResponse, GeneratedScheduleDetailResponse,
     TimetableSessionResponse, GenerateRequest, GenerateResultResponse,
 )
 
+from app.services.schedule_versions import latest_sessions_by_semester
+
 router = APIRouter(prefix="/api/timetable", tags=["timetable"])
 
 
 def _latest_sessions_per_semester(db: Session) -> list[TimetableSession]:
-    """Return sessions from the newest valid, non-stale schedule for each semester.
-
-    Semester runs are saved as separate schedule snapshots. Choosing only the
-    newest snapshot globally hides earlier semesters, so read views combine
-    each semester's newest snapshot. A full-department run naturally becomes
-    the newest snapshot for every semester it contains.
-    """
-    rows = (
-        db.query(TimetableSession, Section.semester, GeneratedSchedule.id)
-        .join(GeneratedSchedule, TimetableSession.generated_schedule_id == GeneratedSchedule.id)
-        .join(Section, TimetableSession.section_id == Section.id)
-        .options(joinedload(TimetableSession.course))
-        .filter(
-            GeneratedSchedule.status == "VALID",
-            GeneratedSchedule.is_stale.is_(False),
-        )
-        .order_by(GeneratedSchedule.generated_at.desc(), GeneratedSchedule.id.desc())
-        .all()
-    )
-
-    latest_schedule_by_semester = {}
-    for _session, semester, schedule_id in rows:
-        latest_schedule_by_semester.setdefault(semester, schedule_id)
-
-    return [
-        session
-        for session, semester, schedule_id in rows
-        if latest_schedule_by_semester.get(semester) == schedule_id
-    ]
+    return [session for session, _ in latest_sessions_by_semester(db)]
 
 
 class PreviewMoveRequest(BaseModel):

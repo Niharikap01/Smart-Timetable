@@ -47,6 +47,10 @@ class Settings(BaseSettings):
     # 5173 preserves compatibility if no other Vite project is running.
     CORS_ORIGINS: List[str] = ["http://localhost:5173", "http://localhost:5174"]
 
+    # Google Gemini API (loaded from environment / .env)
+    GEMINI_API_KEY: str = ""
+    GEMINI_MODEL: str = "gemini-3.5-flash-lite"
+
     model_config = {
         "env_file": str(BACKEND_DIR / ".env"),
         "env_file_encoding": "utf-8",

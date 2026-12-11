@@ -10,6 +10,7 @@ const links = [
   { to: '/timeslots', label: 'Timeslots', code: 'TS' },
   { to: '/constraints', label: 'Constraints', code: 'CX' },
   { to: '/generate', label: 'Generate', code: 'GN' },
+  { to: '/ai-scheduler', label: 'AI Scheduler', code: 'AI' },
   { to: '/timetable', label: 'Timetable', code: 'TT' },
   { to: '/vacancy', label: 'Vacancy', code: 'VC' },
 ];

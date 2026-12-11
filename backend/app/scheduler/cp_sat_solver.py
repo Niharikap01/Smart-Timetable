@@ -86,7 +86,11 @@ class CPSATSolver:
                 list(unit), rooms, self.config.days, self.config.slots_per_day,
                 reserved, recess, honours, honours_enabled, unavailable,
             )
-            candidates = [candidate for candidate in candidates if self._senior_preference_allows(unit, candidate, cfg)]
+            candidates = [
+                candidate for candidate in candidates
+                if self._senior_preference_allows(unit, candidate, cfg)
+                and self._ai_hard_allows(unit, candidate, cfg)
+            ]
             # Room choice is independent of a unit's time choice until two
             # sessions overlap. Keep one placement per time and match rooms
             # after CP-SAT has found the timetable; room permutations otherwise
@@ -113,8 +117,8 @@ class CPSATSolver:
             model.AddExactlyOne(by_unit[unit_index])
 
         self._add_resource_constraints(model, choices)
+        self._add_room_inventory_constraints(model, choices, rooms, cfg)
         self._add_course_daily_constraints(model, choices)
-        self._add_lab_day_constraints(model, choices, cfg.get("days") or self.config.days)
         self._add_daily_load_constraints(model, choices, cfg)
         section_occupancy = self._section_occupancy(model, choices)
         self._add_compact_day_constraints(model, section_occupancy, cfg)
@@ -153,7 +157,7 @@ class CPSATSolver:
                     for choice in selected
                     for assignment in self._build_assignments(choice.unit, choice.candidate)
                 ]
-                if self._allocate_rooms(seed_assignments, rooms) and not validate_schedule(seed_assignments, cfg):
+                if self._allocate_rooms(seed_assignments, rooms, cfg, deadline) and not validate_schedule(seed_assignments, cfg):
                     solver = seed_solver
                     assignments = seed_assignments
                     warm_seeded = True
@@ -165,13 +169,18 @@ class CPSATSolver:
 
         if not warm_seeded:
             self._add_warm_start_hints(model, choices, warm_choices)
-            if warm_choices:
+            soft_terms = self._ai_soft_objective_terms(choices, cfg)
+            if warm_choices or soft_terms:
                 # Preserve previous course times where possible, moving only
-                # the units needed to place the new or changed offerings.
-                # This gives CP-SAT a useful direction when a timetable is
-                # almost valid but additions require a small neighbourhood of
-                # existing classes to move.
-                model.Maximize(sum(choice.variable for choice in warm_choices.values()))
+                # the units needed to place the new or changed offerings,
+                # while also honoring any AI soft constraints.
+                obj_expr = 0
+                if warm_choices:
+                    warm_weight = 1000 if cfg.get("minimize_perturbation") else 1
+                    obj_expr = obj_expr + warm_weight * sum(choice.variable for choice in warm_choices.values())
+                if soft_terms:
+                    obj_expr = obj_expr + sum(soft_terms)
+                model.Maximize(obj_expr)
 
         while not warm_seeded:
             remaining = deadline - time.monotonic()
@@ -208,7 +217,7 @@ class CPSATSolver:
                 for choice in selected
                 for assignment in self._build_assignments(choice.unit, choice.candidate)
             ]
-            if self._allocate_rooms(assignments, rooms):
+            if self._allocate_rooms(assignments, rooms, cfg, deadline):
                 violations = validate_schedule(assignments, cfg)
                 if not violations:
                     break
@@ -268,7 +277,7 @@ class CPSATSolver:
                             for assignment in self._build_assignments(choice.unit, choice.candidate)
                         ]
                         if (
-                            self._allocate_rooms(lab_assignments, rooms)
+                            self._allocate_rooms(lab_assignments, rooms, cfg, deadline)
                             and not validate_schedule(lab_assignments, cfg)
                             and self._day_distribution_quality(lab_assignments) >= baseline_day_quality
                         ):
@@ -292,7 +301,7 @@ class CPSATSolver:
                             for assignment in self._build_assignments(choice.unit, choice.candidate)
                         ]
                         if (
-                            self._allocate_rooms(optimized_assignments, rooms)
+                            self._allocate_rooms(optimized_assignments, rooms, cfg, deadline)
                             and not validate_schedule(optimized_assignments, cfg)
                             and self._day_distribution_quality(optimized_assignments) >= baseline_day_quality
                         ):
@@ -404,6 +413,116 @@ class CPSATSolver:
         return assignments
 
     @staticmethod
+    def _ai_hard_allows(
+        unit: Tuple[SchedulingSession, ...], candidate: GroupCandidate, cfg: dict,
+    ) -> bool:
+        """Enforce AI-parsed hard constraints, section blocks, locked/pinned slots."""
+        section_unavailable = cfg.get("section_unavailable", set())
+        locked_slots = cfg.get("locked_unit_slots", {})
+        pinned_slots = cfg.get("pinned_unit_slots", {})
+        ai_hard = cfg.get("ai_hard_constraints", [])
+
+        for member in unit:
+            key = (member.course_id, member.section_id, member.session_number)
+            if key in locked_slots:
+                locked_day, locked_slot = locked_slots[key]
+                if candidate.day != locked_day or candidate.slot_index != locked_slot:
+                    return False
+
+            if key in pinned_slots:
+                pin_day, pin_slot = pinned_slots[key]
+                if pin_day is not None and candidate.day != pin_day:
+                    return False
+                if pin_slot is not None and candidate.slot_index != pin_slot:
+                    return False
+
+            occupied = range(candidate.slot_index, candidate.slot_index + member.duration)
+            if section_unavailable and any(
+                (member.section_id, candidate.day, slot) in section_unavailable
+                for slot in occupied
+            ):
+                return False
+
+            member_teachers = set(teacher_ids(member.teacher_id, member.teacher_ids))
+            for rule in ai_hard:
+                rtype = rule.get("type")
+                if rule.get("teacher_id") is not None and rule["teacher_id"] not in member_teachers:
+                    continue
+                if rule.get("course_id") is not None and rule["course_id"] != member.course_id:
+                    continue
+                if rule.get("section_id") is not None and rule["section_id"] != member.section_id:
+                    continue
+
+                if rtype == "avoid_day" and candidate.day in (rule.get("days") or ()):
+                    return False
+                if rtype == "avoid_slot":
+                    rule_days = rule.get("days") or ()
+                    rule_slots = set(rule.get("slot_indices") or ())
+                    if (not rule_days or candidate.day in rule_days) and any(s in rule_slots for s in occupied):
+                        return False
+                if rtype in ("shift_session", "pin_session"):
+                    t_day = rule.get("target_day")
+                    t_slot = rule.get("target_slot_index")
+                    if t_day is not None and candidate.day != t_day:
+                        return False
+                    if t_slot is not None and candidate.slot_index != t_slot:
+                        return False
+
+        return True
+
+    @staticmethod
+    def _ai_soft_objective_terms(choices: List[_Choice], cfg: dict) -> List[object]:
+        """Build weighted CP-SAT objective terms for AI-parsed soft constraints."""
+        ai_soft = cfg.get("ai_soft_constraints") or []
+        if not ai_soft:
+            return []
+
+        terms: List[object] = []
+        for choice in choices:
+            score = 0
+            for rule in ai_soft:
+                weight = max(1, int(round(float(rule.get("weight", 10.0)))))
+                rtype = rule.get("type")
+                matched_member = False
+                for member in choice.unit:
+                    member_teachers = set(teacher_ids(member.teacher_id, member.teacher_ids))
+                    if rule.get("teacher_id") is not None and rule["teacher_id"] not in member_teachers:
+                        continue
+                    if rule.get("course_id") is not None and rule["course_id"] != member.course_id:
+                        continue
+                    if rule.get("section_id") is not None and rule["section_id"] != member.section_id:
+                        continue
+                    matched_member = True
+                    break
+                if not matched_member:
+                    continue
+
+                occupied = range(choice.candidate.slot_index, choice.candidate.slot_index + choice.unit[0].duration)
+                rule_days = rule.get("days") or ()
+                rule_slots = set(rule.get("slot_indices") or ())
+
+                if rtype == "prefer_day" and choice.candidate.day in rule_days:
+                    score += weight
+                elif rtype == "avoid_day" and choice.candidate.day in rule_days:
+                    score -= weight
+                elif rtype == "prefer_slot":
+                    if (not rule_days or choice.candidate.day in rule_days) and any(s in rule_slots for s in occupied):
+                        score += weight
+                elif rtype == "avoid_slot":
+                    if (not rule_days or choice.candidate.day in rule_days) and any(s in rule_slots for s in occupied):
+                        score -= weight
+                elif rtype in ("shift_session", "pin_session"):
+                    t_day = rule.get("target_day")
+                    t_slot = rule.get("target_slot_index")
+                    if (t_day is None or choice.candidate.day == t_day) and (
+                        t_slot is None or choice.candidate.slot_index == t_slot
+                    ):
+                        score += weight * 2
+            if score != 0:
+                terms.append(score * choice.variable)
+        return terms
+
+    @staticmethod
     def _senior_preference_allows(
         unit: Tuple[SchedulingSession, ...], candidate: GroupCandidate, cfg: dict,
     ) -> bool:
@@ -450,56 +569,6 @@ class CPSATSolver:
         for variables in lecture_choices.values():
             if len(variables) > 1:
                 model.Add(sum(variables) <= 1)
-
-    @staticmethod
-    def _add_lab_day_constraints(model, choices: List[_Choice], days: List[str]) -> None:
-        """C27: allow at most one lab start per section-day and propagate the weekly minimum."""
-        choices_by_lab_start: DefaultDict[tuple, set] = defaultdict(set)
-        lab_units_by_cohort = defaultdict(set)
-        for choice in choices:
-            for member in choice.unit:
-                course_type = str(getattr(member.course_type, "value", member.course_type)).lower()
-                if course_type != "lab":
-                    continue
-                choices_by_lab_start[
-                    (member.section_id, choice.candidate.day, choice.candidate.slot_index)
-                ].add(choice.variable)
-                for batch in batch_indices(member.batch_label):
-                    lab_units_by_cohort[(member.section_id, batch)].add(choice.unit_index)
-
-        starts_by_section_day = defaultdict(list)
-        for (section_id, day, slot_index), variables in choices_by_lab_start.items():
-            active = model.NewBoolVar(f"lab_start_{section_id}_{day}_{slot_index}")
-            variable_list = list(variables)
-            for variable in variable_list:
-                model.Add(variable <= active)
-            model.Add(active <= sum(variable_list))
-            starts_by_section_day[(section_id, day)].append(active)
-
-        for start_variables in starts_by_section_day.values():
-            if len(start_variables) > 1:
-                model.Add(sum(start_variables) <= 1)
-
-        required_days_by_section = defaultdict(int)
-        for (section_id, _batch), unit_indices in lab_units_by_cohort.items():
-            required_days_by_section[section_id] = max(
-                required_days_by_section[section_id], len(unit_indices)
-            )
-        for section_id, required_days in required_days_by_section.items():
-            active_days = []
-            for day in days:
-                start_variables = starts_by_section_day.get((section_id, day), [])
-                active = model.NewBoolVar(f"section_{section_id}_{day}_has_lab")
-                if start_variables:
-                    for variable in start_variables:
-                        model.Add(variable <= active)
-                    model.Add(active <= sum(start_variables))
-                else:
-                    model.Add(active == 0)
-                active_days.append(active)
-                if required_days == len(days):
-                    model.Add(sum(start_variables) == 1)
-            model.Add(sum(active_days) >= required_days)
 
     def _day_distribution_quality(self, assignments: List[ScheduleAssignment]) -> tuple[int, int, int]:
         """Rank valid solutions by active days, then empty and singleton days."""
@@ -554,8 +623,58 @@ class CPSATSolver:
         self._add_at_most_one(model, section_slots)
 
     @staticmethod
-    def _allocate_rooms(assignments: List[ScheduleAssignment], rooms: List[RoomInfo]) -> bool:
+    def _add_room_inventory_constraints(model, choices, rooms, cfg) -> None:
+        """Rule out times whose simultaneous demand exceeds compatible room supply."""
+        supply = defaultdict(list)
+        for room in rooms:
+            supply[room.room_type].append(room)
+        demand = defaultdict(list)
+        for choice in choices:
+            unit = choice.unit
+            required = [
+                (member.required_room_type, max(
+                    group_capacity(member.section_strength, member.batch_label),
+                    member.program_elective_student_count,
+                ))
+                for member in unit
+            ]
+            if unit[0].shared_room_group_id:
+                required = [max(required, key=lambda item: item[1])]
+            for room_type, capacity in required:
+                for slot in range(choice.candidate.slot_index, choice.candidate.slot_index + unit[0].duration):
+                    demand[(choice.candidate.day, slot, room_type)].append((capacity, choice.variable))
+
+        unavailable = cfg.get("room_unavailable", set())
+        for (day, slot, room_type), terms in demand.items():
+            available = [
+                room.capacity for room in supply[room_type]
+                if (room.room_id, day, slot) not in unavailable
+            ]
+            thresholds = sorted({capacity for capacity, _ in terms})
+            last_limit = None
+            for threshold in thresholds:
+                limit = sum(capacity >= threshold for capacity in available)
+                if limit != last_limit:
+                    model.Add(sum(var for capacity, var in terms if capacity >= threshold) <= limit)
+                    last_limit = limit
+
+    @staticmethod
+    def _allocate_rooms(
+        assignments: List[ScheduleAssignment],
+        rooms: List[RoomInfo],
+        cfg: Optional[dict] = None,
+        deadline: Optional[float] = None,
+    ) -> bool:
         """Match room units, keeping cross-section electives in one room."""
+        cfg = cfg or {}
+        room_unavailable = cfg.get("room_unavailable", set())
+        pinned_rooms = cfg.get("pinned_unit_rooms", {})
+        previous_rooms = cfg.get("previous_unit_rooms", {})
+        ai_hard_room_prefs = [
+            r for r in cfg.get("ai_hard_constraints", [])
+            if r.get("type") == "room_preference" and (r.get("room_id") or r.get("target_room_id"))
+        ]
+
         units_by_key = defaultdict(list)
         for assignment in assignments:
             key = ("shared", assignment.shared_room_group_id) if assignment.shared_room_group_id else ("session", assignment.session_id)
@@ -565,9 +684,22 @@ class CPSATSolver:
         large_room_numbers = {"DT-301", "DT-701", "DT-702"}
         for unit in units_by_key.values():
             shared = bool(unit[0].shared_room_group_id)
+            first = unit[0]
+            unit_key = (first.course_id, first.section_id, first.session_number)
+            pinned_room_id = pinned_rooms.get(unit_key)
+            if pinned_room_id is None:
+                for rule in ai_hard_room_prefs:
+                    if rule.get("course_id") is not None and rule["course_id"] != first.course_id:
+                        continue
+                    if rule.get("section_id") is not None and rule["section_id"] != first.section_id:
+                        continue
+                    pinned_room_id = rule.get("room_id") or rule.get("target_room_id")
+                    break
+
             options = [
                 room for room in rooms
-                if all(
+                if (pinned_room_id is None or room.room_id == pinned_room_id)
+                and all(
                     room.room_type == assignment.required_room_type
                     and room.capacity >= (assignment.required_capacity or assignment.section_strength)
                     and (
@@ -575,10 +707,16 @@ class CPSATSolver:
                         or ((room.room_number or "").replace(" ", "").upper() in large_room_numbers)
                         == (assignment.program_elective_student_count > 70)
                     )
+                    and all(
+                        (room.room_id, assignment.day, slot) not in room_unavailable
+                        for slot in range(assignment.slot_index, assignment.slot_index + assignment.duration)
+                    )
                     for assignment in unit
                 )
             ]
+            prev_room_id = previous_rooms.get(unit_key)
             options.sort(key=lambda room: (
+                0 if (prev_room_id is not None and room.room_id == prev_room_id) else 1,
                 room.capacity - max(a.required_capacity or a.section_strength for a in unit),
                 room.room_id,
             ))
@@ -592,29 +730,49 @@ class CPSATSolver:
 
         for day_units in room_units_by_day.values():
             ordered = sorted(day_units, key=lambda item: (len(item[1]), -item[0][0].duration, item[0][0].slot_index))
-            room_slots: Dict[int, set] = defaultdict(set)
+            room_slots = defaultdict(set)
+            occupied = [
+                set(range(unit[0].slot_index, unit[0].slot_index + unit[0].duration))
+                for unit, _ in ordered
+            ]
+            selected_rooms = []
+            for (_, options), slots in zip(ordered, occupied):
+                room = next((r for r in options if room_slots[r.room_id].isdisjoint(slots)), None)
+                if room is None:
+                    break
+                room_slots[room.room_id].update(slots)
+                selected_rooms.append(room)
 
-            def assign(index: int) -> bool:
-                if index == len(ordered):
-                    return True
-                unit, options = ordered[index]
-                assignment = unit[0]
-                occupied_slots = set(range(assignment.slot_index, assignment.slot_index + assignment.duration))
-                for room in options:
-                    if room_slots[room.room_id].isdisjoint(occupied_slots):
-                        room_slots[room.room_id].update(occupied_slots)
-                        for member in unit:
-                            member.room_id = room.room_id
-                            member.room_type = room.room_type
-                            member.room_capacity = room.capacity
-                            member.room_number = room.room_number
-                        if assign(index + 1):
-                            return True
-                        room_slots[room.room_id].difference_update(occupied_slots)
-                return False
+            if len(selected_rooms) != len(ordered):
+                model = cp_model.CpModel()
+                room_choices = []
+                room_occupancy = defaultdict(list)
+                for index, ((_, options), slots) in enumerate(zip(ordered, occupied)):
+                    choices = [(room, model.NewBoolVar(f"room_{index}_{room.room_id}")) for room in options]
+                    model.AddExactlyOne(var for _, var in choices)
+                    for room, var in choices:
+                        for slot in slots:
+                            room_occupancy[(room.room_id, slot)].append(var)
+                    room_choices.append(choices)
+                for variables in room_occupancy.values():
+                    model.AddAtMostOne(variables)
+                remaining = 5.0 if deadline is None else deadline - time.monotonic()
+                if remaining <= 0:
+                    return False
+                solver = CPSATSolver._new_solver(min(remaining, 5.0))
+                if solver.Solve(model) not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+                    return False
+                selected_rooms = [
+                    next(room for room, var in choices if solver.BooleanValue(var))
+                    for choices in room_choices
+                ]
 
-            if not assign(0):
-                return False
+            for (unit, _), room in zip(ordered, selected_rooms):
+                for member in unit:
+                    member.room_id = room.room_id
+                    member.room_type = room.room_type
+                    member.room_capacity = room.capacity
+                    member.room_number = room.room_number
 
         return True
 

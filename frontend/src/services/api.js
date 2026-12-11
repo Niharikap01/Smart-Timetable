@@ -85,6 +85,19 @@ export const previewSwap = (data) => api.post('/api/timetable/latest/preview-swa
 export const applySwap = (data) => api.post('/api/timetable/latest/swap', data);
 export const getLatestScheduleId = () => api.get('/api/timetable/latest/id');
 
+// AI NLP Constraints, Rescheduling, Preview & Rollback
+export const importAiTimetable = (file) => {
+  const data = new FormData();
+  data.append('file', file);
+  return api.post('/api/ai/import-timetable', data);
+};
+export const parseAiConstraints = (data) => api.post('/api/ai/parse-constraints', data);
+export const previewAiSchedule = (data) => api.post('/api/ai/preview', data);
+export const approveAiPreview = (previewId) => api.post(`/api/ai/approve/${previewId}`);
+export const rejectAiPreview = (previewId) => api.post(`/api/ai/reject/${previewId}`);
+export const getScheduleVersions = () => api.get('/api/ai/versions');
+export const rollbackScheduleVersion = (scheduleId) => api.post(`/api/ai/rollback/${scheduleId}`);
+
 // Vacancy
 export const getVacancyRooms = () => api.get('/api/vacancy/rooms');
 export const getVacancySummary = () => api.get('/api/vacancy/summary');

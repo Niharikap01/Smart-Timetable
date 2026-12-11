@@ -14,7 +14,7 @@ export default function GeneratePage() {
   const [optimization, setOptimization] = useState(true);
   const [semester, setSemester] = useState(() => {
     const value = Number(requestedSemester);
-    return SEMESTERS.includes(value) ? String(value) : '5';
+    return SEMESTERS.includes(value) ? String(value) : '6';
   });
   const [generating, setGenerating] = useState(false);
   const [elapsed, setElapsed] = useState(0);
